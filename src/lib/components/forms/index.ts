@@ -15,3 +15,4 @@ export { default as FileUpload } from './FileUpload.svelte';
 export { default as ColorPicker } from './ColorPicker.svelte';
 export { default as DatePicker } from './DatePicker.svelte';
 export { default as TimePicker } from './TimePicker.svelte';
+export { default as Slider } from './Slider.svelte';

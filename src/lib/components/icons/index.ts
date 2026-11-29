@@ -54,6 +54,12 @@ import Telegram from './Telegram.svelte';
 import LinkedIn from './LinkedIn.svelte';
 import GitHub from './GitHub.svelte';
 import Google from './Google.svelte';
+import Play from './Play.svelte';
+import Pause from './Pause.svelte';
+import SkipForward from './SkipForward.svelte';
+import SpeakerSimpleHigh from './SpeakerSimpleHigh.svelte';
+import SpeakerSimpleSlash from './SpeakerSimpleSlash.svelte';
+import MusicNotes from './MusicNotes.svelte';
 
 export {
 	Sun,
@@ -168,7 +174,19 @@ export {
 	GitHub,
 	GitHub as GitHubIcon,
 	Google,
-	Google as GoogleIcon
+	Google as GoogleIcon,
+	Play,
+	Play as PlayIcon,
+	Pause,
+	Pause as PauseIcon,
+	SkipForward,
+	SkipForward as SkipForwardIcon,
+	SpeakerSimpleHigh,
+	SpeakerSimpleHigh as SpeakerSimpleHighIcon,
+	SpeakerSimpleSlash,
+	SpeakerSimpleSlash as SpeakerSimpleSlashIcon,
+	MusicNotes,
+	MusicNotes as MusicNotesIcon
 };
 
 // Re-export Spinner for convenience when importing with icons

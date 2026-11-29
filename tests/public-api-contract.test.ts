@@ -65,6 +65,18 @@ describe('Public API Contract Snapshot Invariant', () => {
 			// Icons & Tokens
 			'Share',
 			'ShareIcon',
+			'Play',
+			'PlayIcon',
+			'Pause',
+			'PauseIcon',
+			'SkipForward',
+			'SkipForwardIcon',
+			'SpeakerSimpleHigh',
+			'SpeakerSimpleHighIcon',
+			'SpeakerSimpleSlash',
+			'SpeakerSimpleSlashIcon',
+			'MusicNotes',
+			'MusicNotesIcon',
 			'MONSAN_PALETTE',
 			'SHELLFISH_THEME_TOKENS',
 
@@ -85,7 +97,8 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'FileUpload',
 			'ColorPicker',
 			'DatePicker',
-			'TimePicker'
+			'TimePicker',
+			'Slider'
 		];
 
 		const actualExports = Object.keys(PublicApi);

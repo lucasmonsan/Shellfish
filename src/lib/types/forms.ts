@@ -589,3 +589,51 @@ export interface TimePickerProps extends Omit<HTMLInputAttributes, 'size' | 'typ
 	/** Additional inline styles. */
 	style?: string;
 }
+
+/** Props for the atomic Slider primitive. */
+export interface SliderProps extends Omit<HTMLInputAttributes, 'size' | 'type' | 'value'> {
+	/** Two-way bindable numeric slider value. Default: 0 */
+	value?: number;
+
+	/** Minimum allowed value. Default: 0 */
+	min?: number;
+
+	/** Maximum allowed value. Default: 100 */
+	max?: number;
+
+	/** Granularity step between values. Default: 1 */
+	step?: number;
+
+	/** Whether the slider is disabled. Default: false */
+	disabled?: boolean;
+
+	/** Accessible label text displayed above the slider. */
+	label?: string;
+
+	/** Optional helper message displayed below the slider. */
+	helper?: string;
+
+	/** Optional error message displayed below the slider (announces with role="alert"). */
+	error?: string;
+
+	/** Whether the slider is in an invalid/error state. Default: false */
+	invalid?: boolean;
+
+	/** Visual size preset ('sm', 'md', 'lg') derived from fluid --base. Default: 'md' */
+	size?: Size;
+
+	/** Whether to display the formatted current value next to the label. Default: false */
+	showValue?: boolean;
+
+	/** Optional formatter for the displayed value (e.g. (v) => `${v}%` or `${v}s`). */
+	formatValue?: (value: number) => string;
+
+	/** Full width container (100%). Default: true */
+	block?: boolean;
+
+	/** Additional CSS classes. */
+	class?: string;
+
+	/** Additional inline styles. */
+	style?: string;
+}
