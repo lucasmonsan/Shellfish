@@ -86,6 +86,8 @@ import {
 	PlayIcon,
 	Pause,
 	PauseIcon,
+	SkipBack,
+	SkipBackIcon,
 	SkipForward,
 	SkipForwardIcon,
 	SpeakerSimpleHigh,
@@ -186,6 +188,7 @@ describe('Curated Vector Icons', () => {
 		{ name: 'Google', component: Google },
 		{ name: 'Play', component: Play },
 		{ name: 'Pause', component: Pause },
+		{ name: 'SkipBack', component: SkipBack },
 		{ name: 'SkipForward', component: SkipForward },
 		{ name: 'SpeakerSimpleHigh', component: SpeakerSimpleHigh },
 		{ name: 'SpeakerSimpleSlash', component: SpeakerSimpleSlash },
@@ -248,6 +251,7 @@ describe('Curated Vector Icons', () => {
 		expect(Share).toBe(ShareIcon);
 		expect(Play).toBe(PlayIcon);
 		expect(Pause).toBe(PauseIcon);
+		expect(SkipBack).toBe(SkipBackIcon);
 		expect(SkipForward).toBe(SkipForwardIcon);
 		expect(SpeakerSimpleHigh).toBe(SpeakerSimpleHighIcon);
 		expect(SpeakerSimpleSlash).toBe(SpeakerSimpleSlashIcon);

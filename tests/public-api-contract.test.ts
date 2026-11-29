@@ -69,6 +69,8 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'PlayIcon',
 			'Pause',
 			'PauseIcon',
+			'SkipBack',
+			'SkipBackIcon',
 			'SkipForward',
 			'SkipForwardIcon',
 			'SpeakerSimpleHigh',

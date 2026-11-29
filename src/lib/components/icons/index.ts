@@ -56,6 +56,7 @@ import GitHub from './GitHub.svelte';
 import Google from './Google.svelte';
 import Play from './Play.svelte';
 import Pause from './Pause.svelte';
+import SkipBack from './SkipBack.svelte';
 import SkipForward from './SkipForward.svelte';
 import SpeakerSimpleHigh from './SpeakerSimpleHigh.svelte';
 import SpeakerSimpleSlash from './SpeakerSimpleSlash.svelte';
@@ -179,6 +180,8 @@ export {
 	Play as PlayIcon,
 	Pause,
 	Pause as PauseIcon,
+	SkipBack,
+	SkipBack as SkipBackIcon,
 	SkipForward,
 	SkipForward as SkipForwardIcon,
 	SpeakerSimpleHigh,
