@@ -175,6 +175,8 @@
 		position: fixed;
 		z-index: var(--layer-popover, 70);
 		box-sizing: border-box;
+		border-radius: var(--radius-xs);
+		box-shadow: var(--shadow-lg);
 		max-width: calc(100vw - var(--space-md) * 2);
 		max-height: calc(100vh - var(--space-md) * 2);
 		overflow: auto;
