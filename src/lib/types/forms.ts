@@ -6,7 +6,7 @@ import type {
 	HTMLSelectAttributes,
 	HTMLTextareaAttributes
 } from 'svelte/elements';
-import type { Size, Variant } from './tokens.js';
+import type { Size, Space, Variant } from './tokens.js';
 
 /** Visual variant for the Input primitive. */
 export type InputVariant = 'default' | 'unstyled';
@@ -621,6 +621,13 @@ export interface SliderProps extends Omit<HTMLInputAttributes, 'size' | 'type' |
 
 	/** Visual size preset ('sm', 'md', 'lg') derived from fluid --base. Default: 'md' */
 	size?: Size;
+
+	/**
+	 * Optional vertical spacing above and below the slider track.
+	 * Accepts a single Space token (top & bottom) or a [top, bottom] tuple.
+	 * When omitted, uses the standard control height (--control-height*).
+	 */
+	trackPadding?: Space | [Space, Space];
 
 	/** Whether to display the formatted current value next to the label. Default: false */
 	showValue?: boolean;
