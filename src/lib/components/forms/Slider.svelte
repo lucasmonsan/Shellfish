@@ -12,6 +12,7 @@
 		error,
 		invalid = false,
 		size = 'md',
+		trackPadding,
 		showValue = false,
 		formatValue,
 		block = true,
@@ -38,6 +39,13 @@
 		max > min ? Math.min(1, Math.max(0, (clampedValue - min) / (max - min))) : 0
 	);
 	const formattedValue = $derived(formatValue ? formatValue(clampedValue) : String(clampedValue));
+	const resolvedPadding = $derived.by(() => {
+		if (trackPadding === undefined) return undefined;
+		if (Array.isArray(trackPadding)) {
+			return { top: trackPadding[0], bottom: trackPadding[1] };
+		}
+		return { top: trackPadding, bottom: trackPadding };
+	});
 
 	export function focus() {
 		inputEl?.focus();
@@ -62,11 +70,20 @@
 		</div>
 	{/if}
 
-	<div class="slider-control {size}" class:disabled style="--slider-ratio: {ratio};">
-		<span class="track" aria-hidden="true">
-			<span class="fill"></span>
+	<div
+		class="slider-control {size}"
+		class:disabled
+		class:custom-padding={resolvedPadding !== undefined}
+		style="--slider-ratio: {ratio};{resolvedPadding
+			? ` --slider-pt: var(--space-${resolvedPadding.top}); --slider-pb: var(--space-${resolvedPadding.bottom});`
+			: ''}"
+	>
+		<span class="track-wrap">
+			<span class="track" aria-hidden="true">
+				<span class="fill"></span>
+			</span>
+			<span class="thumb" aria-hidden="true"></span>
 		</span>
-		<span class="thumb" aria-hidden="true"></span>
 		<input
 			bind:this={inputEl}
 			id={sliderId}
@@ -181,6 +198,21 @@
 		min-height: var(--control-height-lg);
 		--track-height: calc(var(--base) * 0.625);
 		--thumb-size: calc(var(--base) * 1.375);
+	}
+
+	.slider-control.custom-padding {
+		height: auto;
+		min-height: var(--thumb-size);
+		padding-top: var(--slider-pt);
+		padding-bottom: var(--slider-pb);
+	}
+
+	.track-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: var(--thumb-size);
 	}
 
 	.track {

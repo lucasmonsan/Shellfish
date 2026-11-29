@@ -134,4 +134,26 @@ describe('Slider Form Primitive', () => {
 		expect(result.body).toContain('aria-label="Master Volume"');
 		expect(result.body).toContain('data-testid="slider-test"');
 	});
+
+	it('keeps default control height when trackPadding is omitted and applies token padding when set', () => {
+		const defaultSlider = render(Slider, {
+			props: { value: 50 }
+		});
+		expect(defaultSlider.body).not.toContain('custom-padding');
+		expect(defaultSlider.body).not.toContain('--slider-pt:');
+
+		const singlePadding = render(Slider, {
+			props: { value: 50, trackPadding: 'xs' }
+		});
+		expect(singlePadding.body).toContain('custom-padding');
+		expect(singlePadding.body).toContain('--slider-pt: var(--space-xs);');
+		expect(singlePadding.body).toContain('--slider-pb: var(--space-xs);');
+
+		const tuplePadding = render(Slider, {
+			props: { value: 50, trackPadding: ['none', 'sm'] }
+		});
+		expect(tuplePadding.body).toContain('custom-padding');
+		expect(tuplePadding.body).toContain('--slider-pt: var(--space-none);');
+		expect(tuplePadding.body).toContain('--slider-pb: var(--space-sm);');
+	});
 });

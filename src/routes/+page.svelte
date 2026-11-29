@@ -1553,6 +1553,14 @@
 						showValue
 					/>
 					<Slider value={50} disabled label={i18n.t('forms.disabled')} showValue />
+					<Slider
+						bind:value={demoVolume}
+						size="sm"
+						trackPadding="none"
+						label={i18n.t('forms.slider_volume')}
+						showValue
+						formatValue={(v) => `${v}%`}
+					/>
 				</Grid>
 			</Column>
 		</Card>
