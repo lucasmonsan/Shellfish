@@ -25,7 +25,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 		'theme.light': 'Claro',
 		'theme.dark': 'Escuro',
 		'locale.toggle': 'Alternar idioma',
-		'locale.current': 'PT',
+		'locale.current': 'BR',
 		'locale.name': 'Português (Brasil)',
 		'document.title': 'Shellfish',
 		'showcase.page_title': 'Showcase · Shellfish',
