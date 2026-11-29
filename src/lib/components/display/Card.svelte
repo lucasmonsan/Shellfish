@@ -40,6 +40,7 @@
 
 	.elevated {
 		background-color: var(--bg-elevated);
+		box-shadow: var(--shadow-sm);
 	}
 
 	.primary {
