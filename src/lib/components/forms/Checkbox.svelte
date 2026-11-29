@@ -165,7 +165,6 @@
 	.checkbox-root.checked .indicator,
 	.checkbox-root.indeterminate .indicator {
 		background-color: var(--color-primary);
-		border-color: var(--color-primary);
 	}
 
 	.checkbox-root.invalid .indicator {
@@ -180,7 +179,7 @@
 	.checkbox-root.invalid.checked .indicator,
 	.checkbox-root.invalid.indeterminate .indicator {
 		background-color: var(--color-danger);
-		border-color: var(--color-danger);
+		border-color: var(--border-color);
 	}
 
 	.label-text {
