@@ -5,7 +5,7 @@ const locales = [
 	{
 		id: 'pt-BR',
 		header: 'pt-BR,pt;q=0.9',
-		code: 'PT',
+		code: 'BR',
 		buttonTitle: 'Button',
 		spinnerTitle: 'Spinner',
 		iconsTitle: 'Icons'
