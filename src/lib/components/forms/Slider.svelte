@@ -259,10 +259,6 @@
 		outline-offset: var(--space-xxs);
 	}
 
-	.slider-root.invalid .track {
-		border-color: var(--color-danger);
-	}
-
 	.slider-root.invalid .fill {
 		background-color: var(--color-danger);
 	}

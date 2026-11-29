@@ -153,12 +153,10 @@
 
 	.switch-root.checked .track {
 		background-color: var(--color-primary);
-		border-color: var(--color-primary);
 	}
 
 	.switch-root.checked .thumb {
 		background-color: var(--color-on-solid);
-		border-color: var(--color-primary);
 	}
 
 	.switch-root.invalid .track {
@@ -172,7 +170,7 @@
 
 	.switch-root.invalid.checked .track {
 		background-color: var(--color-danger);
-		border-color: var(--color-danger);
+		border-color: var(--border-color);
 	}
 
 	.label-text {
