@@ -81,7 +81,19 @@ import {
 	GitHub,
 	GitHubIcon,
 	Google,
-	GoogleIcon
+	GoogleIcon,
+	Play,
+	PlayIcon,
+	Pause,
+	PauseIcon,
+	SkipForward,
+	SkipForwardIcon,
+	SpeakerSimpleHigh,
+	SpeakerSimpleHighIcon,
+	SpeakerSimpleSlash,
+	SpeakerSimpleSlashIcon,
+	MusicNotes,
+	MusicNotesIcon
 } from '$lib/components/icons/index.js';
 
 describe('Spinner Component (spinCube)', () => {
@@ -171,7 +183,13 @@ describe('Curated Vector Icons', () => {
 		{ name: 'Telegram', component: Telegram },
 		{ name: 'LinkedIn', component: LinkedIn },
 		{ name: 'GitHub', component: GitHub },
-		{ name: 'Google', component: Google }
+		{ name: 'Google', component: Google },
+		{ name: 'Play', component: Play },
+		{ name: 'Pause', component: Pause },
+		{ name: 'SkipForward', component: SkipForward },
+		{ name: 'SpeakerSimpleHigh', component: SpeakerSimpleHigh },
+		{ name: 'SpeakerSimpleSlash', component: SpeakerSimpleSlash },
+		{ name: 'MusicNotes', component: MusicNotes }
 	];
 
 	for (const { name, component } of icons) {
@@ -228,5 +246,11 @@ describe('Curated Vector Icons', () => {
 		expect(GitHub).toBe(GitHubIcon);
 		expect(Google).toBe(GoogleIcon);
 		expect(Share).toBe(ShareIcon);
+		expect(Play).toBe(PlayIcon);
+		expect(Pause).toBe(PauseIcon);
+		expect(SkipForward).toBe(SkipForwardIcon);
+		expect(SpeakerSimpleHigh).toBe(SpeakerSimpleHighIcon);
+		expect(SpeakerSimpleSlash).toBe(SpeakerSimpleSlashIcon);
+		expect(MusicNotes).toBe(MusicNotesIcon);
 	});
 });

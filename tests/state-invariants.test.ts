@@ -76,6 +76,7 @@ describe('Invariant Test: Interactive States & Motion Consistency across Compone
 			'forms/Input.svelte',
 			'forms/Radio.svelte',
 			'forms/Select.svelte',
+			'forms/Slider.svelte',
 			'forms/Switch.svelte',
 			'forms/Tag.svelte',
 			'forms/Tags.svelte',

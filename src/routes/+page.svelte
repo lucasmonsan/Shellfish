@@ -28,6 +28,7 @@
 		ColorPicker,
 		DatePicker,
 		TimePicker,
+		Slider,
 		Button,
 		IconButton,
 		Spinner,
@@ -86,6 +87,12 @@
 		LinkedIn,
 		GitHub,
 		Google,
+		Play,
+		Pause,
+		SkipForward,
+		SpeakerSimpleHigh,
+		SpeakerSimpleSlash,
+		MusicNotes,
 		MONSAN_PALETTE,
 		SHELLFISH_THEME_TOKENS,
 		Tabs,
@@ -192,7 +199,13 @@
 		{ name: 'Telegram', component: Telegram },
 		{ name: 'LinkedIn', component: LinkedIn },
 		{ name: 'GitHub', component: GitHub },
-		{ name: 'Google', component: Google }
+		{ name: 'Google', component: Google },
+		{ name: 'Play', component: Play },
+		{ name: 'Pause', component: Pause },
+		{ name: 'SkipForward', component: SkipForward },
+		{ name: 'SpeakerSimpleHigh', component: SpeakerSimpleHigh },
+		{ name: 'SpeakerSimpleSlash', component: SpeakerSimpleSlash },
+		{ name: 'MusicNotes', component: MusicNotes }
 	];
 
 	const SAMPLE_IMAGE =
@@ -239,6 +252,8 @@
 	let demoColor = $state('#b94b38');
 	let demoDate = $state('2026-10-17');
 	let demoTime = $state('14:30');
+	let demoVolume = $state(75);
+	let demoCrossfade = $state(4);
 	let demoTab = $state('extrato');
 	let demoProgress = $state(68);
 	let demoModalOpen = $state(false);
@@ -1498,6 +1513,44 @@
 							</FormField>
 						</Row>
 					</Column>
+				</Grid>
+			</Column>
+
+			<Divider spacing="xxs" />
+
+			<!-- 7. Slider -->
+			<Column gap="xs">
+				<span class="label">{i18n.t('forms.slider_title')}</span>
+				<Grid minItemWidth={260} gap="md">
+					<Slider
+						bind:value={demoVolume}
+						min={0}
+						max={100}
+						step={1}
+						size="sm"
+						label={i18n.t('forms.slider_volume')}
+						helper={i18n.t('forms.slider_helper')}
+						showValue
+						formatValue={(v) => `${v}%`}
+					/>
+					<Slider
+						bind:value={demoCrossfade}
+						min={0}
+						max={12}
+						step={0.5}
+						size="md"
+						label={i18n.t('forms.slider_crossfade')}
+						showValue
+						formatValue={(v) => `${v}s`}
+					/>
+					<Slider
+						value={40}
+						size="lg"
+						label={i18n.t('forms.error_label')}
+						error={i18n.t('forms.slider_error')}
+						showValue
+					/>
+					<Slider value={50} disabled label={i18n.t('forms.disabled')} showValue />
 				</Grid>
 			</Column>
 		</Card>
