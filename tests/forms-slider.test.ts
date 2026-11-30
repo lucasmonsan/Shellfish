@@ -167,6 +167,20 @@ describe('Slider Form Primitive', () => {
 			props: { value: 50, variant: 'accent', label: 'Accent' }
 		});
 		expect(accentVariant.body).toContain('slider-root md accent');
+		expect(accentVariant.body).toContain('track-border');
+		expect(accentVariant.body).toContain('class="fill');
+		expect(accentVariant.body).not.toMatch(/class="[^"]*\bfill\b[^"]*\bempty\b/);
+		expect(accentVariant.body).not.toMatch(/class="[^"]*\bfill\b[^"]*\bfull\b/);
+
+		const zeroAccent = render(Slider, {
+			props: { value: 0, min: 0, max: 100, variant: 'accent', label: 'Zero' }
+		});
+		expect(zeroAccent.body).toMatch(/class="[^"]*\bfill\b[^"]*\bempty\b/);
+
+		const fullAccent = render(Slider, {
+			props: { value: 100, min: 0, max: 100, variant: 'accent', label: 'Full' }
+		});
+		expect(fullAccent.body).toMatch(/class="[^"]*\bfill\b[^"]*\bfull\b/);
 
 		const invalidAccent = render(Slider, {
 			props: { value: 50, variant: 'accent', size: 'lg', error: 'Out of range' }

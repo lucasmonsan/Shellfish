@@ -81,7 +81,8 @@
 	>
 		<span class="track-wrap">
 			<span class="track" aria-hidden="true">
-				<span class="fill"></span>
+				<span class="track-border"></span>
+				<span class="fill" class:empty={ratio <= 0} class:full={ratio >= 1}></span>
 			</span>
 			<span class="thumb" aria-hidden="true"></span>
 		</span>
@@ -222,22 +223,31 @@
 		height: var(--track-height);
 		box-sizing: border-box;
 		background-color: var(--bg-secondary);
-		border: var(--border-width) solid var(--border-color);
 		border-radius: var(--radius-xs);
 		overflow: hidden;
-		transition:
-			border-color var(--transition-fast),
-			background-color var(--transition-fast);
+		transition: background-color var(--transition-fast);
+	}
+
+	.track-border {
+		position: absolute;
+		inset: 0;
+		box-sizing: border-box;
+		border: var(--border-width) solid var(--border-color);
+		border-radius: var(--radius-xs);
+		pointer-events: none;
+		transition: border-color var(--transition-fast);
 	}
 
 	.fill {
 		position: absolute;
-		top: 0;
-		left: 0;
-		bottom: 0;
-		width: calc(var(--slider-ratio, 0) * 100%);
+		top: var(--border-width);
+		bottom: var(--border-width);
+		left: var(--border-width);
+		width: calc((100% - var(--border-width) * 2) * var(--slider-ratio, 0));
 		background-color: var(--color-primary);
-		transition: background-color var(--transition-fast);
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast);
 	}
 
 	.thumb {
@@ -273,7 +283,7 @@
 		cursor: not-allowed;
 	}
 
-	.slider-control:hover:not(.disabled) .track {
+	.slider-control:hover:not(.disabled) .track-border {
 		border-color: var(--border-strong);
 	}
 
@@ -282,7 +292,7 @@
 		background-color: var(--bg-elevated);
 	}
 
-	.slider-control:has(input:focus-visible):not(.disabled) .track {
+	.slider-control:has(input:focus-visible):not(.disabled) .track-border {
 		border-color: var(--color-outline);
 	}
 
@@ -292,12 +302,22 @@
 		outline-offset: var(--space-xxs);
 	}
 
-	.slider-root.accent .track {
-		border-color: var(--color-primary);
+	.slider-root.accent .fill {
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: calc(var(--slider-ratio, 0) * 100%);
+		box-sizing: border-box;
+		border: var(--border-width) solid var(--color-primary);
+		border-radius: var(--radius-xs) var(--radius-none) var(--radius-none) var(--radius-xs);
 	}
 
-	.slider-root.accent .slider-control:hover:not(.disabled) .track {
-		border-color: var(--color-primary-hover);
+	.slider-root.accent .fill.full {
+		border-radius: var(--radius-xs);
+	}
+
+	.slider-root.accent .fill.empty {
+		border-width: 0;
 	}
 
 	.slider-root.invalid .fill {
@@ -308,7 +328,7 @@
 		border-color: var(--color-danger);
 	}
 
-	.slider-root.accent.invalid .track {
+	.slider-root.accent.invalid .fill {
 		border-color: var(--color-danger);
 	}
 
@@ -330,6 +350,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.track,
+		.track-border,
 		.fill,
 		.thumb {
 			transition: none;
