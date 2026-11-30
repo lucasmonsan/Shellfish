@@ -110,3 +110,73 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
 	/** Additional CSS classes. */
 	class?: string;
 }
+
+/** Event handlers wired onto a DragHandle inside a SortableList. */
+export interface SortableHandleProps {
+	onpointerdown: (event: PointerEvent) => void;
+	onpointermove: (event: PointerEvent) => void;
+	onpointerup: (event: PointerEvent) => void;
+	onpointercancel: (event: PointerEvent) => void;
+	onlostpointercapture: (event: PointerEvent) => void;
+	onkeydown: (event: KeyboardEvent) => void;
+}
+
+/** Options for createSortableList reactive controller. */
+export interface SortableListOptions {
+	/** Callback fired when an item is moved to a different index. */
+	onReorder: (fromIndex: number, toIndex: number) => void;
+	/** Optional getter returning the container element holding [data-sortable-item] children. */
+	getListElement?: () => HTMLElement | undefined;
+	/** Optional getter returning total item count (falls back to DOM query on list element). */
+	getItemCount?: () => number;
+	/** Optional getter returning whether the whole list is disabled. */
+	isDisabled?: () => boolean;
+}
+
+/** Reactive controller returned by createSortableList. */
+export interface SortableListController {
+	readonly draggingIndex: number | null;
+	readonly dropTargetIndex: number | null;
+	readonly disabled: boolean;
+	getHandleProps: (index: number, itemDisabled?: boolean) => SortableHandleProps;
+	cancelDrag: () => void;
+}
+
+/** Context exposed to SortableItem children and nested DragHandle components. */
+export interface SortableItemContext {
+	readonly index: number;
+	readonly isDragging: boolean;
+	readonly isDropTarget: boolean;
+	readonly disabled: boolean;
+	readonly handleProps: SortableHandleProps;
+}
+
+/** Props for the vertical SortableList container primitive. */
+export interface SortableListProps extends HTMLAttributes<HTMLDivElement> {
+	/** Callback fired when an item is reordered via pointer drag or keyboard arrows. */
+	onReorder: (fromIndex: number, toIndex: number) => void;
+	/** Vertical spacing between items. Default: 'xs'. */
+	gap?: Space;
+	/** Disables reordering across all items in the list. Default: false. */
+	disabled?: boolean;
+	/** List items content (typically SortableItem elements). */
+	children?: Snippet;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
+}
+
+/** Props for an individual SortableItem inside a SortableList. */
+export interface SortableItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+	/** Zero-based index of this item in the list. */
+	index: number;
+	/** Disables dragging/reordering for this specific item. Default: false. */
+	disabled?: boolean;
+	/** Item content snippet (optionally receives SortableItemContext). */
+	children?: Snippet<[SortableItemContext]>;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
+}

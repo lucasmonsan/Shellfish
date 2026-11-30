@@ -7,6 +7,7 @@
 		title = label,
 		variant = 'secondary',
 		size = 'md',
+		compact = false,
 		selected,
 		count = 0,
 		loading = false,
@@ -31,6 +32,7 @@
 	variant={selected ? 'primary' : variant}
 	{size}
 	square={true}
+	{compact}
 	ariaLabel={accessibleLabel}
 	aria-pressed={selected}
 	class="{selected ? 'selected' : ''} {className}"

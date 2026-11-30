@@ -23,16 +23,21 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'Grid',
 			'Row',
 			'Section',
+			'SortableList',
+			'SortableItem',
+			'createSortableList',
 
 			// Actions
 			'Button',
 			'IconButton',
+			'DragHandle',
 
 			// Display
 			'Badge',
 			'Card',
 			'Divider',
 			'Image',
+			'Marquee',
 			'Table',
 			'TableHeader',
 			'TableBody',

@@ -32,6 +32,12 @@ export interface ButtonProps extends HTMLButtonAttributes {
 	square?: boolean;
 
 	/**
+	 * Narrow horizontal profile (width: calc(var(--base) * 0.75), padding: 0) aligned with DragHandle.
+	 * Default: false
+	 */
+	compact?: boolean;
+
+	/**
 	 * Explicit loading state.
 	 * Default: false
 	 */
@@ -106,6 +112,12 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 	size?: Size;
 
 	/**
+	 * Narrow horizontal profile (width: calc(var(--base) * 0.75), padding: 0) aligned with DragHandle.
+	 * Default: false
+	 */
+	compact?: boolean;
+
+	/**
 	 * Toggle state (sets aria-pressed and switches to primary highlight).
 	 * Default: false
 	 */
@@ -148,5 +160,23 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 	/**
 	 * Additional CSS classes.
 	 */
+	class?: string;
+}
+
+/** Props for the accessible narrow DragHandle primitive. */
+export interface DragHandleProps extends HTMLButtonAttributes {
+	/** Accessible label fallback for screen readers (defaults to i18n 'dnd.drag_handle'). */
+	label?: string;
+
+	/** Explicit accessible label for screen readers. */
+	ariaLabel?: string;
+
+	/** Control height preset ('sm', 'md', 'lg'). Default: 'sm'. */
+	size?: Size;
+
+	/** Disabled state. Default: false. */
+	disabled?: boolean;
+
+	/** Additional CSS classes. */
 	class?: string;
 }

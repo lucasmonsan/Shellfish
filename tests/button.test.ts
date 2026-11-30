@@ -191,4 +191,31 @@ describe('IconButton Primitive', () => {
 		expect(result.body).toContain('5');
 		expect(result.body).toContain('aria-label="Notificações: 5"');
 	});
+
+	it('supports compact narrow mode aligned with DragHandle and forwards Popover ariaProps', () => {
+		const iconSnippet = createRawSnippet(() => ({
+			render: () => '<svg></svg>'
+		}));
+
+		const result = render(IconButton, {
+			props: {
+				label: 'Opções da faixa',
+				compact: true,
+				size: 'sm',
+				variant: 'ghost',
+				'aria-haspopup': 'dialog',
+				'aria-expanded': true,
+				'aria-controls': 'popover-123',
+				children: iconSnippet
+			}
+		});
+
+		expect(result.body).toContain('compact');
+		expect(result.body).toContain('square');
+		expect(result.body).toContain('ghost');
+		expect(result.body).toContain('sm');
+		expect(result.body).toContain('aria-haspopup="dialog"');
+		expect(result.body).toContain('aria-expanded="true"');
+		expect(result.body).toContain('aria-controls="popover-123"');
+	});
 });

@@ -69,6 +69,7 @@ describe('Invariant Test: Interactive States & Motion Consistency across Compone
 	it('guarantees that all interactive form and action primitives implement focus indicators (:focus-visible or :focus-within)', () => {
 		const interactiveComponents = [
 			'actions/Button.svelte',
+			'actions/DragHandle.svelte',
 			'forms/Checkbox.svelte',
 			'forms/ColorPicker.svelte',
 			'forms/DatePicker.svelte',
