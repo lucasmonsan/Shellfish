@@ -204,4 +204,55 @@ describe('Image Display Primitive', () => {
 		expect(result.body).toContain('aria-label="Entrar na conta"');
 		expect(result.body).toContain('data-icon="user"');
 	});
+
+	it('renders overlay centered over loaded image with default always visibility and active state', () => {
+		const playOverlay = createRawSnippet(() => ({
+			render: () => '<svg data-icon="play"></svg>'
+		}));
+
+		const result = render(Image, {
+			props: {
+				src: 'https://example.com/cover.jpg',
+				alt: 'Capa do álbum',
+				ariaLabel: 'Tocar faixa',
+				size: 'md',
+				bordered: true,
+				active: true,
+				onclick: () => {},
+				overlay: playOverlay
+			}
+		});
+
+		expect(result.body).toContain('<button');
+		expect(result.body).toContain('type="button"');
+		expect(result.body).toContain('active');
+		expect(result.body).toContain('overlay-content overlay-always');
+		expect(result.body).toContain('aria-hidden="true"');
+		expect(result.body).toContain('data-icon="play"');
+	});
+
+	it('supports overlayVisibility="hover" and omits fallback-content when overlay is present without src', () => {
+		const playOverlay = createRawSnippet(() => ({
+			render: () => '<svg data-icon="pause"></svg>'
+		}));
+		const childFallback = createRawSnippet(() => ({
+			render: () => '<span data-testid="hidden-fallback">Fallback</span>'
+		}));
+
+		const result = render(Image, {
+			props: {
+				alt: 'Capa sem imagem',
+				fallback: 'AB',
+				overlayVisibility: 'hover',
+				overlay: playOverlay,
+				children: childFallback
+			}
+		});
+
+		expect(result.body).toContain('overlay-content overlay-hover');
+		expect(result.body).toContain('data-icon="pause"');
+		expect(result.body).not.toContain('fallback-content');
+		expect(result.body).not.toContain('hidden-fallback');
+		expect(result.body).not.toContain('fallback-text');
+	});
 });

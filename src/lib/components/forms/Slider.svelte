@@ -11,6 +11,7 @@
 		helper,
 		error,
 		invalid = false,
+		variant = 'default',
 		size = 'md',
 		trackPadding,
 		showValue = false,
@@ -53,7 +54,7 @@
 </script>
 
 <div
-	class="slider-root {size} {className}"
+	class="slider-root {size} {variant} {className}"
 	class:block
 	class:disabled
 	class:invalid={isInvalid}
@@ -291,11 +292,23 @@
 		outline-offset: var(--space-xxs);
 	}
 
+	.slider-root.accent .track {
+		border-color: var(--color-primary);
+	}
+
+	.slider-root.accent .slider-control:hover:not(.disabled) .track {
+		border-color: var(--color-primary-hover);
+	}
+
 	.slider-root.invalid .fill {
 		background-color: var(--color-danger);
 	}
 
 	.slider-root.invalid .thumb {
+		border-color: var(--color-danger);
+	}
+
+	.slider-root.accent.invalid .track {
 		border-color: var(--color-danger);
 	}
 
