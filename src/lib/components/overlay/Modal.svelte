@@ -3,6 +3,7 @@
 	import type { ModalProps } from '$lib/types/overlay.js';
 	import { overlayStack } from '$lib/utils/overlay.svelte.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
+	import IconButton from '$lib/components/actions/IconButton.svelte';
 	import X from '$lib/components/icons/X.svelte';
 
 	let {
@@ -176,14 +177,14 @@
 				{#if header}
 					{@render header(close)}
 				{:else if showCloseButton}
-					<button
-						type="button"
-						class="modal-close-btn"
-						aria-label={closeLabel || i18n.t('dialog.close')}
+					<IconButton
+						variant="ghost-danger"
+						size="sm"
+						label={closeLabel || i18n.t('dialog.close')}
 						onclick={close}
 					>
 						<X size={16} />
-					</button>
+					</IconButton>
 				{/if}
 			</header>
 		{/if}
@@ -304,37 +305,6 @@
 		font-weight: 600;
 		color: var(--text-primary);
 		line-height: 1.25;
-	}
-
-	.modal-close-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: var(--control-height-sm);
-		height: var(--control-height-sm);
-		padding: 0;
-		margin: 0;
-		border: var(--border-width) solid transparent;
-		border-radius: var(--radius-xs);
-		background-color: transparent;
-		color: var(--color-danger);
-		cursor: pointer;
-		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast),
-			border-color var(--transition-fast);
-		flex-shrink: 0;
-	}
-
-	.modal-close-btn:hover {
-		background-color: var(--color-danger);
-		color: var(--color-on-solid);
-		border-color: var(--color-danger);
-	}
-
-	.modal-close-btn:focus-visible {
-		outline: var(--focus-ring-width) solid var(--focus-ring-color);
-		outline-offset: 1px;
 	}
 
 	.modal-body {

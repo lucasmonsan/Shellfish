@@ -295,6 +295,17 @@
 		background-color: var(--bg-secondary);
 	}
 
+	.ghost-danger {
+		background-color: transparent;
+		color: var(--color-danger);
+		border-color: transparent;
+	}
+
+	.ghost-danger:hover:not(:disabled):not(.loading) {
+		background-color: var(--color-danger);
+		color: var(--color-on-solid);
+	}
+
 	.danger {
 		background-color: var(--color-danger);
 		color: var(--color-on-solid);
