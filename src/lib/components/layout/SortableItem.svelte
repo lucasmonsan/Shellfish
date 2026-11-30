@@ -85,17 +85,15 @@
 		position: relative;
 		box-sizing: border-box;
 		border-radius: var(--radius-xs);
-		transition:
-			opacity var(--transition-fast),
-			outline-color var(--transition-fast);
+		transition: opacity var(--transition-fast);
 	}
 
 	.sortable-item.is-dragging {
-		opacity: 0.5;
+		opacity: 0.55;
 	}
 
 	.sortable-item.is-drop-target {
-		outline: var(--border-width) solid var(--color-primary);
+		outline: var(--border-width) dashed var(--color-primary);
 		outline-offset: var(--space-xxs);
 	}
 
