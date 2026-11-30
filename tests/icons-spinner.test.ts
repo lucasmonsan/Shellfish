@@ -41,6 +41,8 @@ import {
 	Upload,
 	ListBullets,
 	BarChart,
+	DotsSixVertical,
+	DotsSixVerticalIcon,
 	DotsThreeVertical,
 	Sparkles,
 	Zap,
@@ -165,6 +167,7 @@ describe('Curated Vector Icons', () => {
 		{ name: 'Upload', component: Upload },
 		{ name: 'ListBullets', component: ListBullets },
 		{ name: 'BarChart', component: BarChart },
+		{ name: 'DotsSixVertical', component: DotsSixVertical },
 		{ name: 'DotsThreeVertical', component: DotsThreeVertical },
 		{ name: 'Sparkles', component: Sparkles },
 		{ name: 'Zap', component: Zap },
@@ -253,6 +256,7 @@ describe('Curated Vector Icons', () => {
 		expect(Pause).toBe(PauseIcon);
 		expect(SkipBack).toBe(SkipBackIcon);
 		expect(SkipForward).toBe(SkipForwardIcon);
+		expect(DotsSixVertical).toBe(DotsSixVerticalIcon);
 		expect(SpeakerSimpleHigh).toBe(SpeakerSimpleHighIcon);
 		expect(SpeakerSimpleSlash).toBe(SpeakerSimpleSlashIcon);
 		expect(MusicNotes).toBe(MusicNotesIcon);

@@ -73,6 +73,8 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'SkipBackIcon',
 			'SkipForward',
 			'SkipForwardIcon',
+			'DotsSixVertical',
+			'DotsSixVerticalIcon',
 			'SpeakerSimpleHigh',
 			'SpeakerSimpleHighIcon',
 			'SpeakerSimpleSlash',
