@@ -4,13 +4,16 @@
 	import type { SortableItemContext } from '$lib/types/layout.js';
 	import { SORTABLE_ITEM_CONTEXT_KEY } from '$lib/utils/sortable.svelte.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
+	import IconButton from './IconButton.svelte';
 	import DotsSixVertical from '../icons/DotsSixVertical.svelte';
 
 	let {
 		label,
 		ariaLabel,
 		title,
+		variant = 'ghost',
 		size = 'sm',
+		compact = true,
 		disabled = false,
 		type = 'button',
 		onpointerdown,
@@ -68,13 +71,15 @@
 	}
 </script>
 
-<button
+<IconButton
 	{type}
+	{variant}
+	{size}
+	{compact}
 	disabled={effectiveDisabled}
-	aria-label={resolvedAriaLabel}
+	label={resolvedAriaLabel}
 	title={title ?? resolvedAriaLabel}
-	class="drag-handle {size} {className}"
-	class:dragging={Boolean(itemCtx?.isDragging)}
+	class="drag-handle {itemCtx?.isDragging ? 'dragging' : ''} {className}"
 	onpointerdown={handlePointerDown}
 	onpointermove={handlePointerMove}
 	onpointerup={handlePointerUp}
@@ -84,74 +89,17 @@
 	{...restProps}
 >
 	<DotsSixVertical size={iconSize} />
-</button>
+</IconButton>
 
 <style>
-	button.drag-handle {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		box-sizing: border-box;
-		width: calc(var(--base) * 1.5);
-		min-width: calc(var(--base) * 1.5);
-		padding: 0;
-		margin: 0;
-		border: var(--border-width) solid transparent;
-		border-radius: var(--radius-xs);
-		background-color: transparent;
-		color: var(--text-muted);
-		flex-shrink: 0;
-		white-space: nowrap;
+	:global(button.drag-handle) {
 		touch-action: none;
-		user-select: none;
 		cursor: grab;
-		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast),
-			border-color var(--transition-fast),
-			opacity var(--transition-fast);
 	}
 
-	button.drag-handle.sm {
-		height: var(--control-height-sm);
-		min-height: var(--control-height-sm);
-	}
-
-	button.drag-handle.md {
-		height: var(--control-height);
-		min-height: var(--control-height);
-	}
-
-	button.drag-handle.lg {
-		height: var(--control-height-lg);
-		min-height: var(--control-height-lg);
-	}
-
-	button.drag-handle:hover:not(:disabled) {
-		background-color: var(--bg-secondary);
-		color: var(--text-primary);
-	}
-
-	button.drag-handle:active:not(:disabled),
-	button.drag-handle.dragging:not(:disabled) {
+	:global(button.drag-handle:active:not(:disabled)),
+	:global(button.drag-handle.dragging:not(:disabled)) {
 		cursor: grabbing;
 		color: var(--color-primary);
-		background-color: var(--color-primary-subtle);
-	}
-
-	button.drag-handle:focus-visible {
-		outline: var(--border-width) solid var(--color-primary);
-		outline-offset: var(--space-xxs);
-	}
-
-	button.drag-handle:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		button.drag-handle {
-			transition: none;
-		}
 	}
 </style>

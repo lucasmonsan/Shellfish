@@ -2,8 +2,8 @@ import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { Variant, Size } from './tokens.js';
 
-/** Button visual variant, including ghost-danger for discreet destructive actions. */
-export type ButtonVariant = Variant | 'ghost-danger';
+/** Button visual variant, including ghost-danger and plain (borderless/no-background) actions. */
+export type ButtonVariant = Variant | 'ghost-danger' | 'plain';
 
 /** Props for the semantic Button primitive. */
 export interface ButtonProps extends HTMLButtonAttributes {
@@ -164,15 +164,24 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 }
 
 /** Props for the accessible narrow DragHandle primitive. */
-export interface DragHandleProps extends HTMLButtonAttributes {
+export interface DragHandleProps extends Omit<
+	IconButtonProps,
+	'label' | 'children' | 'selected' | 'count' | 'loading'
+> {
 	/** Accessible label fallback for screen readers (defaults to i18n 'dnd.drag_handle'). */
 	label?: string;
 
 	/** Explicit accessible label for screen readers. */
 	ariaLabel?: string;
 
+	/** Button visual variant ('ghost', 'plain', etc.). Default: 'ghost'. */
+	variant?: ButtonVariant;
+
 	/** Control height preset ('sm', 'md', 'lg'). Default: 'sm'. */
 	size?: Size;
+
+	/** Narrow horizontal profile aligned with IconButton compact. Default: true. */
+	compact?: boolean;
 
 	/** Disabled state. Default: false. */
 	disabled?: boolean;
