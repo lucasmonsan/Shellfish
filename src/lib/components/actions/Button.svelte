@@ -236,8 +236,8 @@
 	}
 
 	button.compact {
-		width: calc(var(--base) * 0.75);
-		min-width: calc(var(--base) * 0.75);
+		width: calc(var(--base) * 1.5);
+		min-width: calc(var(--base) * 1.5);
 		height: var(--btn-min-height);
 		padding: 0;
 		flex-shrink: 0;

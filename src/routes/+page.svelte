@@ -1645,9 +1645,28 @@
 											<span class="mono" style="flex-shrink: 0;">· {track.duration}</span>
 										</Row>
 									</Column>
-									<IconButton compact size="sm" variant="ghost" label={i18n.t('catalog.row_menu')}>
-										<DotsThreeVertical size={16} />
-									</IconButton>
+									<Popover align="end" placement="auto" ariaLabel={i18n.t('catalog.row_menu')}>
+										{#snippet trigger(toggle, open, ariaProps)}
+											<IconButton
+												compact
+												size="sm"
+												variant="ghost"
+												selected={open}
+												label={i18n.t('catalog.row_menu')}
+												onclick={toggle}
+												{...ariaProps}
+											>
+												<DotsThreeVertical size={16} />
+											</IconButton>
+										{/snippet}
+										{#snippet children(close)}
+											<Card variant="primary" padding="xs" gap="xxs">
+												<Button variant="ghost" size="sm" onclick={close}>
+													{i18n.t('dialog.close')}
+												</Button>
+											</Card>
+										{/snippet}
+									</Popover>
 								</Row>
 							</Card>
 						</SortableItem>

@@ -92,8 +92,8 @@
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		width: calc(var(--base) * 0.75);
-		min-width: calc(var(--base) * 0.75);
+		width: calc(var(--base) * 1.5);
+		min-width: calc(var(--base) * 1.5);
 		padding: 0;
 		margin: 0;
 		border: var(--border-width) solid transparent;

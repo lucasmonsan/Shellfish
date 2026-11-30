@@ -32,7 +32,7 @@ export interface ButtonProps extends HTMLButtonAttributes {
 	square?: boolean;
 
 	/**
-	 * Narrow horizontal profile (width: calc(var(--base) * 0.75), padding: 0) aligned with DragHandle.
+	 * Narrow horizontal profile (width: calc(var(--base) * 1.5), padding: 0) aligned with DragHandle.
 	 * Default: false
 	 */
 	compact?: boolean;
@@ -112,7 +112,7 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 	size?: Size;
 
 	/**
-	 * Narrow horizontal profile (width: calc(var(--base) * 0.75), padding: 0) aligned with DragHandle.
+	 * Narrow horizontal profile (width: calc(var(--base) * 1.5), padding: 0) aligned with DragHandle.
 	 * Default: false
 	 */
 	compact?: boolean;
