@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { RowProps } from '$lib/types/layout.js';
+	import { resolveSpacePadding } from '$lib/utils/spacing.js';
 
 	let {
 		children,
@@ -13,13 +14,15 @@
 		style = '',
 		...restProps
 	}: RowProps = $props();
+
+	let resolvedPadding = $derived(resolveSpacePadding(padding));
 </script>
 
 <div
 	class="row align-{align} justify-{justify} {className}"
 	class:wrap
 	class:full-width={fullWidth}
-	style="--row-gap: var(--space-{gap}); --row-pad: var(--space-{padding}); {style}"
+	style="--row-gap: var(--space-{gap}); --row-pad: {resolvedPadding.css}; {style}"
 	{...restProps}
 >
 	{#if children}

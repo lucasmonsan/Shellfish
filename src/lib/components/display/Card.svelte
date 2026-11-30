@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { CardProps } from '$lib/types/display.js';
+	import { resolveSpacePadding } from '$lib/utils/spacing.js';
 
 	let {
 		children,
@@ -11,11 +12,13 @@
 		style = '',
 		...restProps
 	}: CardProps = $props();
+
+	let resolvedPadding = $derived(resolveSpacePadding(padding));
 </script>
 
 <article
 	class="{variant} align-{align} {className}"
-	style="--card-pad: var(--space-{padding}); --card-gap: var(--space-{gap}); {style}"
+	style="--card-pad: {resolvedPadding.css}; --card-gap: var(--space-{gap}); {style}"
 	{...restProps}
 >
 	{#if children}

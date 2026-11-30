@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SectionProps } from '$lib/types/layout.js';
+	import { resolveSpacePadding } from '$lib/utils/spacing.js';
 
 	let {
 		children,
@@ -11,12 +12,14 @@
 		style = '',
 		...restProps
 	}: SectionProps = $props();
+
+	let resolvedPadding = $derived(resolveSpacePadding(padding));
 </script>
 
 <section
 	class="{maxWidth ? `max-w-${maxWidth}` : ''} {className}"
 	class:contained
-	style="--section-gap: var(--space-{gap}); --section-pad: var(--space-{padding}); {style}"
+	style="--section-gap: var(--space-{gap}); --section-pad: {resolvedPadding.css}; --section-pad-top: {resolvedPadding.top}; {style}"
 	{...restProps}
 >
 	{#if children}

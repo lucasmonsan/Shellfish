@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { Variant, Size, Space, Radius } from './tokens.js';
+import type { Variant, Size, Space, SpacePadding, Radius } from './tokens.js';
 
 /** Surface variants for the Card primitive. */
 export type CardVariant = 'elevated' | 'primary' | 'secondary' | 'outlined';
@@ -11,8 +11,8 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 	children?: Snippet;
 	/** Surface style. Default: 'elevated'. */
 	variant?: CardVariant;
-	/** Inner padding token. Default: 'lg'. */
-	padding?: Space;
+	/** Inner padding token(s) (1 to 4 Space values). Default: 'lg'. */
+	padding?: SpacePadding;
 	/** Spacing between direct children. Default: 'sm'. */
 	gap?: Space;
 	/** Cross-axis alignment of children. Default: 'stretch'. */

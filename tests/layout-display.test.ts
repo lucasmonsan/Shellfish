@@ -10,6 +10,7 @@ import {
 	Badge,
 	Divider,
 	FloatingBanner,
+	resolveSpacePadding,
 	SHELLFISH_THEME_TOKENS
 } from '$lib/index.js';
 
@@ -243,5 +244,60 @@ describe('Display Primitives (Card, Badge, Divider)', () => {
 		expect(vertical.body).toContain('role="separator"');
 		expect(vertical.body).toContain('aria-orientation="vertical"');
 		expect(vertical.body).toContain('vertical');
+	});
+
+	it('resolves 1-to-4 SpacePadding tuples across resolveSpacePadding, Section, Row, Column, Grid, and Card', () => {
+		const children = createRawSnippet(() => ({
+			render: () => '<span>Conteúdo</span>'
+		}));
+
+		expect(resolveSpacePadding('sm')).toEqual({
+			top: 'var(--space-sm)',
+			right: 'var(--space-sm)',
+			bottom: 'var(--space-sm)',
+			left: 'var(--space-sm)',
+			css: 'var(--space-sm)'
+		});
+		expect(resolveSpacePadding(['sm', 'md'])).toEqual({
+			top: 'var(--space-sm)',
+			right: 'var(--space-md)',
+			bottom: 'var(--space-sm)',
+			left: 'var(--space-md)',
+			css: 'var(--space-sm) var(--space-md)'
+		});
+		expect(resolveSpacePadding(['sm', 'md', 'lg'])).toEqual({
+			top: 'var(--space-sm)',
+			right: 'var(--space-md)',
+			bottom: 'var(--space-lg)',
+			left: 'var(--space-md)',
+			css: 'var(--space-sm) var(--space-md) var(--space-lg)'
+		});
+		expect(resolveSpacePadding(['none', 'xs', 'sm', 'lg'])).toEqual({
+			top: 'var(--space-none)',
+			right: 'var(--space-xs)',
+			bottom: 'var(--space-sm)',
+			left: 'var(--space-lg)',
+			css: 'var(--space-none) var(--space-xs) var(--space-sm) var(--space-lg)'
+		});
+
+		const sec2 = render(Section, { props: { padding: ['sm', 'md'], children } });
+		expect(sec2.body).toContain('--section-pad: var(--space-sm) var(--space-md)');
+		expect(sec2.body).toContain('--section-pad-top: var(--space-sm)');
+
+		const row3 = render(Row, { props: { padding: ['xs', 'md', 'sm'], children } });
+		expect(row3.body).toContain('--row-pad: var(--space-xs) var(--space-md) var(--space-sm)');
+
+		const col4 = render(Column, {
+			props: { padding: ['none', 'sm', 'xs', 'md'], children }
+		});
+		expect(col4.body).toContain(
+			'--col-pad: var(--space-none) var(--space-sm) var(--space-xs) var(--space-md)'
+		);
+
+		const grid2 = render(Grid, { props: { padding: ['xs', 'lg'], children } });
+		expect(grid2.body).toContain('--grid-pad: var(--space-xs) var(--space-lg)');
+
+		const card2 = render(Card, { props: { padding: ['sm', 'lg'], children } });
+		expect(card2.body).toContain('--card-pad: var(--space-sm) var(--space-lg)');
 	});
 });

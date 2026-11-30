@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { GridProps } from '$lib/types/layout.js';
+	import { resolveSpacePadding } from '$lib/utils/spacing.js';
 
 	let {
 		children,
@@ -13,6 +14,8 @@
 		style = '',
 		...restProps
 	}: GridProps = $props();
+
+	let resolvedPadding = $derived(resolveSpacePadding(padding));
 
 	let colsStyle = $derived.by(() => {
 		const parts: string[] = [];
@@ -35,7 +38,7 @@
 		: ''} {className}"
 	class:has-cols-md={typeof columnsMd === 'number' && columnsMd > 0}
 	class:fill-last={fillLastItem}
-	style="{colsStyle} --grid-gap: var(--space-{gap}); --grid-pad: var(--space-{padding}); {style}"
+	style="{colsStyle} --grid-gap: var(--space-{gap}); --grid-pad: {resolvedPadding.css}; {style}"
 	{...restProps}
 >
 	{#if children}

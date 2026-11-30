@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { Space } from './tokens.js';
+import type { Space, SpacePadding } from './tokens.js';
 
 /** Flex alignment options. */
 export type FlexAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
@@ -37,8 +37,8 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
 	children?: Snippet;
 	/** Vertical spacing between children. Default: 'md'. */
 	gap?: Space;
-	/** Inner padding token. Default: 'none'. */
-	padding?: Space;
+	/** Inner padding token(s) (1 to 4 Space values). Default: 'none'. */
+	padding?: SpacePadding;
 	/** Centers the section with --container-max-width. Default: false. */
 	contained?: boolean;
 	/** Contained width preset ('sm' | 'md' | 'lg' | 'xl' | 'full'). Centers with margin-inline: auto. */
@@ -53,8 +53,8 @@ export interface RowProps extends HTMLAttributes<HTMLDivElement> {
 	children?: Snippet;
 	/** Spacing between items. Default: 'sm'. */
 	gap?: Space;
-	/** Inner padding token. Default: 'none'. */
-	padding?: Space;
+	/** Inner padding token(s) (1 to 4 Space values). Default: 'none'. */
+	padding?: SpacePadding;
 	/** Cross-axis alignment. Default: 'center'. */
 	align?: FlexAlign;
 	/** Main-axis justification. Default: 'start'. */
@@ -73,8 +73,8 @@ export interface ColumnProps extends HTMLAttributes<HTMLDivElement> {
 	children?: Snippet;
 	/** Spacing between items. Default: 'sm'. */
 	gap?: Space;
-	/** Inner padding token. Default: 'none'. */
-	padding?: Space;
+	/** Inner padding token(s) (1 to 4 Space values). Default: 'none'. */
+	padding?: SpacePadding;
 	/** Cross-axis alignment. Default: 'stretch'. */
 	align?: FlexAlign;
 	/** Main-axis justification. Default: 'start'. */
@@ -97,8 +97,8 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
 	children?: Snippet;
 	/** Spacing between grid cells. Default: 'sm'. */
 	gap?: Space;
-	/** Inner padding token. Default: 'none'. */
-	padding?: Space;
+	/** Inner padding token(s) (1 to 4 Space values). Default: 'none'. */
+	padding?: SpacePadding;
 	/** Fixed column count. If omitted, uses auto-fill with minItemWidth. */
 	columns?: number;
 	/** Responsive column count applied at >= 768px (md breakpoint). */

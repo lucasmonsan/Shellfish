@@ -1,6 +1,10 @@
 /** Supported spacing token. */
 export type Space = 'none' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
+/** CSS-style 1-to-4 value spacing tuple for padding props. */
+export type SpacePadding =
+	Space | [Space, Space] | [Space, Space, Space] | [Space, Space, Space, Space];
+
 /** Supported radius token. */
 export type Radius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
 
