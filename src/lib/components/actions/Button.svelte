@@ -316,6 +316,25 @@
 		color: var(--color-on-solid);
 	}
 
+	.plain {
+		background-color: transparent;
+		color: var(--text-muted);
+		border-color: transparent;
+		border-width: 0;
+	}
+
+	.plain:hover:not(:disabled):not(.loading) {
+		background-color: transparent;
+		color: var(--text-primary);
+		border-color: transparent;
+	}
+
+	.plain:active:not(:disabled):not(.loading) {
+		background-color: transparent;
+		color: var(--color-primary);
+		border-color: transparent;
+	}
+
 	.danger {
 		background-color: var(--color-danger);
 		color: var(--color-on-solid);

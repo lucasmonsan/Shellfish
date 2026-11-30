@@ -51,7 +51,6 @@ describe('Invariant Test: Universal Controls, Geometry & RestProps (SF-A03, SF-V
 		const inlineControls = [
 			'actions/Button.svelte',
 			'actions/IconButton.svelte',
-			'actions/DragHandle.svelte',
 			'forms/Input.svelte',
 			'forms/Select.svelte',
 			'forms/Tags.svelte',
@@ -83,12 +82,7 @@ describe('Invariant Test: Universal Controls, Geometry & RestProps (SF-A03, SF-V
 	});
 
 	it('guarantees Rule SF-V05: single-line action and badge primitives enforce white-space: nowrap and flex-shrink: 0', () => {
-		const actionPrimitives = [
-			'actions/Button.svelte',
-			'actions/DragHandle.svelte',
-			'display/Badge.svelte',
-			'forms/Tag.svelte'
-		];
+		const actionPrimitives = ['actions/Button.svelte', 'display/Badge.svelte', 'forms/Tag.svelte'];
 
 		const violations: string[] = [];
 
@@ -108,11 +102,15 @@ describe('Invariant Test: Universal Controls, Geometry & RestProps (SF-A03, SF-V
 			}
 		}
 
-		// Garante que IconButton delega para Button com square={true}
+		// Garante que IconButton delega para Button com square={true} e DragHandle delega para IconButton
 		const iconButtonPath = path.join(componentsDir, 'actions/IconButton.svelte');
 		const iconBtnContent = fs.readFileSync(iconButtonPath, 'utf8');
 		expect(iconBtnContent).toContain('<Button');
 		expect(iconBtnContent).toContain('square={true}');
+
+		const dragHandlePath = path.join(componentsDir, 'actions/DragHandle.svelte');
+		const dragHandleContent = fs.readFileSync(dragHandlePath, 'utf8');
+		expect(dragHandleContent).toContain('<IconButton');
 
 		expect(
 			violations,

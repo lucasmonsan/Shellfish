@@ -4,17 +4,21 @@ import { DragHandle, createSortableList } from '$lib/index.js';
 import SortableTestFixture from './SortableTestFixture.svelte';
 
 describe('DragHandle & Vertical SortableList System', () => {
-	it('renders DragHandle as native <button type="button"> with DotsSixVertical and accessible label', () => {
+	it('renders DragHandle via IconButton with DotsSixVertical, compact mode, and plain variant', () => {
 		const result = render(DragHandle, {
 			props: {
 				ariaLabel: 'Mover faixa',
-				size: 'sm'
+				size: 'sm',
+				variant: 'plain'
 			}
 		});
 
 		expect(result.body).toContain('<button');
 		expect(result.body).toContain('type="button"');
-		expect(result.body).toContain('drag-handle sm');
+		expect(result.body).toContain('drag-handle');
+		expect(result.body).toContain('compact');
+		expect(result.body).toContain('plain');
+		expect(result.body).toContain('sm');
 		expect(result.body).toContain('aria-label="Mover faixa"');
 		expect(result.body).toContain('title="Mover faixa"');
 		expect(result.body).toContain('<svg');

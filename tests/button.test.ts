@@ -31,6 +31,7 @@ describe('Button Primitive', () => {
 			'outline',
 			'ghost',
 			'ghost-danger',
+			'plain',
 			'danger',
 			'error',
 			'warning',
