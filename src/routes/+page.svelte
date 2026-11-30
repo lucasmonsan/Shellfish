@@ -262,6 +262,7 @@
 	let demoTime = $state('14:30');
 	let demoVolume = $state(75);
 	let demoCrossfade = $state(4);
+	let coverPlaying = $state(false);
 	let demoTracks = $state([
 		{ id: 't1', title: 'Oceano', artist: 'Djavan', duration: '4:56' },
 		{
@@ -891,7 +892,7 @@
 								alt={i18n.t('image.avatar_sample_alt')}
 								ariaLabel={i18n.t('catalog.avatar_menu')}
 								bordered
-								style={open ? 'border-color: var(--color-primary);' : ''}
+								active={open}
 								onclick={toggle}
 								{...ariaProps}
 							>
@@ -913,6 +914,25 @@
 							</Card>
 						{/snippet}
 					</Popover>
+
+					<!-- Interactive Image with Play/Pause Overlay -->
+					<Image
+						size="md"
+						src={SAMPLE_IMAGE}
+						alt={i18n.t('image.sample_alt')}
+						ariaLabel={i18n.t('image.sample_alt')}
+						bordered
+						active={coverPlaying}
+						onclick={() => (coverPlaying = !coverPlaying)}
+					>
+						{#snippet overlay()}
+							{#if coverPlaying}
+								<Pause size={18} />
+							{:else}
+								<Play size={18} />
+							{/if}
+						{/snippet}
+					</Image>
 				</Row>
 			</Column>
 		</Card>
@@ -1612,6 +1632,14 @@
 						bind:value={demoVolume}
 						size="sm"
 						trackPadding="none"
+						label={i18n.t('forms.slider_volume')}
+						showValue
+						formatValue={(v) => `${v}%`}
+					/>
+					<Slider
+						bind:value={demoVolume}
+						variant="accent"
+						size="md"
 						label={i18n.t('forms.slider_volume')}
 						showValue
 						formatValue={(v) => `${v}%`}

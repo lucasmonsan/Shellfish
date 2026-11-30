@@ -156,4 +156,22 @@ describe('Slider Form Primitive', () => {
 		expect(tuplePadding.body).toContain('--slider-pt: var(--space-none);');
 		expect(tuplePadding.body).toContain('--slider-pb: var(--space-sm);');
 	});
+
+	it('defaults to variant="default" and applies accent class for variant="accent"', () => {
+		const defaultVariant = render(Slider, {
+			props: { value: 50, label: 'Default' }
+		});
+		expect(defaultVariant.body).toContain('slider-root md default');
+
+		const accentVariant = render(Slider, {
+			props: { value: 50, variant: 'accent', label: 'Accent' }
+		});
+		expect(accentVariant.body).toContain('slider-root md accent');
+
+		const invalidAccent = render(Slider, {
+			props: { value: 50, variant: 'accent', size: 'lg', error: 'Out of range' }
+		});
+		expect(invalidAccent.body).toContain('slider-root lg accent');
+		expect(invalidAccent.body).toContain('invalid');
+	});
 });

@@ -590,6 +590,9 @@ export interface TimePickerProps extends Omit<HTMLInputAttributes, 'size' | 'typ
 	style?: string;
 }
 
+/** Visual variant for the Slider primitive. */
+export type SliderVariant = 'default' | 'accent';
+
 /** Props for the atomic Slider primitive. */
 export interface SliderProps extends Omit<HTMLInputAttributes, 'size' | 'type' | 'value'> {
 	/** Two-way bindable numeric slider value. Default: 0 */
@@ -618,6 +621,9 @@ export interface SliderProps extends Omit<HTMLInputAttributes, 'size' | 'type' |
 
 	/** Whether the slider is in an invalid/error state. Default: false */
 	invalid?: boolean;
+
+	/** Visual style variant ('default' neutral track border, 'accent' matched track border). Default: 'default' */
+	variant?: SliderVariant;
 
 	/** Visual size preset ('sm', 'md', 'lg') derived from fluid --base. Default: 'md' */
 	size?: Size;

@@ -19,6 +19,9 @@
 		height,
 		fallback,
 		children,
+		overlay,
+		overlayVisibility = 'always',
+		active = false,
 		loading = 'lazy',
 		decoding = 'async',
 		bordered = false,
@@ -122,7 +125,7 @@
 		</div>
 	{/if}
 
-	{#if isFallbackVisible}
+	{#if isFallbackVisible && !overlay}
 		<div class="fallback-content" aria-hidden="true">
 			{#if typeof fallback === 'function'}
 				{@render (fallback as Snippet)()}
@@ -135,6 +138,12 @@
 			{/if}
 		</div>
 	{/if}
+
+	{#if overlay}
+		<div class="overlay-content overlay-{overlayVisibility}" aria-hidden="true">
+			{@render overlay()}
+		</div>
+	{/if}
 {/snippet}
 
 {#if isInteractive}
@@ -145,6 +154,7 @@
 		class="sf-image interactive radius-{radius} {className}"
 		class:bordered
 		class:transparent
+		class:active
 		class:loaded={isLoaded && !isFallbackVisible}
 		class:fallback={isFallbackVisible}
 		style="{dynamicStyles} {style}"
@@ -158,6 +168,7 @@
 		class="sf-image radius-{radius} {className}"
 		class:bordered
 		class:transparent
+		class:active
 		class:loaded={isLoaded && !isFallbackVisible}
 		class:fallback={isFallbackVisible}
 		style="{dynamicStyles} {style}"
@@ -211,6 +222,14 @@
 
 	button.sf-image.bordered:hover:not(:disabled) {
 		border-color: var(--border-strong);
+	}
+
+	.sf-image.bordered.active {
+		border-color: var(--color-primary);
+	}
+
+	.sf-image.active:not(.bordered) {
+		outline: var(--border-width) solid var(--color-primary);
 	}
 
 	button.sf-image:focus-visible {
@@ -305,9 +324,33 @@
 		max-height: 80%;
 	}
 
+	.overlay-content {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: inherit;
+		background-color: var(--bg-overlay);
+		color: var(--color-on-solid);
+		pointer-events: none;
+		transition: opacity var(--transition-fast);
+	}
+
+	.overlay-hover {
+		opacity: 0;
+	}
+
+	.sf-image:hover .overlay-hover,
+	.sf-image:focus-visible .overlay-hover,
+	.sf-image.active .overlay-hover {
+		opacity: 1;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		img,
-		button.sf-image {
+		button.sf-image,
+		.overlay-content {
 			transition: none;
 		}
 	}

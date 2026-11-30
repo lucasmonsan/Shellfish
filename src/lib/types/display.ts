@@ -53,6 +53,9 @@ export type ImageFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 /** Aspect ratio presets or arbitrary CSS aspect ratio string. */
 export type ImageAspectRatio = '1/1' | '16/9' | '4/3' | '3/2' | '2/1' | 'auto' | (string & {});
 
+/** Overlay visibility mode for Image. */
+export type ImageOverlayVisibility = 'always' | 'hover';
+
 /** Props for the atomic Image display primitive. */
 export interface ImageProps extends Omit<HTMLAttributes<HTMLElement>, 'onclick'> {
 	/** Image source URL. */
@@ -85,6 +88,12 @@ export interface ImageProps extends Omit<HTMLAttributes<HTMLElement>, 'onclick'>
 	fallback?: string | Snippet;
 	/** Children snippet rendered as fallback if image fails or src is empty. */
 	children?: Snippet;
+	/** Optional overlay snippet rendered centered over the image (with readable scrim). */
+	overlay?: Snippet;
+	/** Controls when the overlay is visible ('always' or 'hover'). Default: 'always'. */
+	overlayVisibility?: ImageOverlayVisibility;
+	/** Highlights the image in an active state (e.g. currently playing cover). Default: false. */
+	active?: boolean;
 	/** Native image loading behavior ('lazy' | 'eager'). Default: 'lazy'. */
 	loading?: 'lazy' | 'eager';
 	/** Image decoding mode ('async' | 'sync' | 'auto'). Default: 'async'. */
