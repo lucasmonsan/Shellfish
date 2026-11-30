@@ -622,7 +622,7 @@ export interface SliderProps extends Omit<HTMLInputAttributes, 'size' | 'type' |
 	/** Whether the slider is in an invalid/error state. Default: false */
 	invalid?: boolean;
 
-	/** Visual style variant ('default' neutral track border, 'accent' matched track border). Default: 'default' */
+	/** Visual style variant ('default' neutral track border, 'accent' colored border over filled portion). Default: 'default' */
 	variant?: SliderVariant;
 
 	/** Visual size preset ('sm', 'md', 'lg') derived from fluid --base. Default: 'md' */
