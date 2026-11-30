@@ -26,6 +26,7 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'SortableList',
 			'SortableItem',
 			'createSortableList',
+			'resolveSpacePadding',
 
 			// Actions
 			'Button',

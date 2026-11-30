@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { ColumnProps } from '$lib/types/layout.js';
+	import { resolveSpacePadding } from '$lib/utils/spacing.js';
 
 	let {
 		children,
@@ -15,6 +16,8 @@
 		style = '',
 		...restProps
 	}: ColumnProps = $props();
+
+	let resolvedPadding = $derived(resolveSpacePadding(padding));
 </script>
 
 <div
@@ -22,7 +25,7 @@
 	class:full-width={fullWidth}
 	class:sticky
 	class:fill
-	style="--col-gap: var(--space-{gap}); --col-pad: var(--space-{padding}); {style}"
+	style="--col-gap: var(--space-{gap}); --col-pad: {resolvedPadding.css}; {style}"
 	{...restProps}
 >
 	{#if children}
@@ -48,8 +51,8 @@
 		top: 0;
 		z-index: var(--layer-sticky);
 		background-color: var(--bg-primary);
-		margin-top: calc(var(--section-pad, 0px) * -1);
-		padding-top: var(--section-pad, var(--space-xs));
+		margin-top: calc(var(--section-pad-top, var(--section-pad, 0px)) * -1);
+		padding-top: var(--section-pad-top, var(--section-pad, var(--space-xs)));
 		padding-bottom: var(--space-xs);
 		border-bottom: var(--border-width) solid var(--border-subtle);
 		box-shadow: var(--shadow-md);

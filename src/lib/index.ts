@@ -15,6 +15,7 @@ export {
 
 // Layout & Viewport Primitives
 export * from './components/layout/index.js';
+export { resolveSpacePadding, type ResolvedSpacePadding } from './utils/spacing.js';
 export {
 	createSortableList,
 	SORTABLE_LIST_CONTEXT_KEY,
