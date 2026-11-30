@@ -85,7 +85,6 @@ export function createSortableList(options: SortableListOptions): SortableListCo
 
 				event.preventDefault();
 				const handleEl = event.currentTarget as HTMLElement | null;
-				handleEl?.focus();
 
 				activePointerId = event.pointerId;
 				draggingIndex = index;
