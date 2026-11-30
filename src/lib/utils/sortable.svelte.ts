@@ -35,21 +35,20 @@ export function createSortableList(options: SortableListOptions): SortableListCo
 			return null;
 		}
 
-		const midpoints = items.map((el) => {
-			const rect = el.getBoundingClientRect();
-			return rect.top + rect.height / 2;
-		});
-
+		const rects = items.map((el) => el.getBoundingClientRect());
 		let target = fromIndex;
-		if (clientY > midpoints[fromIndex]) {
-			for (let i = fromIndex + 1; i < items.length; i++) {
-				if (clientY >= midpoints[i]) {
-					target = i;
-				}
+
+		for (let i = fromIndex + 1; i < rects.length; i++) {
+			const enterDownThreshold = rects[i].top + rects[i].height * 0.25;
+			if (clientY >= enterDownThreshold) {
+				target = i;
 			}
-		} else if (clientY < midpoints[fromIndex]) {
+		}
+
+		if (target === fromIndex) {
 			for (let i = fromIndex - 1; i >= 0; i--) {
-				if (clientY <= midpoints[i]) {
+				const enterUpThreshold = rects[i].top + rects[i].height * 0.75;
+				if (clientY <= enterUpThreshold) {
 					target = i;
 				}
 			}

@@ -77,12 +77,12 @@ describe('DragHandle & Vertical SortableList System', () => {
 		expect(onReorder).toHaveBeenCalledWith(2, 1);
 	});
 
-	it('manages pointer capture, midpoint dropTargetIndex, and pointerup / pointercancel cleanly', () => {
+	it('manages pointer capture, 25% dropTargetIndex threshold (down and up), and pointerup / pointercancel cleanly', () => {
 		const onReorder = vi.fn();
 		const mockItems = [
-			{ getBoundingClientRect: () => ({ top: 0, height: 40 }) }, // midpoint 20
-			{ getBoundingClientRect: () => ({ top: 40, height: 40 }) }, // midpoint 60
-			{ getBoundingClientRect: () => ({ top: 80, height: 40 }) } // midpoint 100
+			{ getBoundingClientRect: () => ({ top: 0, height: 40 }) }, // up threshold: 30
+			{ getBoundingClientRect: () => ({ top: 40, height: 40 }) }, // down threshold: 50, up: 70
+			{ getBoundingClientRect: () => ({ top: 80, height: 40 }) } // down threshold: 90
 		];
 
 		const mockListEl = {
@@ -119,10 +119,17 @@ describe('DragHandle & Vertical SortableList System', () => {
 		expect(ctrl.dropTargetIndex).toBe(0);
 		expect(setPointerCapture).toHaveBeenCalledWith(7);
 
-		// Move past item 1 midpoint (60) -> target becomes 1
+		// Before 25% of item 1 (top 40 + 10 = 50) -> stays at 0
 		handle0.onpointermove({
 			pointerId: 7,
-			clientY: 70
+			clientY: 45
+		} as unknown as PointerEvent);
+		expect(ctrl.dropTargetIndex).toBe(0);
+
+		// At/past 25% of item 1 (50) -> target becomes 1 (even before midpoint 60)
+		handle0.onpointermove({
+			pointerId: 7,
+			clientY: 50
 		} as unknown as PointerEvent);
 		expect(ctrl.dropTargetIndex).toBe(1);
 
@@ -137,6 +144,33 @@ describe('DragHandle & Vertical SortableList System', () => {
 		expect(ctrl.dropTargetIndex).toBeNull();
 		expect(onReorder).toHaveBeenCalledExactlyOnceWith(0, 1);
 
+		// Dragging up from item 2: before 25% from bottom of item 1 (70) stays 2, at 70 switches to 1
+		onReorder.mockClear();
+		const handle2 = ctrl.getHandleProps(2);
+		handle2.onpointerdown({
+			pointerId: 9,
+			pointerType: 'mouse',
+			button: 0,
+			clientY: 100,
+			currentTarget: mockHandle,
+			preventDefault: vi.fn()
+		} as unknown as PointerEvent);
+		handle2.onpointermove({
+			pointerId: 9,
+			clientY: 75
+		} as unknown as PointerEvent);
+		expect(ctrl.dropTargetIndex).toBe(2);
+		handle2.onpointermove({
+			pointerId: 9,
+			clientY: 70
+		} as unknown as PointerEvent);
+		expect(ctrl.dropTargetIndex).toBe(1);
+		handle2.onpointerup({
+			pointerId: 9,
+			currentTarget: mockHandle
+		} as unknown as PointerEvent);
+		expect(onReorder).toHaveBeenCalledExactlyOnceWith(2, 1);
+
 		// Start another drag and cancel -> should NOT call onReorder
 		onReorder.mockClear();
 		handle0.onpointerdown({
@@ -149,7 +183,7 @@ describe('DragHandle & Vertical SortableList System', () => {
 		} as unknown as PointerEvent);
 		handle0.onpointermove({
 			pointerId: 8,
-			clientY: 110
+			clientY: 92
 		} as unknown as PointerEvent);
 		expect(ctrl.dropTargetIndex).toBe(2);
 
