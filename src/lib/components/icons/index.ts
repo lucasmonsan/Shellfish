@@ -33,6 +33,7 @@ import Download from './Download.svelte';
 import Upload from './Upload.svelte';
 import ListBullets from './ListBullets.svelte';
 import BarChart from './BarChart.svelte';
+import DotsSixVertical from './DotsSixVertical.svelte';
 import DotsThreeVertical from './DotsThreeVertical.svelte';
 import Sparkles from './Sparkles.svelte';
 import Zap from './Zap.svelte';
@@ -132,6 +133,8 @@ export {
 	ListBullets as ListBulletsIcon,
 	BarChart,
 	BarChart as BarChartIcon,
+	DotsSixVertical,
+	DotsSixVertical as DotsSixVerticalIcon,
 	DotsThreeVertical,
 	DotsThreeVertical as DotsThreeVerticalIcon,
 	Sparkles,
