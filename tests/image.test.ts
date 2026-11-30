@@ -159,4 +159,49 @@ describe('Image Display Primitive', () => {
 
 		expect(result.body).toContain('transparent');
 	});
+
+	it('renders native <button type="button"> when onclick or interactive is set and separates ariaLabel from img alt', () => {
+		const result = render(Image, {
+			props: {
+				src: 'https://example.com/avatar.jpg',
+				alt: 'Foto de Lucas Monsan',
+				ariaLabel: 'Abrir menu da conta',
+				size: 'sm',
+				bordered: true,
+				onclick: () => {},
+				'aria-haspopup': 'dialog',
+				'aria-expanded': false
+			}
+		});
+
+		expect(result.body).toContain('<button');
+		expect(result.body).toContain('type="button"');
+		expect(result.body).toContain('interactive');
+		expect(result.body).toContain('aria-label="Abrir menu da conta"');
+		expect(result.body).toContain('alt="Foto de Lucas Monsan"');
+		expect(result.body).toContain('aria-haspopup="dialog"');
+		expect(result.body).toContain('aria-expanded="false"');
+		expect(result.body).not.toContain('role="img"');
+	});
+
+	it('supports interactive fallback icon (e.g. logged-out avatar Popover trigger) and disabled state', () => {
+		const iconFallback = createRawSnippet(() => ({
+			render: () => '<svg data-icon="user"></svg>'
+		}));
+
+		const result = render(Image, {
+			props: {
+				interactive: true,
+				disabled: true,
+				ariaLabel: 'Entrar na conta',
+				size: 'md',
+				children: iconFallback
+			}
+		});
+
+		expect(result.body).toContain('<button');
+		expect(result.body).toContain('disabled=""');
+		expect(result.body).toContain('aria-label="Entrar na conta"');
+		expect(result.body).toContain('data-icon="user"');
+	});
 });

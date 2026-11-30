@@ -7,6 +7,7 @@
 		size = 'md',
 		block = false,
 		square = false,
+		compact = false,
 		loading = false,
 		minLoadingDuration = 1200,
 		disabled = false,
@@ -145,6 +146,7 @@
 	class:morphing={isMorphing}
 	class:block
 	class:square
+	class:compact
 	style="{dynamicSizeStyle} {style}"
 	{...restProps}
 >
@@ -228,6 +230,14 @@
 	button.square {
 		width: var(--btn-min-height);
 		min-width: var(--btn-min-height);
+		height: var(--btn-min-height);
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	button.compact {
+		width: calc(var(--base) * 1.5);
+		min-width: calc(var(--base) * 1.5);
 		height: var(--btn-min-height);
 		padding: 0;
 		flex-shrink: 0;

@@ -1,0 +1,160 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render } from 'svelte/server';
+import { DragHandle, createSortableList } from '$lib/index.js';
+import SortableTestFixture from './SortableTestFixture.svelte';
+
+describe('DragHandle & Vertical SortableList System', () => {
+	it('renders DragHandle as native <button type="button"> with DotsSixVertical and accessible label', () => {
+		const result = render(DragHandle, {
+			props: {
+				ariaLabel: 'Mover faixa',
+				size: 'sm'
+			}
+		});
+
+		expect(result.body).toContain('<button');
+		expect(result.body).toContain('type="button"');
+		expect(result.body).toContain('drag-handle sm');
+		expect(result.body).toContain('aria-label="Mover faixa"');
+		expect(result.body).toContain('title="Mover faixa"');
+		expect(result.body).toContain('<svg');
+		expect(result.body).toContain('<circle');
+	});
+
+	it('renders SortableList (role="list") and SortableItem (role="listitem") with nested DragHandle', () => {
+		const result = render(SortableTestFixture, {
+			props: {
+				items: ['Intro', 'Momento 1', 'Momento 2']
+			}
+		});
+
+		expect(result.body).toContain('role="list"');
+		expect(result.body).toContain('role="listitem"');
+		expect(result.body).toContain('data-sortable-item=""');
+		expect(result.body).toContain('data-index="0"');
+		expect(result.body).toContain('data-index="2"');
+		expect(result.body).toContain('aria-label="Reordenar Intro"');
+	});
+
+	it('enforces exact keyboard ArrowUp / ArrowDown bounds against real item count', () => {
+		const onReorder = vi.fn();
+		const ctrl = createSortableList({
+			onReorder,
+			getItemCount: () => 3
+		});
+
+		const makeKeyEvent = (key: string) => {
+			const preventDefault = vi.fn();
+			return { key, preventDefault } as unknown as KeyboardEvent & {
+				preventDefault: ReturnType<typeof vi.fn>;
+			};
+		};
+
+		// ArrowUp on index 0: blocked at lower bound
+		const upFirst = makeKeyEvent('ArrowUp');
+		ctrl.getHandleProps(0).onkeydown(upFirst);
+		expect(upFirst.preventDefault).toHaveBeenCalledOnce();
+		expect(onReorder).not.toHaveBeenCalled();
+
+		// ArrowDown on index 2 (last item): blocked at upper bound
+		const downLast = makeKeyEvent('ArrowDown');
+		ctrl.getHandleProps(2).onkeydown(downLast);
+		expect(downLast.preventDefault).toHaveBeenCalledOnce();
+		expect(onReorder).not.toHaveBeenCalled();
+
+		// Valid ArrowDown on index 0 -> (0, 1)
+		const downFirst = makeKeyEvent('ArrowDown');
+		ctrl.getHandleProps(0).onkeydown(downFirst);
+		expect(onReorder).toHaveBeenCalledWith(0, 1);
+
+		// Valid ArrowUp on index 2 -> (2, 1)
+		const upLast = makeKeyEvent('ArrowUp');
+		ctrl.getHandleProps(2).onkeydown(upLast);
+		expect(onReorder).toHaveBeenCalledWith(2, 1);
+	});
+
+	it('manages pointer capture, midpoint dropTargetIndex, and pointerup / pointercancel cleanly', () => {
+		const onReorder = vi.fn();
+		const mockItems = [
+			{ getBoundingClientRect: () => ({ top: 0, height: 40 }) }, // midpoint 20
+			{ getBoundingClientRect: () => ({ top: 40, height: 40 }) }, // midpoint 60
+			{ getBoundingClientRect: () => ({ top: 80, height: 40 }) } // midpoint 100
+		];
+
+		const mockListEl = {
+			querySelectorAll: () => mockItems
+		} as unknown as HTMLElement;
+
+		const ctrl = createSortableList({
+			onReorder,
+			getListElement: () => mockListEl
+		});
+
+		const setPointerCapture = vi.fn();
+		const releasePointerCapture = vi.fn();
+		const focus = vi.fn();
+		const mockHandle = {
+			setPointerCapture,
+			releasePointerCapture,
+			hasPointerCapture: () => true,
+			focus
+		};
+
+		const handle0 = ctrl.getHandleProps(0);
+
+		handle0.onpointerdown({
+			pointerId: 7,
+			pointerType: 'touch',
+			button: 0,
+			clientY: 15,
+			currentTarget: mockHandle,
+			preventDefault: vi.fn()
+		} as unknown as PointerEvent);
+
+		expect(ctrl.draggingIndex).toBe(0);
+		expect(ctrl.dropTargetIndex).toBe(0);
+		expect(setPointerCapture).toHaveBeenCalledWith(7);
+
+		// Move past item 1 midpoint (60) -> target becomes 1
+		handle0.onpointermove({
+			pointerId: 7,
+			clientY: 70
+		} as unknown as PointerEvent);
+		expect(ctrl.dropTargetIndex).toBe(1);
+
+		// Release -> triggers onReorder(0, 1) and resets state
+		handle0.onpointerup({
+			pointerId: 7,
+			currentTarget: mockHandle
+		} as unknown as PointerEvent);
+
+		expect(releasePointerCapture).toHaveBeenCalledWith(7);
+		expect(ctrl.draggingIndex).toBeNull();
+		expect(ctrl.dropTargetIndex).toBeNull();
+		expect(onReorder).toHaveBeenCalledExactlyOnceWith(0, 1);
+
+		// Start another drag and cancel -> should NOT call onReorder
+		onReorder.mockClear();
+		handle0.onpointerdown({
+			pointerId: 8,
+			pointerType: 'touch',
+			button: 0,
+			clientY: 15,
+			currentTarget: mockHandle,
+			preventDefault: vi.fn()
+		} as unknown as PointerEvent);
+		handle0.onpointermove({
+			pointerId: 8,
+			clientY: 110
+		} as unknown as PointerEvent);
+		expect(ctrl.dropTargetIndex).toBe(2);
+
+		handle0.onpointercancel({
+			pointerId: 8,
+			currentTarget: mockHandle
+		} as unknown as PointerEvent);
+		expect(ctrl.draggingIndex).toBeNull();
+		expect(ctrl.dropTargetIndex).toBeNull();
+		expect(onReorder).not.toHaveBeenCalled();
+	});
+});

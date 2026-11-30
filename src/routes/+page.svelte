@@ -5,10 +5,13 @@
 		Row,
 		Column,
 		Grid,
+		SortableList,
+		SortableItem,
 		Card,
 		Badge,
 		Divider,
 		Image,
+		Marquee,
 		Popover,
 		Modal,
 		Drawer,
@@ -31,6 +34,7 @@
 		Slider,
 		Button,
 		IconButton,
+		DragHandle,
 		Spinner,
 		Sun,
 		Moon,
@@ -258,6 +262,23 @@
 	let demoTime = $state('14:30');
 	let demoVolume = $state(75);
 	let demoCrossfade = $state(4);
+	let demoTracks = $state([
+		{ id: 't1', title: 'Oceano', artist: 'Djavan', duration: '4:56' },
+		{
+			id: 't2',
+			title: 'Construção (Versão Estendida Remasterizada)',
+			artist: 'Chico Buarque',
+			duration: '6:24'
+		},
+		{ id: 't3', title: 'Águas de Março', artist: 'Elis Regina & Tom Jobim', duration: '3:32' }
+	]);
+
+	function reorderDemoTracks(fromIndex: number, toIndex: number) {
+		const next = [...demoTracks];
+		const [moved] = next.splice(fromIndex, 1);
+		next.splice(toIndex, 0, moved);
+		demoTracks = next;
+	}
 	let demoTab = $state('extrato');
 	let demoProgress = $state(68);
 	let demoModalOpen = $state(false);
@@ -860,6 +881,38 @@
 					<Image size="md" alt={i18n.t('image.avatar_sample_alt')} bordered>
 						<User size={18} />
 					</Image>
+
+					<!-- Interactive Image as Popover Trigger -->
+					<Popover align="start" placement="bottom" ariaLabel={i18n.t('catalog.avatar_menu')}>
+						{#snippet trigger(toggle, open, ariaProps)}
+							<Image
+								size="md"
+								src={SAMPLE_AVATAR}
+								alt={i18n.t('image.avatar_sample_alt')}
+								ariaLabel={i18n.t('catalog.avatar_menu')}
+								bordered
+								style={open ? 'border-color: var(--color-primary);' : ''}
+								onclick={toggle}
+								{...ariaProps}
+							>
+								<User size={18} />
+							</Image>
+						{/snippet}
+						{#snippet children(close)}
+							<Card variant="primary" padding="xs" gap="xxs" style="min-width: 160px;">
+								<Button
+									variant="ghost"
+									size="sm"
+									block
+									style="justify-content: flex-start;"
+									onclick={close}
+								>
+									<User size={14} />
+									<span>{i18n.t('popover.profile_account')}</span>
+								</Button>
+							</Card>
+						{/snippet}
+					</Popover>
 				</Row>
 			</Column>
 		</Card>
@@ -1564,6 +1617,61 @@
 						formatValue={(v) => `${v}%`}
 					/>
 				</Grid>
+			</Column>
+		</Card>
+
+		<Card gap="sm">
+			<h2>{i18n.t('catalog.sortable_title')} &amp; {i18n.t('catalog.marquee_title')}</h2>
+
+			<Column gap="xs" style="max-width: 420px;">
+				<Marquee
+					tag="strong"
+					size="sm"
+					weight="bold"
+					block
+					text={i18n.t('catalog.marquee_sample')}
+				/>
+
+				<SortableList onReorder={reorderDemoTracks} gap="xs">
+					{#each demoTracks as track, index (track.id)}
+						<SortableItem {index}>
+							<Card variant="secondary" padding="xs" gap="none">
+								<Row gap="xs" align="center" wrap={false} fullWidth>
+									<DragHandle size="sm" />
+									<Column gap="none" style="flex: 1; min-width: 0;">
+										<Marquee tag="strong" size="sm" weight="semibold" block text={track.title} />
+										<Row gap="xxs" align="center" wrap={false} style="min-width: 0;">
+											<Marquee size="xs" color="secondary" text={track.artist} />
+											<span class="mono" style="flex-shrink: 0;">· {track.duration}</span>
+										</Row>
+									</Column>
+									<Popover align="end" placement="auto" ariaLabel={i18n.t('catalog.row_menu')}>
+										{#snippet trigger(toggle, open, ariaProps)}
+											<IconButton
+												compact
+												size="sm"
+												variant="ghost"
+												selected={open}
+												label={i18n.t('catalog.row_menu')}
+												onclick={toggle}
+												{...ariaProps}
+											>
+												<DotsThreeVertical size={16} />
+											</IconButton>
+										{/snippet}
+										{#snippet children(close)}
+											<Card variant="primary" padding="xs" gap="xxs">
+												<Button variant="ghost" size="sm" onclick={close}>
+													{i18n.t('dialog.close')}
+												</Button>
+											</Card>
+										{/snippet}
+									</Popover>
+								</Row>
+							</Card>
+						</SortableItem>
+					{/each}
+				</SortableList>
 			</Column>
 		</Card>
 		<FloatingBanner

@@ -54,11 +54,21 @@ export type ImageFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 export type ImageAspectRatio = '1/1' | '16/9' | '4/3' | '3/2' | '2/1' | 'auto' | (string & {});
 
 /** Props for the atomic Image display primitive. */
-export interface ImageProps extends HTMLAttributes<HTMLDivElement> {
+export interface ImageProps extends Omit<HTMLAttributes<HTMLElement>, 'onclick'> {
 	/** Image source URL. */
 	src?: string | null;
-	/** Accessible text description for the image. */
+	/** Accessible text description for the inner <img> element. */
 	alt?: string;
+	/** Explicit accessible action label when rendered as an interactive <button> (separate from img alt). */
+	ariaLabel?: string;
+	/** Renders the image container as an accessible native <button>. Automatically enabled when onclick is set. Default: false. */
+	interactive?: boolean;
+	/** Native button type when interactive. Default: 'button'. */
+	type?: 'button' | 'submit' | 'reset';
+	/** Disabled state when interactive. Default: false. */
+	disabled?: boolean;
+	/** Click handler; automatically promotes the container to an accessible <button type="button">. */
+	onclick?: (event: MouseEvent) => void;
 	/** Object-fit behavior. Default: 'cover'. */
 	fit?: ImageFit;
 	/** Aspect ratio. Default: 'auto'. */
@@ -152,4 +162,47 @@ export interface TableCellProps extends HTMLAttributes<HTMLTableCellElement> {
 export interface TableFooterProps extends HTMLAttributes<HTMLTableSectionElement> {
 	children?: Snippet;
 	class?: string;
+}
+
+/** Semantic HTML tags supported by Marquee. */
+export type MarqueeTag = 'span' | 'strong' | 'p' | 'div';
+
+/** Font size presets supported by Marquee. */
+export type MarqueeSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'inherit';
+
+/** Font weight presets supported by Marquee. */
+export type MarqueeWeight = 'normal' | 'medium' | 'semibold' | 'bold' | 'inherit';
+
+/** Semantic text color tokens supported by Marquee. */
+export type MarqueeColor = 'primary' | 'secondary' | 'muted' | 'inherit';
+
+/** Line-height tokens supported by Marquee. */
+export type MarqueeLeading = 'none' | 'tight' | 'normal' | 'relaxed';
+
+/** Props for the single-line static-ellipsis on-demand Marquee primitive. */
+export interface MarqueeProps extends HTMLAttributes<HTMLElement> {
+	/** Plain text content (auto-populates native title attribute when truncated if title is omitted). */
+	text?: string;
+	/** Optional custom inline content snippet. */
+	children?: Snippet;
+	/** Semantic wrapper tag ('span' | 'strong' | 'p' | 'div'). Default: 'span'. */
+	tag?: MarqueeTag;
+	/** Font size token. Default: 'inherit'. */
+	size?: MarqueeSize;
+	/** Font weight preset. Default: 'inherit'. */
+	weight?: MarqueeWeight;
+	/** Text color token. Default: 'inherit'. */
+	color?: MarqueeColor;
+	/** Line-height token. Default: 'normal'. */
+	leading?: MarqueeLeading;
+	/** Expands container to 100% width instead of fit-content. Default: false. */
+	block?: boolean;
+	/** Scroll speed in pixels per second when overflowing. Default: 40. */
+	speed?: number;
+	/** Optional native tooltip; defaults to `text` automatically when overflowing. */
+	title?: string;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
 }

@@ -15,6 +15,11 @@ export {
 
 // Layout & Viewport Primitives
 export * from './components/layout/index.js';
+export {
+	createSortableList,
+	SORTABLE_LIST_CONTEXT_KEY,
+	SORTABLE_ITEM_CONTEXT_KEY
+} from './utils/sortable.svelte.js';
 
 // Action Components
 export * from './components/actions/index.js';

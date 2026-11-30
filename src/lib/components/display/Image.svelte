@@ -6,6 +6,11 @@
 	let {
 		src,
 		alt = '',
+		ariaLabel,
+		interactive = false,
+		type = 'button',
+		disabled = false,
+		onclick,
 		fit = 'cover',
 		aspectRatio = 'auto',
 		radius = 'xs',
@@ -86,22 +91,18 @@
 		}
 	});
 
+	let isInteractive = $derived(Boolean(onclick) || interactive);
 	let isFallbackVisible = $derived(!src || hasError);
 	let isLoading = $derived(Boolean(src) && !isLoaded && !hasError);
 	let fallbackText = $derived(typeof fallback === 'string' ? fallback : undefined);
+	let buttonAriaLabel = $derived(
+		ariaLabel ??
+			(restProps['aria-label'] as string | undefined) ??
+			(isFallbackVisible ? fallbackText || alt || 'Image' : undefined)
+	);
 </script>
 
-<div
-	class="sf-image radius-{radius} {className}"
-	class:bordered
-	class:transparent
-	class:loaded={isLoaded && !isFallbackVisible}
-	class:fallback={isFallbackVisible}
-	style="{dynamicStyles} {style}"
-	role={isFallbackVisible ? 'img' : undefined}
-	aria-label={isFallbackVisible ? alt || fallbackText || 'Image' : undefined}
-	{...restProps}
->
+{#snippet innerContent()}
 	{#if src}
 		<img
 			{src}
@@ -134,7 +135,39 @@
 			{/if}
 		</div>
 	{/if}
-</div>
+{/snippet}
+
+{#if isInteractive}
+	<button
+		{type}
+		{disabled}
+		{onclick}
+		class="sf-image interactive radius-{radius} {className}"
+		class:bordered
+		class:transparent
+		class:loaded={isLoaded && !isFallbackVisible}
+		class:fallback={isFallbackVisible}
+		style="{dynamicStyles} {style}"
+		aria-label={buttonAriaLabel}
+		{...restProps}
+	>
+		{@render innerContent()}
+	</button>
+{:else}
+	<div
+		class="sf-image radius-{radius} {className}"
+		class:bordered
+		class:transparent
+		class:loaded={isLoaded && !isFallbackVisible}
+		class:fallback={isFallbackVisible}
+		style="{dynamicStyles} {style}"
+		role={isFallbackVisible ? 'img' : undefined}
+		aria-label={isFallbackVisible ? alt || fallbackText || 'Image' : undefined}
+		{...restProps}
+	>
+		{@render innerContent()}
+	</div>
+{/if}
 
 <style>
 	.sf-image {
@@ -151,12 +184,43 @@
 		max-width: 100%;
 	}
 
+	button.sf-image {
+		padding: 0;
+		margin: 0;
+		border: 0;
+		font: inherit;
+		appearance: none;
+		cursor: pointer;
+		transition:
+			opacity var(--transition-fast),
+			border-color var(--transition-fast),
+			background-color var(--transition-fast);
+	}
+
 	.sf-image.transparent {
 		background-color: transparent;
 	}
 
-	.bordered {
+	.sf-image.bordered {
 		border: var(--border-width) solid var(--border-color);
+	}
+
+	button.sf-image:hover:not(:disabled) {
+		box-shadow: var(--shadow-sm);
+	}
+
+	button.sf-image.bordered:hover:not(:disabled) {
+		border-color: var(--border-strong);
+	}
+
+	button.sf-image:focus-visible {
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--space-xxs);
+	}
+
+	button.sf-image:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
 	}
 
 	.radius-none {
@@ -242,7 +306,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		img {
+		img,
+		button.sf-image {
 			transition: none;
 		}
 	}
