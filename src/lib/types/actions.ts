@@ -2,13 +2,16 @@ import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { Variant, Size } from './tokens.js';
 
+/** Button visual variant, including ghost-danger for discreet destructive actions. */
+export type ButtonVariant = Variant | 'ghost-danger';
+
 /** Props for the semantic Button primitive. */
 export interface ButtonProps extends HTMLButtonAttributes {
 	/**
 	 * Button visual variant.
 	 * Default: 'primary'
 	 */
-	variant?: Variant;
+	variant?: ButtonVariant;
 
 	/**
 	 * Button size preset.
@@ -94,7 +97,7 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 	 * Button visual variant.
 	 * Default: 'secondary'
 	 */
-	variant?: Variant;
+	variant?: ButtonVariant;
 
 	/**
 	 * Button size preset ('sm', 'md', 'lg').
