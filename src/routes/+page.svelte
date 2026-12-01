@@ -10,8 +10,10 @@
 		Card,
 		Badge,
 		Divider,
+		Heading,
 		Image,
 		Marquee,
+		Text,
 		Popover,
 		Modal,
 		Drawer,
@@ -317,7 +319,7 @@
 			<Row justify="between" fullWidth>
 				<Row gap="xs" align="center">
 					<span class="brand-icon" aria-hidden="true"></span>
-					<h1 class="brand-name">{i18n.t('brand.name')}</h1>
+					<Heading level={1} size="lg" leading="none" text={i18n.t('brand.name')} />
 				</Row>
 
 				<Row gap="xs">
@@ -350,10 +352,10 @@
 
 	<Section contained padding="lg" gap="md">
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.button_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.button_title')} />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.variants')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.variants')} />
 				<Row gap="sm">
 					<Button variant="primary">
 						<Check size={16} />
@@ -390,7 +392,7 @@
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.sizes')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.sizes')} />
 				<Row gap="sm">
 					<Button size="sm" variant="secondary">
 						<Plus size={14} />
@@ -410,7 +412,12 @@
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.loading_icon_button')}</span>
+				<Text
+					size="xs"
+					font="mono"
+					color="secondary"
+					text={i18n.t('catalog.loading_icon_button')}
+				/>
 				<Row gap="sm">
 					<Button variant="primary" onclick={simulateAsync}>
 						<Save size={16} />
@@ -453,10 +460,10 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.badge_divider_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.badge_divider_title')} />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.variants')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.variants')} />
 				<Row gap="sm">
 					<Badge variant="primary">{i18n.t('variants.primary')}</Badge>
 					<Badge variant="secondary">{i18n.t('variants.secondary')}</Badge>
@@ -471,7 +478,12 @@
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.sizes_vertical_divider')}</span>
+				<Text
+					size="xs"
+					font="mono"
+					color="secondary"
+					text={i18n.t('catalog.sizes_vertical_divider')}
+				/>
 				<Row gap="sm">
 					<Badge size="sm" variant="primary">{i18n.t('catalog.size_sm')}</Badge>
 					<Badge size="md" variant="primary">{i18n.t('catalog.size_md')}</Badge>
@@ -485,44 +497,50 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('palette.title')}</h2>
+			<Heading level={2} text={i18n.t('palette.title')} />
 
 			<Grid minItemWidth="calc(var(--base) * 11)" gap="sm">
 				{#each MONSAN_PALETTE as color (color.id)}
 					{@const familyTokens = activeThemeTokens[color.id]}
-					<div
-						class="palette-card"
-						style:--palette-swatch={`var(--palette-${color.id})`}
-						style:--palette-subtle={`var(--palette-${color.id}-subtle)`}
-						style:--palette-border={`var(--palette-${color.id}-border)`}
-						style:--palette-text={`var(--palette-${color.id}-text)`}
-						style:--palette-on-solid={`var(--palette-${color.id}-on-solid)`}
+					<Card
+						variant="primary"
+						padding="xs"
+						gap="xs"
+						style="--palette-swatch: var(--palette-{color.id}); --palette-subtle: var(--palette-{color.id}-subtle); --palette-border: var(--palette-{color.id}-border); --palette-text: var(--palette-{color.id}-text); --palette-on-solid: var(--palette-{color.id}-on-solid);"
 					>
 						<div class="palette-swatches">
 							<div
 								class="palette-swatch-box solid"
 								title={i18n.t('palette.swatch_preview', { name: i18n.t(color.nameKey) })}
 							>
-								<span class="swatch-hex mono">{familyTokens.base.toUpperCase()}</span>
+								<Text
+									size="xxs"
+									font="mono"
+									weight="semibold"
+									text={familyTokens.base.toUpperCase()}
+								/>
 							</div>
 							<div
 								class="palette-swatch-box subtle"
 								title={i18n.t('palette.swatch_preview', { name: i18n.t(color.nameKey) })}
 							>
-								<span class="swatch-hex mono">{familyTokens.subtle.toUpperCase()}</span>
+								<Text
+									size="xxs"
+									font="mono"
+									weight="semibold"
+									text={familyTokens.subtle.toUpperCase()}
+								/>
 							</div>
 						</div>
-						<div class="palette-meta">
-							<span class="palette-name">{i18n.t(color.nameKey)}</span>
-						</div>
-					</div>
+						<Text size="xs" weight="semibold" color="primary" text={i18n.t(color.nameKey)} />
+					</Card>
 				{/each}
 			</Grid>
 
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('palette.theme_tokens_title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('palette.theme_tokens_title')} />
 				<Row gap="xs" wrap>
 					<Badge size="sm" variant="secondary">{`bgPrimary: ${activeThemeTokens.bgPrimary}`}</Badge>
 					<Badge size="sm" variant="secondary"
@@ -543,26 +561,26 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.card_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.card_title')} />
 			<Grid minItemWidth="calc(var(--base) * 11)" gap="sm">
 				<Card variant="primary" padding="md" gap="xs">
-					<span class="mono">{i18n.t('card.primary')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('card.primary')} />
 				</Card>
 				<Card variant="elevated" padding="md" gap="xs">
-					<span class="mono">{i18n.t('card.elevated')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('card.elevated')} />
 				</Card>
 				<Card variant="secondary" padding="md" gap="xs">
-					<span class="mono">{i18n.t('card.secondary')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('card.secondary')} />
 				</Card>
 				<Card variant="outlined" padding="md" gap="xs">
-					<span class="mono">{i18n.t('card.outlined')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('card.outlined')} />
 				</Card>
 			</Grid>
 
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('catalog.maxwidth_title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.maxwidth_title')} />
 				<Row gap="xs" wrap>
 					{#each maxWidthPresets as preset (preset)}
 						<Button
@@ -576,26 +594,26 @@
 				</Row>
 				<Column maxWidth={demoMaxWidth}>
 					<Card variant="secondary" padding="sm" align="center">
-						<span class="mono">{`maxWidth="${demoMaxWidth}"`}</span>
+						<Text size="xxs" font="mono" color="secondary" text={`maxWidth="${demoMaxWidth}"`} />
 					</Card>
 				</Column>
 			</Column>
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.spinner_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.spinner_title')} />
 			<Row gap="sm">
 				<Card variant="primary" padding="md" gap="sm" align="center">
 					<Spinner size="sm" />
-					<span class="mono">{i18n.t('catalog.size_sm')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('catalog.size_sm')} />
 				</Card>
 				<Card variant="primary" padding="md" gap="sm" align="center">
 					<Spinner size="md" />
-					<span class="mono">{i18n.t('catalog.size_md')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('catalog.size_md')} />
 				</Card>
 				<Card variant="primary" padding="md" gap="sm" align="center">
 					<Spinner size="lg" />
-					<span class="mono">{i18n.t('catalog.size_lg')}</span>
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('catalog.size_lg')} />
 				</Card>
 				<Button variant="outline" size="sm" onclick={() => (showSplashPreview = true)}>
 					SplashScreen
@@ -612,19 +630,19 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.icons_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.icons_title')} />
 			<Grid gap="sm">
 				{#each iconCatalog as icon (icon.name)}
 					<Card variant="primary" padding="sm" gap="sm" align="center">
 						<icon.component size={20} />
-						<span class="mono">{icon.name}</span>
+						<Text size="xxs" font="mono" color="secondary" text={icon.name} />
 					</Card>
 				{/each}
 			</Grid>
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.tabs_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.tabs_title')} />
 			<Tabs bind:value={demoTab}>
 				<TabList label={i18n.t('catalog.tabs_title')}>
 					<Tab value="extrato">{i18n.t('catalog.tabs_sample_extrato')}</Tab>
@@ -661,8 +679,13 @@
 				<TabPanel value="graficos">
 					<Column gap="sm">
 						<Row justify="between" fullWidth>
-							<span class="mono">{i18n.t('catalog.tabs_sample_graficos')}</span>
-							<span class="mono">75%</span>
+							<Text
+								size="xxs"
+								font="mono"
+								color="secondary"
+								text={i18n.t('catalog.tabs_sample_graficos')}
+							/>
+							<Text size="xxs" font="mono" color="secondary" tabular text="75%" />
 						</Row>
 						<Progress value={75} variant="emerald" />
 					</Column>
@@ -670,8 +693,13 @@
 				<TabPanel value="metas">
 					<Column gap="sm">
 						<Row justify="between" fullWidth>
-							<span class="mono">{i18n.t('catalog.tabs_sample_metas')}</span>
-							<span class="mono">42%</span>
+							<Text
+								size="xxs"
+								font="mono"
+								color="secondary"
+								text={i18n.t('catalog.tabs_sample_metas')}
+							/>
+							<Text size="xxs" font="mono" color="secondary" tabular text="42%" />
 						</Row>
 						<Progress value={42} variant="cobalt" />
 					</Column>
@@ -680,7 +708,7 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.table_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.table_title')} />
 			<Table fullWidth striped hoverable>
 				<TableHeader>
 					<TableRow>
@@ -720,7 +748,7 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.progress_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.progress_title')} />
 			<Column gap="sm">
 				<Progress value={demoProgress} showValue variant="emerald" />
 				<Progress value={40} showValue variant="amber" size="sm" />
@@ -729,7 +757,7 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.skeleton_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.skeleton_title')} />
 			<Row gap="sm" align="center">
 				<Skeleton variant="circle" />
 				<Column gap="xs" style="flex: 1;">
@@ -740,7 +768,7 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.toast_title')}</h2>
+			<Heading level={2} text={i18n.t('catalog.toast_title')} />
 			<Row gap="sm">
 				<Button
 					variant="success"
@@ -774,11 +802,16 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('image.title')}</h2>
+			<Heading level={2} text={i18n.t('image.title')} />
 
 			<!-- 1. Interactive States -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('image.interactive_playground')}</span>
+				<Text
+					size="xs"
+					font="mono"
+					color="secondary"
+					text={i18n.t('image.interactive_playground')}
+				/>
 				<Row gap="md" align="center" wrap>
 					<!-- Contained Interactive Preview (Square 180x180 to contrast with 2:1 image) -->
 					<div style="width: 180px; height: 180px; flex-shrink: 0;">
@@ -791,23 +824,27 @@
 							bordered
 						>
 							{#if imageState === 'error'}
-								<div
-									style="display: flex; flex-direction: column; align-items: center; gap: var(--space-xxs); color: var(--color-danger); text-align: center;"
-								>
+								<Column align="center" gap="xxs" style="color: var(--color-danger);">
 									<AlertCircle size={28} />
-									<span style="font-size: var(--text-xs); font-weight: 600;">
-										{i18n.t('image.load_error')}
-									</span>
-								</div>
+									<Text
+										size="xs"
+										weight="semibold"
+										color="danger"
+										align="center"
+										text={i18n.t('image.load_error')}
+									/>
+								</Column>
 							{:else}
-								<div
-									style="display: flex; flex-direction: column; align-items: center; gap: var(--space-xxs); color: var(--text-secondary); text-align: center;"
-								>
+								<Column align="center" gap="xxs" style="color: var(--text-secondary);">
 									<FileText size={28} />
-									<span style="font-size: var(--text-xs); font-weight: 600;">
-										{i18n.t('image.no_image')}
-									</span>
-								</div>
+									<Text
+										size="xs"
+										weight="semibold"
+										color="secondary"
+										align="center"
+										text={i18n.t('image.no_image')}
+									/>
+								</Column>
 							{/if}
 						</Image>
 					</div>
@@ -857,15 +894,15 @@
 
 			<!-- 2. Aspect Ratios Grid (Controlled width, real image rendered) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('image.aspect_ratios')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('image.aspect_ratios')} />
 				<Grid minItemWidth="calc(var(--base) * 7.5)" gap="sm">
 					<Card variant="primary" padding="xs" gap="xs" align="center">
 						<Image src={SAMPLE_IMAGE} alt={i18n.t('image.sample_alt')} aspectRatio="1/1" bordered />
-						<span class="mono">1/1</span>
+						<Text size="xxs" font="mono" color="secondary" text="1/1" />
 					</Card>
 					<Card variant="primary" padding="xs" gap="xs" align="center">
 						<Image src={SAMPLE_IMAGE} alt={i18n.t('image.sample_alt')} aspectRatio="4/3" bordered />
-						<span class="mono">4/3</span>
+						<Text size="xxs" font="mono" color="secondary" text="4/3" />
 					</Card>
 					<Card variant="primary" padding="xs" gap="xs" align="center">
 						<Image
@@ -874,11 +911,11 @@
 							aspectRatio="16/9"
 							bordered
 						/>
-						<span class="mono">16/9</span>
+						<Text size="xxs" font="mono" color="secondary" text="16/9" />
 					</Card>
 					<Card variant="primary" padding="xs" gap="xs" align="center">
 						<Image src={SAMPLE_IMAGE} alt={i18n.t('image.sample_alt')} aspectRatio="2/1" bordered />
-						<span class="mono">2/1</span>
+						<Text size="xxs" font="mono" color="secondary" text="2/1" />
 					</Card>
 				</Grid>
 			</Column>
@@ -887,7 +924,7 @@
 
 			<!-- 3. Sizes & Fallbacks -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('image.sizes_and_fallbacks')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('image.sizes_and_fallbacks')} />
 				<Row gap="sm" align="center" wrap>
 					<!-- Real Image in sizes -->
 					<Image size="sm" src={SAMPLE_AVATAR} alt={i18n.t('image.avatar_sample_alt')} bordered />
@@ -922,13 +959,7 @@
 						{/snippet}
 						{#snippet children(close)}
 							<Card variant="primary" padding="xs" gap="xxs" style="min-width: 160px;">
-								<Button
-									variant="ghost"
-									size="sm"
-									block
-									style="justify-content: flex-start;"
-									onclick={close}
-								>
+								<Button variant="ghost" size="sm" block justify="start" onclick={close}>
 									<User size={14} />
 									<span>{i18n.t('popover.profile_account')}</span>
 								</Button>
@@ -959,11 +990,16 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('popover.title')}</h2>
+			<Heading level={2} text={i18n.t('popover.title')} />
 
 			<!-- 1. Interactive Profile Menu Composition (Canonical LEGO) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('popover.interactive_profile')}</span>
+				<Text
+					size="xs"
+					font="mono"
+					color="secondary"
+					text={i18n.t('popover.interactive_profile')}
+				/>
 				<Row gap="sm" align="center">
 					<Popover
 						align="start"
@@ -978,48 +1014,30 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 220px; box-shadow: var(--shadow-md);"
-							>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 220px;">
 								<Row gap="xs" align="center">
 									<Image size="md" src={SAMPLE_AVATAR} alt="" bordered />
 									<Column gap="none">
-										<strong style="font-size: var(--text-sm);">{i18n.t('demo.user_name')}</strong>
-										<span class="mono">{i18n.t('popover.profile_role')}</span>
+										<Text as="strong" size="sm" text={i18n.t('demo.user_name')} />
+										<Text
+											size="xxs"
+											font="mono"
+											color="secondary"
+											text={i18n.t('popover.profile_role')}
+										/>
 									</Column>
 								</Row>
 								<Divider spacing="xxs" />
-								<Button
-									variant="ghost"
-									size="sm"
-									block
-									style="justify-content: flex-start;"
-									onclick={close}
-								>
+								<Button variant="ghost" size="sm" block justify="start" onclick={close}>
 									<User size={14} />
 									<span>{i18n.t('popover.profile_account')}</span>
 								</Button>
-								<Button
-									variant="ghost"
-									size="sm"
-									block
-									style="justify-content: flex-start;"
-									onclick={close}
-								>
+								<Button variant="ghost" size="sm" block justify="start" onclick={close}>
 									<Settings size={14} />
 									<span>{i18n.t('popover.profile_settings')}</span>
 								</Button>
 								<Divider spacing="xxs" />
-								<Button
-									variant="danger"
-									size="sm"
-									block
-									style="justify-content: flex-start;"
-									onclick={close}
-								>
+								<Button variant="danger" size="sm" block justify="start" onclick={close}>
 									<LogOut size={14} />
 									<span>{i18n.t('popover.profile_logout')}</span>
 								</Button>
@@ -1033,7 +1051,7 @@
 
 			<!-- 2. Alignments (start, center, end) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('popover.alignments')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('popover.alignments')} />
 				<Row gap="sm" wrap>
 					<Popover align="start" ariaLabel={i18n.t('popover.align_start')}>
 						{#snippet trigger(toggle, open, ariaProps)}
@@ -1043,14 +1061,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);">{i18n.t('popover.align_start')}</strong>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.align_start')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1066,14 +1085,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);">{i18n.t('popover.align_center')}</strong>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.align_center')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1089,14 +1109,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);">{i18n.t('popover.align_end')}</strong>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.align_end')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1110,7 +1131,7 @@
 
 			<!-- 3. Placements (auto, top, bottom) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('popover.placements')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('popover.placements')} />
 				<Row gap="sm" wrap>
 					<Popover placement="auto" ariaLabel={i18n.t('popover.placement_auto')}>
 						{#snippet trigger(toggle, open, ariaProps)}
@@ -1120,16 +1141,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);"
-									>{i18n.t('popover.placement_auto')}</strong
-								>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.placement_auto')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1145,15 +1165,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);">{i18n.t('popover.placement_top')}</strong
-								>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.placement_top')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1169,16 +1189,15 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card
-								variant="primary"
-								padding="sm"
-								gap="xs"
-								style="min-width: 200px; box-shadow: var(--shadow-md);"
-							>
-								<strong style="font-size: var(--text-xs);"
-									>{i18n.t('popover.placement_bottom')}</strong
-								>
-								<p class="mono" style="margin: 0;">{i18n.t('popover.panel_sample_desc')}</p>
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+								<Text as="strong" size="xs" text={i18n.t('popover.placement_bottom')} />
+								<Text
+									as="p"
+									size="xxs"
+									font="mono"
+									color="secondary"
+									text={i18n.t('popover.panel_sample_desc')}
+								/>
 								<Button variant="secondary" size="sm" onclick={close}
 									>{i18n.t('common.close')}</Button
 								>
@@ -1190,10 +1209,10 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('modal.title')}</h2>
+			<Heading level={2} text={i18n.t('modal.title')} />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('modal.title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('modal.title')} />
 				<Row gap="sm" align="center">
 					<Button variant="primary" onclick={() => (demoModalOpen = true)}>
 						{i18n.t('modal.open_button')}
@@ -1201,7 +1220,7 @@
 
 					<Modal bind:open={demoModalOpen} title={i18n.t('modal.sample_title')}>
 						<Column gap="md">
-							<p style="margin: 0;">{i18n.t('modal.sample_desc')}</p>
+							<Text as="p" text={i18n.t('modal.sample_desc')} />
 							<FormField forId="demo-modal-select" label={i18n.t('forms.select_label')}>
 								<Select
 									id="demo-modal-select"
@@ -1224,7 +1243,7 @@
 			</Column>
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('drawer.title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('drawer.title')} />
 				<Row gap="sm" align="center">
 					<Button variant="secondary" onclick={() => (demoDrawerOpen = true)}>
 						{i18n.t('drawer.open_button')}
@@ -1232,7 +1251,7 @@
 
 					<Drawer bind:open={demoDrawerOpen} title={i18n.t('drawer.title')}>
 						<Column gap="md">
-							<p style="margin: 0;">{i18n.t('drawer.sample_desc')}</p>
+							<Text as="p" text={i18n.t('drawer.sample_desc')} />
 						</Column>
 						{#snippet footer(close)}
 							<Button variant="danger" onclick={close}>{i18n.t('common.close')}</Button>
@@ -1242,7 +1261,7 @@
 			</Column>
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('tooltip.title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('tooltip.title')} />
 				<Row gap="sm" align="center">
 					<Tooltip text={i18n.t('tooltip.sample_text')}>
 						{#snippet trigger(describedBy)}
@@ -1257,7 +1276,7 @@
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
-				<span class="label">{i18n.t('banner.title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('banner.title')} />
 				<Row gap="sm" align="center" wrap>
 					<Button
 						variant={demoBannerOpen ? 'primary' : 'secondary'}
@@ -1284,7 +1303,7 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('forms.title')}</h2>
+			<Heading level={2} text={i18n.t('forms.title')} />
 
 			<!-- 1. Tamanhos e Estados (Input Atômico Puro) -->
 			<Column gap="xs">
@@ -1355,7 +1374,13 @@
 					<!-- Prefixo de Moeda -->
 					<Input type="text" placeholder="0,00" aria-label={i18n.t('forms.price')}>
 						{#snippet before()}
-							<span class="mono" style="font-weight: 700;">{i18n.t('forms.currency_symbol')}</span>
+							<Text
+								size="xxs"
+								font="mono"
+								weight="bold"
+								color="secondary"
+								text={i18n.t('forms.currency_symbol')}
+							/>
 						{/snippet}
 					</Input>
 				</Grid>
@@ -1378,7 +1403,7 @@
 
 			<!-- 2. Validação Semântica (FormField) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.validation')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('forms.validation')} />
 				<Grid minItemWidth={260} gap="sm">
 					<FormField
 						label={i18n.t('forms.email')}
@@ -1413,7 +1438,7 @@
 
 			<!-- 3. Formulário (FormStack) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.form')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('forms.form')} />
 				<Card variant="primary" padding="sm" gap="xs">
 					<FormStack gap="sm" onsubmit={handleFormSubmit}>
 						<Grid minItemWidth={240} gap="sm">
@@ -1450,7 +1475,7 @@
 							{#if formSubmitted}
 								<Row gap="xs" align="center" style="color: var(--color-success);">
 									<CheckCircle size={16} />
-									<span class="mono">{i18n.t('forms.submitted')}</span>
+									<Text size="xxs" font="mono" color="success" text={i18n.t('forms.submitted')} />
 								</Row>
 							{/if}
 						</Row>
@@ -1462,7 +1487,7 @@
 
 			<!-- 4. Controles de Seleção (Checkbox, Radio, Switch) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.selection_title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('forms.selection_title')} />
 				<Grid minItemWidth={240} gap="md">
 					<!-- Checkboxes -->
 					<Column gap="xs">
@@ -1494,7 +1519,12 @@
 
 			<!-- 5. Seletores e Texto Multilinha (Select, Textarea) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.select_textarea_title')}</span>
+				<Text
+					size="xs"
+					font="mono"
+					color="secondary"
+					text={i18n.t('forms.select_textarea_title')}
+				/>
 				<Grid minItemWidth={260} gap="sm">
 					<FormField label={i18n.t('forms.country_label')} forId="demo-country-select">
 						{#snippet control(ctx)}
@@ -1533,7 +1563,7 @@
 
 			<!-- 6. Entradas Especializadas (Tag, Tags, FileUpload, ColorPicker, DatePicker, TimePicker) -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.advanced_title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('forms.advanced_title')} />
 				<Grid minItemWidth={260} gap="md">
 					<!-- Tags -->
 					<Column gap="xs">
@@ -1618,7 +1648,7 @@
 
 			<!-- 7. Slider -->
 			<Column gap="xs">
-				<span class="label">{i18n.t('forms.slider_title')}</span>
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('forms.slider_title')} />
 				<Grid minItemWidth={260} gap="md">
 					<Slider
 						bind:value={demoVolume}
@@ -1670,7 +1700,10 @@
 		</Card>
 
 		<Card gap="sm">
-			<h2>{i18n.t('catalog.sortable_title')} &amp; {i18n.t('catalog.marquee_title')}</h2>
+			<Heading
+				level={2}
+				text={`${i18n.t('catalog.sortable_title')} & ${i18n.t('catalog.marquee_title')}`}
+			/>
 
 			<Column gap="xs" style="max-width: 420px;">
 				<Marquee
@@ -1691,7 +1724,13 @@
 										<Marquee tag="strong" size="sm" weight="semibold" block text={track.title} />
 										<Row gap="xxs" align="center" wrap={false} style="min-width: 0;">
 											<Marquee size="xs" color="secondary" text={track.artist} />
-											<span class="mono" style="flex-shrink: 0;">· {track.duration}</span>
+											<Text
+												size="xxs"
+												font="mono"
+												color="secondary"
+												style="flex-shrink: 0;"
+												text={`· ${track.duration}`}
+											/>
 										</Row>
 									</Column>
 									<Popover align="end" placement="auto" ariaLabel={i18n.t('catalog.row_menu')}>
@@ -1748,9 +1787,9 @@
 
 	{#snippet bottom()}
 		<Section contained padding="sm">
-			<Row justify="between" fullWidth class="footer">
-				<span>v{data.version}</span>
-				<span>{i18n.t('brand.company')}</span>
+			<Row justify="between" fullWidth>
+				<Text size="xs" font="mono" color="secondary" text={`v${data.version}`} />
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('brand.company')} />
 			</Row>
 		</Section>
 	{/snippet}
@@ -1765,47 +1804,6 @@
 		-webkit-mask: url('/favicon.svg') no-repeat center / contain;
 		mask: url('/favicon.svg') no-repeat center / contain;
 		flex-shrink: 0;
-	}
-
-	.brand-name {
-		font-weight: 700;
-		font-size: var(--text-lg);
-		margin: 0;
-		line-height: var(--leading-none);
-	}
-
-	:global(.footer) {
-		font-size: var(--text-xs);
-		font-family: var(--font-mono);
-		color: var(--text-secondary);
-	}
-
-	h2 {
-		margin: 0;
-		font-size: var(--text-lg);
-		font-weight: 700;
-	}
-
-	.label {
-		font-size: var(--text-xs);
-		font-family: var(--font-mono);
-		color: var(--text-secondary);
-	}
-
-	.mono {
-		font-size: var(--text-xxs);
-		font-family: var(--font-mono);
-		color: var(--text-secondary);
-	}
-
-	.palette-card {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-xs);
-		padding: var(--space-xs);
-		border-radius: var(--radius-xs);
-		border: var(--border-width) solid var(--border-color);
-		background-color: var(--bg-surface);
 	}
 
 	.palette-swatches {
@@ -1833,25 +1831,5 @@
 		background-color: var(--palette-subtle);
 		border: var(--border-width) solid var(--palette-border);
 		color: var(--palette-text);
-	}
-
-	.swatch-hex {
-		font-size: var(--text-xxs);
-		font-family: var(--font-mono);
-		font-weight: 600;
-		letter-spacing: 0.02em;
-		color: inherit;
-	}
-
-	.palette-meta {
-		display: flex;
-		justify-content: flex-start;
-		align-items: center;
-	}
-
-	.palette-name {
-		font-weight: 600;
-		font-size: var(--text-xs);
-		color: var(--text-primary);
 	}
 </style>
