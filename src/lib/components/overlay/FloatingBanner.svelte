@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { FloatingBannerProps } from '$lib/types/overlay.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
+	import IconButton from '$lib/components/actions/IconButton.svelte';
 	import X from '$lib/components/icons/X.svelte';
 
 	let {
@@ -40,14 +41,16 @@
 						{@render actions()}
 					{/if}
 					{#if dismissible}
-						<button
-							type="button"
+						<IconButton
+							variant="ghost"
+							size="sm"
+							compact
 							class="floating-banner-close"
-							aria-label={closeLabel || i18n.t('common.close')}
+							label={closeLabel || i18n.t('common.close')}
 							onclick={handleDismiss}
 						>
 							<X size={16} />
-						</button>
+						</IconButton>
 					{/if}
 				</div>
 			{/if}
@@ -135,35 +138,6 @@
 		flex-shrink: 0;
 	}
 
-	.floating-banner-close {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: var(--control-height-sm);
-		height: var(--control-height-sm);
-		padding: 0;
-		margin: 0;
-		background: transparent;
-		border: var(--border-width) solid transparent;
-		border-radius: var(--radius-xs);
-		color: var(--text-secondary);
-		cursor: pointer;
-		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.floating-banner-close:hover {
-		background-color: var(--bg-hover);
-		color: var(--text-primary);
-	}
-
-	.floating-banner-close:focus-visible {
-		outline: var(--border-width) solid var(--color-outline);
-		outline-offset: 1px;
-	}
-
 	@keyframes banner-in {
 		from {
 			opacity: 0;
@@ -176,8 +150,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.floating-banner,
-		.floating-banner-close {
+		.floating-banner {
 			animation: none;
 			transition: none;
 		}

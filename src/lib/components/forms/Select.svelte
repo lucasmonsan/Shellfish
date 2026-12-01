@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { SelectProps } from '$lib/types/forms.js';
 	import Popover from '$lib/components/overlay/Popover.svelte';
+	import Text from '$lib/components/display/Text.svelte';
+	import Check from '$lib/components/icons/Check.svelte';
 	import ChevronDown from '$lib/components/icons/ChevronDown.svelte';
 
 	let {
@@ -101,7 +103,13 @@
 </script>
 
 <div class="select-root {className}" class:block class:disabled class:invalid {style}>
-	<Popover disabled={Boolean(disabled)} align="start" offset={4} class="select-popover-wrapper">
+	<Popover
+		disabled={Boolean(disabled)}
+		block={Boolean(block)}
+		align="start"
+		offset={4}
+		class="select-popover-wrapper"
+	>
 		{#snippet trigger(toggle, open, ariaProps)}
 			<div class="trigger-wrapper">
 				<button
@@ -170,19 +178,11 @@
 							disabled={opt.disabled}
 							onclick={() => select(opt.value, close)}
 						>
-							<span class="option-label">{opt.label}</span>
+							<Text as="span" truncate class="option-label" text={opt.label} />
 							{#if isSelected}
-								<svg
-									viewBox="0 0 16 16"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2.2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									class="check-icon"
-								>
-									<polyline points="3 8.5 6.5 12 13 4.5" />
-								</svg>
+								<span class="check-icon" aria-hidden="true">
+									<Check size={14} />
+								</span>
 							{/if}
 						</button>
 					{/each}
@@ -206,14 +206,6 @@
 	.select-root.block {
 		width: 100%;
 		display: flex;
-	}
-
-	.select-root :global(.select-popover-wrapper) {
-		width: 100%;
-	}
-
-	.select-root :global(.select-popover-wrapper .popover-trigger) {
-		width: 100%;
 	}
 
 	.trigger-wrapper {
@@ -416,8 +408,8 @@
 	}
 
 	.check-icon {
-		width: 14px;
-		height: 14px;
+		display: inline-flex;
+		align-items: center;
 		color: var(--color-primary);
 		margin-left: var(--space-xs);
 		flex-shrink: 0;

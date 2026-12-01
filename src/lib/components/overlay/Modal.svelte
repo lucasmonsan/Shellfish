@@ -4,6 +4,7 @@
 	import { overlayStack } from '$lib/utils/overlay.svelte.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 	import IconButton from '$lib/components/actions/IconButton.svelte';
+	import Heading from '$lib/components/display/Heading.svelte';
 	import X from '$lib/components/icons/X.svelte';
 
 	let {
@@ -171,7 +172,14 @@
 		{#if header || title || showCloseButton}
 			<header class="modal-header">
 				{#if title}
-					<h2 id={titleId} class="modal-title">{title}</h2>
+					<Heading
+						level={2}
+						size="md"
+						weight="semibold"
+						id={titleId}
+						class="modal-title"
+						text={title}
+					/>
 				{/if}
 
 				{#if header}
@@ -296,15 +304,6 @@
 		background-color: var(--bg-primary);
 		box-sizing: border-box;
 		flex-shrink: 0;
-	}
-
-	.modal-title {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-size: var(--text-base);
-		font-weight: 600;
-		color: var(--text-primary);
-		line-height: 1.25;
 	}
 
 	.modal-body {

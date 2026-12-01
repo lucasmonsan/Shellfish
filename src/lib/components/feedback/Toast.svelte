@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { ToastProps } from '$lib/types/toast.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
+	import Button from '$lib/components/actions/Button.svelte';
+	import IconButton from '$lib/components/actions/IconButton.svelte';
+	import Text from '$lib/components/display/Text.svelte';
 	import AlertCircle from '$lib/components/icons/AlertCircle.svelte';
 	import CheckCircle from '$lib/components/icons/CheckCircle.svelte';
 	import Sparkles from '$lib/components/icons/Sparkles.svelte';
@@ -82,10 +85,11 @@
 	</div>
 
 	<div class="toast-body">
-		<span class="toast-message">{toast.message}</span>
+		<Text as="span" size="sm" leading="normal" class="toast-message">{toast.message}</Text>
 		{#if toast.action}
-			<button
-				type="button"
+			<Button
+				variant="plain"
+				size="sm"
 				class="toast-action"
 				onclick={() => {
 					toast.action?.onClick();
@@ -93,19 +97,21 @@
 				}}
 			>
 				{toast.action.label}
-			</button>
+			</Button>
 		{/if}
 	</div>
 
 	{#if toast.dismissible}
-		<button
-			type="button"
+		<IconButton
+			variant="ghost"
+			size="sm"
+			compact
 			class="toast-close"
-			aria-label={i18n.t('common.close')}
+			label={i18n.t('common.close')}
 			onclick={triggerDismiss}
 		>
 			<X size={14} />
-		</button>
+		</IconButton>
 	{/if}
 </div>
 
@@ -197,56 +203,11 @@
 	.toast-body {
 		display: flex;
 		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--space-xxs);
 		flex: 1;
 		min-width: 0;
-	}
-
-	.toast-message {
-		font-size: var(--text-sm);
-		line-height: var(--leading-normal);
 		word-break: break-word;
-	}
-
-	.toast-action {
-		align-self: flex-start;
-		background: none;
-		border: none;
-		padding: 0;
-		color: var(--color-primary);
-		font-weight: 600;
-		font-size: var(--text-xs);
-		cursor: pointer;
-		text-decoration: underline;
-	}
-
-	.toast-action:hover {
-		color: var(--color-primary-hover);
-	}
-
-	.toast-close {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: calc(var(--base) * 1.2);
-		height: calc(var(--base) * 1.2);
-		background: none;
-		border: none;
-		border-radius: var(--radius-xs);
-		color: var(--text-secondary);
-		cursor: pointer;
-		padding: 0;
-		flex-shrink: 0;
-	}
-
-	.toast-close:hover {
-		color: var(--text-primary);
-		background-color: var(--bg-hover);
-	}
-
-	.toast-close:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 1px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
