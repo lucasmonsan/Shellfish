@@ -195,4 +195,102 @@ describe('DragHandle & Vertical SortableList System', () => {
 		expect(ctrl.dropTargetIndex).toBeNull();
 		expect(onReorder).not.toHaveBeenCalled();
 	});
+
+	it('keeps active drag alive on lostpointercapture, handles window fallback & auto-scroll, and cleans up on cancelDrag', () => {
+		const onReorder = vi.fn();
+		const windowListeners = new Map<string, Set<EventListenerOrEventListenerObject>>();
+		let nextRafId = 1;
+		const cancelledRafIds: number[] = [];
+
+		vi.stubGlobal('window', {
+			addEventListener: (type: string, listener: EventListenerOrEventListenerObject) => {
+				if (!windowListeners.has(type)) windowListeners.set(type, new Set());
+				windowListeners.get(type)!.add(listener);
+			},
+			removeEventListener: (type: string, listener: EventListenerOrEventListenerObject) => {
+				windowListeners.get(type)?.delete(listener);
+			}
+		});
+
+		const mockScrollParent = {
+			scrollTop: 20,
+			scrollHeight: 600,
+			clientHeight: 200,
+			getBoundingClientRect: () => ({ top: 0, bottom: 200, height: 200 })
+		};
+
+		vi.stubGlobal('getComputedStyle', () => ({ overflowY: 'auto' }));
+		vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+			void cb;
+			return nextRafId++;
+		});
+		vi.stubGlobal('cancelAnimationFrame', (id: number) => {
+			cancelledRafIds.push(id);
+		});
+
+		try {
+			const mockItems = [
+				{ getBoundingClientRect: () => ({ top: 0, height: 60 }) },
+				{ getBoundingClientRect: () => ({ top: 60, height: 60 }) },
+				{ getBoundingClientRect: () => ({ top: 120, height: 60 }) }
+			];
+			const mockListEl = {
+				parentElement: mockScrollParent,
+				querySelectorAll: () => mockItems
+			} as unknown as HTMLElement;
+
+			const ctrl = createSortableList({
+				onReorder,
+				getListElement: () => mockListEl
+			});
+
+			const mockHandle = {
+				setPointerCapture: vi.fn(),
+				releasePointerCapture: vi.fn(),
+				hasPointerCapture: () => false
+			};
+
+			const handle0 = ctrl.getHandleProps(0);
+			handle0.onpointerdown({
+				pointerId: 3,
+				pointerType: 'touch',
+				button: 0,
+				clientY: 20,
+				currentTarget: mockHandle,
+				preventDefault: vi.fn()
+			} as unknown as PointerEvent);
+
+			expect(windowListeners.get('pointermove')?.size).toBe(1);
+			expect(windowListeners.get('pointerup')?.size).toBe(1);
+			expect(windowListeners.get('pointercancel')?.size).toBe(1);
+			expect(windowListeners.get('touchmove')?.size).toBe(1);
+
+			// lostpointercapture on mobile scroll parent must NOT abort drag prematurely
+			handle0.onlostpointercapture({ pointerId: 3 } as unknown as PointerEvent);
+			expect(ctrl.draggingIndex).toBe(0);
+
+			// Moving near bottom edge (clientY=190 inside 200px viewport) schedules edge auto-scroll rAF
+			const preventDefault = vi.fn();
+			handle0.onpointermove({
+				pointerId: 3,
+				clientY: 190,
+				preventDefault
+			} as unknown as PointerEvent);
+			expect(preventDefault).toHaveBeenCalled();
+			expect(ctrl.dropTargetIndex).toBe(2);
+			expect(nextRafId).toBe(2);
+
+			// cancelDrag (called on unmount) removes all window listeners and cancels pending rAF
+			ctrl.cancelDrag();
+			expect(ctrl.draggingIndex).toBeNull();
+			expect(cancelledRafIds).toEqual([1]);
+			expect(windowListeners.get('pointermove')?.size).toBe(0);
+			expect(windowListeners.get('pointerup')?.size).toBe(0);
+			expect(windowListeners.get('pointercancel')?.size).toBe(0);
+			expect(windowListeners.get('touchmove')?.size).toBe(0);
+			expect(onReorder).not.toHaveBeenCalled();
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
 });

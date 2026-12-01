@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
 import { createRawSnippet } from 'svelte';
+import fs from 'node:fs';
+import path from 'node:path';
 import { FileUpload } from '$lib/index.js';
 
 describe('FileUpload / Dropzone Primitive (FileUpload)', () => {
@@ -65,5 +67,14 @@ describe('FileUpload / Dropzone Primitive (FileUpload)', () => {
 		expect(result.body).toContain('aria-disabled="true"');
 		expect(result.body).toContain('tabindex="-1"');
 		expect(result.body).toContain('invalid');
+	});
+
+	it('constrains .file-list height using --base token and scrolls vertically for batch uploads', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/forms/FileUpload.svelte'),
+			'utf8'
+		);
+		expect(source).toMatch(/\.file-list\s*\{[^}]*max-height:\s*calc\(var\(--base\)/s);
+		expect(source).toMatch(/\.file-list\s*\{[^}]*overflow-y:\s*auto;/s);
 	});
 });

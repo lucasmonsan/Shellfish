@@ -335,6 +335,9 @@
 		padding: 0;
 		margin: 0;
 		list-style: none;
+		max-height: calc(var(--base) * 14);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.file-item {

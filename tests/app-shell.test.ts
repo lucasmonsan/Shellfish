@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import AppShell from '$lib/components/layout/AppShell.svelte';
 import { createRawSnippet } from 'svelte';
 
@@ -126,5 +128,18 @@ describe('AppShell Component', () => {
 		});
 		expect(overrideInherit.body).not.toContain('scroll-fade--top');
 		expect(overrideInherit.body).toContain('scroll-fade--bottom');
+	});
+
+	it('differentiates header and footer surfaces from scrollable main using elevated suite tokens', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/layout/AppShell.svelte'),
+			'utf8'
+		);
+		expect(source).toMatch(
+			/header\s*\{[^}]*var\(--backdrop-elevated\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
+		);
+		expect(source).toMatch(
+			/footer\s*\{[^}]*var\(--backdrop-elevated\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
+		);
 	});
 });

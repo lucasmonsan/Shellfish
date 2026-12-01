@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getContext, setContext } from 'svelte';
+	import { getContext, onDestroy, setContext } from 'svelte';
 	import type {
 		SortableItemContext,
 		SortableItemProps,
@@ -62,6 +62,12 @@
 	};
 
 	setContext(SORTABLE_ITEM_CONTEXT_KEY, itemCtx);
+
+	onDestroy(() => {
+		if (listCtrl?.draggingIndex === index) {
+			listCtrl.cancelDrag();
+		}
+	});
 </script>
 
 <div
@@ -89,7 +95,10 @@
 	}
 
 	.sortable-item.is-dragging {
-		opacity: 0.55;
+		opacity: 0.72;
+		z-index: var(--layer-content);
+		outline: var(--border-width) solid var(--color-primary);
+		box-shadow: var(--shadow-md);
 	}
 
 	.sortable-item.is-drop-target {
