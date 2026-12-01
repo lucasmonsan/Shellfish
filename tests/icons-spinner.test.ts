@@ -97,7 +97,15 @@ import {
 	SpeakerSimpleSlash,
 	SpeakerSimpleSlashIcon,
 	MusicNotes,
-	MusicNotesIcon
+	MusicNotesIcon,
+	Repeat,
+	RepeatIcon,
+	RepeatOnce,
+	RepeatOnceIcon,
+	Repeat1,
+	Repeat1Icon,
+	Shuffle,
+	ShuffleIcon
 } from '$lib/components/icons/index.js';
 
 describe('Spinner Component (spinCube)', () => {
@@ -195,7 +203,10 @@ describe('Curated Vector Icons', () => {
 		{ name: 'SkipForward', component: SkipForward },
 		{ name: 'SpeakerSimpleHigh', component: SpeakerSimpleHigh },
 		{ name: 'SpeakerSimpleSlash', component: SpeakerSimpleSlash },
-		{ name: 'MusicNotes', component: MusicNotes }
+		{ name: 'MusicNotes', component: MusicNotes },
+		{ name: 'Repeat', component: Repeat },
+		{ name: 'RepeatOnce', component: RepeatOnce },
+		{ name: 'Shuffle', component: Shuffle }
 	];
 
 	for (const { name, component } of icons) {
@@ -260,5 +271,10 @@ describe('Curated Vector Icons', () => {
 		expect(SpeakerSimpleHigh).toBe(SpeakerSimpleHighIcon);
 		expect(SpeakerSimpleSlash).toBe(SpeakerSimpleSlashIcon);
 		expect(MusicNotes).toBe(MusicNotesIcon);
+		expect(Repeat).toBe(RepeatIcon);
+		expect(RepeatOnce).toBe(RepeatOnceIcon);
+		expect(RepeatOnce).toBe(Repeat1);
+		expect(RepeatOnce).toBe(Repeat1Icon);
+		expect(Shuffle).toBe(ShuffleIcon);
 	});
 });

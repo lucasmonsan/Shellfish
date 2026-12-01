@@ -62,6 +62,9 @@ import SkipForward from './SkipForward.svelte';
 import SpeakerSimpleHigh from './SpeakerSimpleHigh.svelte';
 import SpeakerSimpleSlash from './SpeakerSimpleSlash.svelte';
 import MusicNotes from './MusicNotes.svelte';
+import Repeat from './Repeat.svelte';
+import RepeatOnce from './RepeatOnce.svelte';
+import Shuffle from './Shuffle.svelte';
 
 export {
 	Sun,
@@ -192,7 +195,15 @@ export {
 	SpeakerSimpleSlash,
 	SpeakerSimpleSlash as SpeakerSimpleSlashIcon,
 	MusicNotes,
-	MusicNotes as MusicNotesIcon
+	MusicNotes as MusicNotesIcon,
+	Repeat,
+	Repeat as RepeatIcon,
+	RepeatOnce,
+	RepeatOnce as RepeatOnceIcon,
+	RepeatOnce as Repeat1,
+	RepeatOnce as Repeat1Icon,
+	Shuffle,
+	Shuffle as ShuffleIcon
 };
 
 // Re-export Spinner for convenience when importing with icons

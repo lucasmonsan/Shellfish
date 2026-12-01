@@ -113,9 +113,10 @@
 	header {
 		flex-shrink: 0;
 		z-index: var(--layer-header);
-		background-color: var(--backdrop-surface);
+		background-color: var(--backdrop-elevated);
 		backdrop-filter: var(--blur-surface);
-		border-bottom: var(--border-width) solid var(--border-color);
+		border-bottom: var(--border-width) solid var(--border-strong);
+		box-shadow: var(--shadow-sm);
 		transition:
 			background-color var(--transition-base),
 			border-color var(--transition-base);
@@ -150,9 +151,10 @@
 	footer {
 		flex-shrink: 0;
 		z-index: var(--layer-sticky);
-		background-color: var(--backdrop-surface);
+		background-color: var(--backdrop-elevated);
 		backdrop-filter: var(--blur-surface);
-		border-top: var(--border-width) solid var(--border-color);
+		border-top: var(--border-width) solid var(--border-strong);
+		box-shadow: var(--shadow-sm);
 		transition:
 			background-color var(--transition-base),
 			border-color var(--transition-base);

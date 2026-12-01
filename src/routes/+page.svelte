@@ -102,6 +102,9 @@
 		SpeakerSimpleHigh,
 		SpeakerSimpleSlash,
 		MusicNotes,
+		Repeat,
+		RepeatOnce,
+		Shuffle,
 		MONSAN_PALETTE,
 		SHELLFISH_THEME_TOKENS,
 		Tabs,
@@ -225,7 +228,10 @@
 		{ name: 'SkipForward', component: SkipForward },
 		{ name: 'SpeakerSimpleHigh', component: SpeakerSimpleHigh },
 		{ name: 'SpeakerSimpleSlash', component: SpeakerSimpleSlash },
-		{ name: 'MusicNotes', component: MusicNotes }
+		{ name: 'MusicNotes', component: MusicNotes },
+		{ name: 'Repeat', component: Repeat },
+		{ name: 'RepeatOnce', component: RepeatOnce },
+		{ name: 'Shuffle', component: Shuffle }
 	];
 
 	const SAMPLE_IMAGE =

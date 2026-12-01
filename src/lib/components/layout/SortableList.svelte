@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { setContext } from 'svelte';
+	import { onDestroy, setContext } from 'svelte';
 	import type { SortableListProps } from '$lib/types/layout.js';
 	import { createSortableList, SORTABLE_LIST_CONTEXT_KEY } from '$lib/utils/sortable.svelte.js';
 
@@ -22,6 +22,10 @@
 	});
 
 	setContext(SORTABLE_LIST_CONTEXT_KEY, controller);
+
+	onDestroy(() => {
+		controller.cancelDrag();
+	});
 </script>
 
 <div
@@ -49,5 +53,6 @@
 
 	.sortable-list.is-sorting {
 		user-select: none;
+		touch-action: none;
 	}
 </style>
