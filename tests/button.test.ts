@@ -65,6 +65,11 @@ describe('Button Primitive', () => {
 
 		const squareBtn = render(Button, { props: { square: true } });
 		expect(squareBtn.body).toContain('square');
+
+		for (const justify of ['start', 'center', 'end', 'between'] as const) {
+			const jBtn = render(Button, { props: { justify, label: justify } });
+			expect(jBtn.body).toContain(`justify-${justify}`);
+		}
 	});
 
 	it('supports label prop when children is omitted', () => {

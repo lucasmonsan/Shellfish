@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
 	import type { TableCellProps } from '$lib/types/display.js';
+	import { TABLE_CONTEXT_KEY, type TableContext } from './table-context.js';
 
 	let {
 		children,
@@ -10,14 +12,30 @@
 		class: className = '',
 		...restProps
 	}: TableCellProps = $props();
+
+	const tableCtx = getContext<TableContext | undefined>(TABLE_CONTEXT_KEY);
+	let isDense = $derived(Boolean(tableCtx?.getDense()));
 </script>
 
 {#if asHead}
-	<th scope="col" {colspan} {rowspan} class="table-cell head {align} {className}" {...restProps}>
+	<th
+		scope="col"
+		{colspan}
+		{rowspan}
+		class="table-cell head {align} {className}"
+		class:dense={isDense}
+		{...restProps}
+	>
 		{@render children?.()}
 	</th>
 {:else}
-	<td {colspan} {rowspan} class="table-cell data {align} {className}" {...restProps}>
+	<td
+		{colspan}
+		{rowspan}
+		class="table-cell data {align} {className}"
+		class:dense={isDense}
+		{...restProps}
+	>
 		{@render children?.()}
 	</td>
 {/if}
@@ -27,6 +45,11 @@
 		padding: var(--space-xs) var(--space-sm);
 		vertical-align: middle;
 		box-sizing: border-box;
+	}
+
+	.table-cell.dense {
+		padding: var(--space-xxs) var(--space-xs);
+		font-size: var(--text-xs);
 	}
 
 	.table-cell.head {

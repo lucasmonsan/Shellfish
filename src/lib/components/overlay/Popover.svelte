@@ -8,6 +8,7 @@
 		placement = 'auto',
 		offset = 4,
 		disabled = false,
+		block = false,
 		ariaLabel = 'Popover',
 		trigger,
 		children,
@@ -130,11 +131,12 @@
 <div
 	bind:this={rootEl}
 	class="popover-root {className}"
+	class:block
 	{style}
 	style:--popover-offset="{offset}px"
 	{...restProps}
 >
-	<div class="popover-trigger">
+	<div class="popover-trigger" class:block>
 		{@render trigger(toggle, open, ariaProps)}
 	</div>
 
@@ -169,6 +171,12 @@
 	.popover-trigger {
 		display: inline-flex;
 		box-sizing: border-box;
+	}
+
+	.popover-root.block,
+	.popover-trigger.block {
+		display: flex;
+		width: 100%;
 	}
 
 	.popover-panel {

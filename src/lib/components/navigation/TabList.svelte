@@ -1,7 +1,12 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
+	import { getContext, setContext } from 'svelte';
 	import type { TabListProps } from '$lib/types/navigation.js';
-	import { TABS_CONTEXT_KEY, type TabsContext } from './context.js';
+	import {
+		TABS_CONTEXT_KEY,
+		TABLIST_CONTEXT_KEY,
+		type TabsContext,
+		type TabListContext
+	} from './context.js';
 
 	let {
 		label,
@@ -14,6 +19,9 @@
 	}: TabListProps = $props();
 
 	const tabsCtx = getContext<TabsContext | undefined>(TABS_CONTEXT_KEY);
+	setContext<TabListContext>(TABLIST_CONTEXT_KEY, {
+		getFullWidth: () => fullWidth
+	});
 	let listElement = $state<HTMLElement | null>(null);
 
 	function handleKeydown(event: KeyboardEvent) {
@@ -140,10 +148,6 @@
 	.tablist.full-width {
 		display: flex;
 		width: 100%;
-	}
-
-	.tablist.full-width > :global(.tab) {
-		flex: 1 1 0%;
 	}
 
 	.tablist::-webkit-scrollbar {

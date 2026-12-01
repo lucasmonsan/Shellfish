@@ -1,6 +1,20 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { Variant, Size, Space, SpacePadding, Radius } from './tokens.js';
+import type {
+	Variant,
+	Size,
+	Space,
+	SpacePadding,
+	Radius,
+	Shadow,
+	TextSize,
+	TextWeight,
+	TextColor,
+	TextLeading,
+	TextFont,
+	TextAlign,
+	TextTransform
+} from './tokens.js';
 
 /** Surface variants for the Card primitive. */
 export type CardVariant = 'elevated' | 'primary' | 'secondary' | 'outlined';
@@ -17,6 +31,8 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 	gap?: Space;
 	/** Cross-axis alignment of children. Default: 'stretch'. */
 	align?: 'start' | 'center' | 'end' | 'stretch';
+	/** Optional elevation shadow token override ('none' | 'sm' | 'md' | 'lg' | 'border'). */
+	shadow?: Shadow;
 	/** Additional CSS classes. */
 	class?: string;
 }
@@ -210,6 +226,75 @@ export interface MarqueeProps extends HTMLAttributes<HTMLElement> {
 	speed?: number;
 	/** Optional native tooltip; defaults to `text` automatically when overflowing. */
 	title?: string;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
+}
+
+/** Semantic inline/block tags supported by the Text primitive. */
+export type TextTag =
+	'span' | 'p' | 'strong' | 'em' | 'small' | 'code' | 'label' | 'output' | 'div';
+
+/** Props for the semantic Text typography primitive. */
+export interface TextProps extends HTMLAttributes<HTMLElement> {
+	/** Optional text content shorthand when children is omitted. */
+	text?: string;
+	/** Rich inline content snippet. */
+	children?: Snippet;
+	/** Underlying semantic HTML tag. Default: 'span'. */
+	as?: TextTag;
+	/** Fluid font-size token. Default: 'inherit'. */
+	size?: TextSize;
+	/** Font weight token. Defaults to 'semibold' when as='strong', otherwise 'inherit'. */
+	weight?: TextWeight;
+	/** Semantic text color token. Default: 'inherit'. */
+	color?: TextColor;
+	/** Font family token. Defaults to 'mono' when as='code', otherwise 'inherit'. */
+	font?: TextFont;
+	/** Line-height token. Default: 'inherit'. */
+	leading?: TextLeading;
+	/** Text alignment. Default: 'inherit'. */
+	align?: TextAlign;
+	/** Text case transformation ('uppercase' adds suite tracking). Default: 'none'. */
+	transform?: TextTransform;
+	/** Single-line ellipsis truncation. Default: false. */
+	truncate?: boolean;
+	/** Enables tabular-nums for aligned numeric figures. Default: false. */
+	tabular?: boolean;
+	/** Associated control id when rendered as <label> or <output>. */
+	for?: string;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
+}
+
+/** Semantic heading levels (<h1> through <h6>). */
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
+/** Props for the semantic Heading (h1–h6) typography primitive. */
+export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
+	/** Optional heading text shorthand when children is omitted. */
+	text?: string;
+	/** Heading content snippet. */
+	children?: Snippet;
+	/** Semantic heading level (1–6). Default: 2 (<h2>). */
+	level?: HeadingLevel;
+	/** Fluid font-size override. Defaults automatically per level (1='2xl', 2='lg', 3='md', 4='sm', 5/6='xs'). */
+	size?: TextSize;
+	/** Font weight token. Default: 'bold'. */
+	weight?: TextWeight;
+	/** Semantic text color token. Default: 'primary'. */
+	color?: TextColor;
+	/** Font family token. Default: 'sans'. */
+	font?: TextFont;
+	/** Line-height token. Default: 'tight'. */
+	leading?: TextLeading;
+	/** Text alignment. Default: 'inherit'. */
+	align?: TextAlign;
+	/** Single-line ellipsis truncation. Default: false. */
+	truncate?: boolean;
 	/** Additional CSS classes. */
 	class?: string;
 	/** Additional inline styles. */

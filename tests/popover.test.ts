@@ -116,4 +116,17 @@ describe('Popover Overlay Primitive', () => {
 
 		expect(result.body).toContain('<span>Conteúdo Explícito</span>');
 	});
+
+	it('supports block prop to stretch root and trigger wrappers without global overrides', () => {
+		const result = render(Popover, {
+			props: {
+				block: true,
+				trigger: triggerSnippet,
+				children: contentSnippet
+			}
+		});
+
+		expect(result.body).toMatch(/class="popover-root[^"]*\bblock\b/);
+		expect(result.body).toMatch(/class="popover-trigger[^"]*\bblock\b/);
+	});
 });

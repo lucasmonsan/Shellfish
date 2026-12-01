@@ -205,6 +205,11 @@ describe('Display Primitives (Card, Badge, Divider)', () => {
 		expect(card.body).toMatch(/<article[^>]*class="primary align-center/);
 		expect(card.body).not.toContain('tabindex');
 		expect(card.body).toContain('--card-pad: var(--space-sm)');
+
+		const shadowCard = render(Card, {
+			props: { variant: 'primary', shadow: 'md', children }
+		});
+		expect(shadowCard.body).toContain('shadow-md');
 	});
 
 	it('renders Badge with all suite variants and sizes', () => {

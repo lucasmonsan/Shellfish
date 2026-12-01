@@ -6,6 +6,7 @@
 		variant = 'primary',
 		size = 'md',
 		block = false,
+		justify = 'center',
 		square = false,
 		compact = false,
 		loading = false,
@@ -141,7 +142,7 @@
 	aria-busy={visualLoading}
 	aria-label={ariaLabel ?? label}
 	onclick={handleClick}
-	class="{resolvedVariant} {size} {className}"
+	class="{resolvedVariant} {size} justify-{justify} {className}"
 	class:loading={visualLoading}
 	class:morphing={isMorphing}
 	class:block
@@ -225,6 +226,30 @@
 		width: 100%;
 		display: flex;
 		flex-shrink: 1;
+	}
+
+	button.justify-start,
+	button.justify-start .content {
+		justify-content: flex-start;
+	}
+
+	button.justify-center,
+	button.justify-center .content {
+		justify-content: center;
+	}
+
+	button.justify-end,
+	button.justify-end .content {
+		justify-content: flex-end;
+	}
+
+	button.justify-between {
+		justify-content: space-between;
+	}
+
+	button.justify-between .content {
+		width: 100%;
+		justify-content: space-between;
 	}
 
 	button.square {

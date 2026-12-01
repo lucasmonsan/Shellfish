@@ -8,6 +8,9 @@ export type SpacePadding =
 /** Supported radius token. */
 export type Radius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
 
+/** Supported elevation shadow token. */
+export type Shadow = 'none' | 'sm' | 'md' | 'lg' | 'border';
+
 /** Shared action variant. */
 export type Variant =
 	| 'primary'
@@ -25,6 +28,37 @@ export type Size = 'sm' | 'md' | 'lg';
 
 /** Supported visual theme. */
 export type Theme = 'light' | 'dark';
+
+/** Fluid typography size tokens from variables.css. */
+export type TextSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'inherit';
+
+/** Font weight tokens. */
+export type TextWeight = 'normal' | 'medium' | 'semibold' | 'bold' | 'inherit';
+
+/** Semantic text color tokens. */
+export type TextColor =
+	| 'primary'
+	| 'secondary'
+	| 'muted'
+	| 'accent'
+	| 'danger'
+	| 'success'
+	| 'warning'
+	| 'info'
+	| 'on-solid'
+	| 'inherit';
+
+/** Line-height tokens from variables.css. */
+export type TextLeading = 'none' | 'tight' | 'normal' | 'relaxed' | 'inherit';
+
+/** Font family tokens ('sans' Quicksand or 'mono' JetBrains Mono). */
+export type TextFont = 'sans' | 'mono' | 'inherit';
+
+/** Horizontal text alignment options. */
+export type TextAlign = 'start' | 'center' | 'end' | 'justify' | 'inherit';
+
+/** CSS text-transform options. */
+export type TextTransform = 'none' | 'uppercase' | 'lowercase' | 'capitalize';
 
 /** Identificador das 10 famílias de cores minerais da paleta Monsan. */
 export type PaletteColorId =

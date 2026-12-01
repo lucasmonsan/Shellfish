@@ -1,8 +1,10 @@
 export { default as Card } from './Card.svelte';
 export { default as Badge } from './Badge.svelte';
 export { default as Divider } from './Divider.svelte';
+export { default as Heading } from './Heading.svelte';
 export { default as Image } from './Image.svelte';
 export { default as Marquee } from './Marquee.svelte';
+export { default as Text } from './Text.svelte';
 export { default as Table } from './Table.svelte';
 export { default as TableHeader } from './TableHeader.svelte';
 export { default as TableBody } from './TableBody.svelte';

@@ -29,6 +29,10 @@ describe('Table Primitive (Semantic LEGO & Whallet Financials)', () => {
 		expect(result.body).toContain('<th scope="col"');
 		expect(result.body).toContain('class="table-cell head numeric');
 		expect(result.body).toContain('class="table-cell data numeric');
+		expect(result.body).toMatch(/<td[^>]*class="[^"]*\btable-cell\b[^"]*\bdense\b/);
+		expect(result.body).toMatch(
+			/<tr[^>]*class="[^"]*\btable-row\b[^"]*\bstriped\b[^"]*\bhoverable\b/
+		);
 		expect(result.body).toContain('selected');
 		expect(result.body).toContain('colspan="2"');
 	});
