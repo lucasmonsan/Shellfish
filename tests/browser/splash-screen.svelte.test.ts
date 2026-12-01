@@ -16,7 +16,7 @@ describe('SplashScreen Lifecycle Browser Behavior', () => {
 
 		// Release loading
 		const finishBtn = page.getByTestId('finish-loading');
-		await finishBtn.click({ force: true });
+		await finishBtn.click();
 
 		// Wait for fade-out transition (250ms) and DOM removal
 		await new Promise((r) => setTimeout(r, 350));
