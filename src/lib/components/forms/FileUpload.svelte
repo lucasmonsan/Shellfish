@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { FileUploadProps } from '$lib/types/forms.js';
+	import IconButton from '$lib/components/actions/IconButton.svelte';
+	import Text from '$lib/components/display/Text.svelte';
 	import Upload from '$lib/components/icons/Upload.svelte';
 	import FileText from '$lib/components/icons/FileText.svelte';
 	import Trash from '$lib/components/icons/Trash.svelte';
@@ -183,18 +185,36 @@
 						<FileText size={16} />
 					</span>
 					<div class="file-info">
-						<span class="file-name" title={file.name}>{file.name}</span>
-						<span class="file-size mono">{formatBytes(file.size)}</span>
+						<Text
+							as="span"
+							size="sm"
+							weight="medium"
+							color="primary"
+							truncate
+							class="file-name"
+							title={file.name}
+							text={file.name}
+						/>
+						<Text
+							as="span"
+							size="xs"
+							font="mono"
+							color="muted"
+							class="file-size"
+							text={formatBytes(file.size)}
+						/>
 					</div>
 					{#if !disabled}
-						<button
-							type="button"
+						<IconButton
+							variant="ghost-danger"
+							size="sm"
+							compact
 							class="remove-btn"
-							aria-label={i18n.t('forms.upload_remove_file', { name: file.name })}
+							label={i18n.t('forms.upload_remove_file', { name: file.name })}
 							onclick={(e) => removeFile(index, e)}
 						>
 							<Trash size={14} />
-						</button>
+						</IconButton>
 					{/if}
 				</li>
 			{/each}
@@ -341,51 +361,8 @@
 		min-width: 0;
 	}
 
-	.file-name {
-		font-size: var(--text-sm);
-		color: var(--text-primary);
-		font-weight: 500;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.file-size {
-		font-size: var(--text-xs);
-		color: var(--text-muted);
-	}
-
-	.remove-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: calc(var(--base) * 1.5);
-		height: calc(var(--base) * 1.5);
-		min-width: calc(var(--base) * 1.5);
-		min-height: calc(var(--base) * 1.5);
-		padding: 0;
-		border: none;
-		background: transparent;
-		color: var(--text-muted);
-		cursor: pointer;
-		border-radius: var(--radius-xs);
-		transition:
-			color var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.remove-btn:hover {
-		color: var(--color-danger);
-		transform: scale(1.1);
-	}
-
-	.remove-btn:focus-visible {
-		outline: 1px solid var(--color-danger);
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		.dropzone,
-		.remove-btn {
+		.dropzone {
 			transition: none;
 		}
 	}

@@ -1,7 +1,12 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import type { TabProps } from '$lib/types/navigation.js';
-	import { TABS_CONTEXT_KEY, type TabsContext } from './context.js';
+	import {
+		TABS_CONTEXT_KEY,
+		TABLIST_CONTEXT_KEY,
+		type TabsContext,
+		type TabListContext
+	} from './context.js';
 
 	let {
 		value,
@@ -17,10 +22,12 @@
 	}: TabProps = $props();
 
 	const tabsCtx = getContext<TabsContext | undefined>(TABS_CONTEXT_KEY);
+	const tabListCtx = getContext<TabListContext | undefined>(TABLIST_CONTEXT_KEY);
 
 	let isSelected = $derived(tabsCtx?.getValue() === value);
 	let size = $derived(tabsCtx?.getSize() ?? 'md');
 	let baseId = $derived(tabsCtx?.getBaseId() ?? 'tabs');
+	let fullWidth = $derived(tabListCtx?.getFullWidth() ?? false);
 
 	function handleClick(event: MouseEvent) {
 		if (disabled) {
@@ -45,6 +52,7 @@
 		tabindex={disabled ? -1 : undefined}
 		class="tab {size} {className}"
 		class:selected={isSelected}
+		class:full-width={fullWidth}
 		class:disabled
 		onclick={handleClick}
 		{...restProps}
@@ -69,6 +77,7 @@
 		{disabled}
 		class="tab {size} {className}"
 		class:selected={isSelected}
+		class:full-width={fullWidth}
 		onclick={handleClick}
 		{...restProps}
 	>
@@ -106,6 +115,10 @@
 			box-shadow var(--duration-fast) var(--ease-standard),
 			transform var(--duration-fast) var(--ease-standard);
 		box-sizing: border-box;
+	}
+
+	.tab.full-width {
+		flex: 1 1 0%;
 	}
 
 	.tab.sm {

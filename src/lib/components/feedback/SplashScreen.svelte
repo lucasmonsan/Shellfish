@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { SplashScreenProps } from '$lib/types/feedback.js';
 	import Column from '$lib/components/layout/Column.svelte';
+	import Text from '$lib/components/display/Text.svelte';
 	import Spinner from '$lib/components/feedback/Spinner.svelte';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
@@ -100,9 +101,24 @@
 							decoding="async"
 						/>
 					{/if}
-					<p class="splash-title">{appName}</p>
+					<Text
+						as="p"
+						size="2xl"
+						weight="bold"
+						leading="tight"
+						color="primary"
+						class="splash-title"
+						text={appName}
+					/>
 					{#if subtitle}
-						<p class="splash-subtitle">{subtitle}</p>
+						<Text
+							as="p"
+							size="sm"
+							leading="normal"
+							color="secondary"
+							class="splash-subtitle"
+							text={subtitle}
+						/>
 					{/if}
 					{#if showSpinner}
 						<div class="splash-spinner">
@@ -114,9 +130,18 @@
 		</div>
 
 		{#if footerText}
-			<p class="splash-footer">
-				{footerText}
-			</p>
+			<div class="splash-footer-slot">
+				<Text
+					as="p"
+					size="xs"
+					font="mono"
+					leading="normal"
+					color="muted"
+					align="center"
+					class="splash-footer"
+					text={footerText}
+				/>
+			</div>
 		{/if}
 	</div>
 {/if}
@@ -190,23 +215,6 @@
 		border-radius: var(--radius-xs);
 	}
 
-	.splash-title {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-size: var(--text-2xl);
-		font-weight: 700;
-		line-height: var(--leading-tight);
-		color: var(--text-primary);
-	}
-
-	.splash-subtitle {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-size: var(--text-sm);
-		line-height: var(--leading-normal);
-		color: var(--text-secondary);
-	}
-
 	.splash-spinner {
 		margin-top: var(--space-sm);
 		display: flex;
@@ -214,17 +222,11 @@
 		justify-content: center;
 	}
 
-	.splash-footer {
+	.splash-footer-slot {
 		position: absolute;
 		left: var(--space-lg);
 		right: var(--space-lg);
 		bottom: var(--space-lg);
-		margin: 0;
-		text-align: center;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		line-height: var(--leading-normal);
-		color: var(--text-muted);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

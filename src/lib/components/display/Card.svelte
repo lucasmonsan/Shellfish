@@ -8,6 +8,7 @@
 		padding = 'lg',
 		gap = 'sm',
 		align = 'stretch',
+		shadow,
 		class: className = '',
 		style = '',
 		...restProps
@@ -17,7 +18,7 @@
 </script>
 
 <article
-	class="{variant} align-{align} {className}"
+	class="{variant} align-{align} {shadow ? `shadow-${shadow}` : ''} {className}"
 	style="--card-pad: {resolvedPadding.css}; --card-gap: var(--space-{gap}); {style}"
 	{...restProps}
 >
@@ -56,6 +57,26 @@
 
 	.outlined {
 		background-color: transparent;
+	}
+
+	.shadow-none {
+		box-shadow: var(--shadow-none);
+	}
+
+	.shadow-sm {
+		box-shadow: var(--shadow-sm);
+	}
+
+	.shadow-md {
+		box-shadow: var(--shadow-md);
+	}
+
+	.shadow-lg {
+		box-shadow: var(--shadow-lg);
+	}
+
+	.shadow-border {
+		box-shadow: var(--shadow-border);
 	}
 
 	.align-start {

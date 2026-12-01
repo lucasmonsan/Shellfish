@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { setContext } from 'svelte';
 	import type { TableProps } from '$lib/types/display.js';
+	import { TABLE_CONTEXT_KEY, type TableContext } from './table-context.js';
 
 	let {
 		children,
@@ -11,6 +13,12 @@
 		class: className = '',
 		...restProps
 	}: TableProps = $props();
+
+	setContext<TableContext>(TABLE_CONTEXT_KEY, {
+		getStriped: () => striped,
+		getHoverable: () => hoverable,
+		getDense: () => dense
+	});
 </script>
 
 <div class="table-container {className}">
@@ -59,26 +67,5 @@
 		font-family: var(--font-mono);
 		color: var(--text-secondary);
 		text-align: left;
-	}
-
-	/* Linhas com zebra striping */
-	:global(.table.striped tbody tr:nth-child(even)) {
-		background-color: var(--bg-secondary);
-	}
-
-	/* Efeito Hover nas linhas */
-	:global(.table.hoverable tbody tr:hover) {
-		background-color: var(--bg-hover);
-	}
-
-	:global(.table.hoverable tbody tr.selected:hover) {
-		background-color: var(--color-primary-selected);
-	}
-
-	/* Espaçamento compacto (dense) */
-	:global(.table.dense th),
-	:global(.table.dense td) {
-		padding: var(--space-xxs) var(--space-xs);
-		font-size: var(--text-xs);
 	}
 </style>

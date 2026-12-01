@@ -28,6 +28,8 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
 	offset?: number;
 	/** Whether the popover trigger is disabled. Default: false. */
 	disabled?: boolean;
+	/** Stretches popover root and trigger wrapper to 100% width. Default: false. */
+	block?: boolean;
 	/** Accessible label for the floating panel region landmark. Default: 'Popover'. */
 	ariaLabel?: string;
 	/** Required trigger snippet providing toggle function, open state, and ARIA attributes for the button. */

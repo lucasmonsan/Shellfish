@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { ColorPickerProps } from '$lib/types/forms.js';
 	import Popover from '$lib/components/overlay/Popover.svelte';
+	import Input from '$lib/components/forms/Input.svelte';
+	import Text from '$lib/components/display/Text.svelte';
+	import Check from '$lib/components/icons/Check.svelte';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
 	const DEFAULT_MONSAN_PRESETS: string[] = [
@@ -105,7 +108,7 @@
 	{style}
 	{...restProps}
 >
-	<Popover {disabled} align="start" offset={6} panelClass="color-picker-dropdown">
+	<Popover {disabled} {block} align="start" offset={6} panelClass="color-picker-dropdown">
 		{#snippet trigger(toggle, open, ariaProps)}
 			<button
 				type="button"
@@ -123,16 +126,29 @@
 			>
 				{#if showHexInput}
 					<span class="swatch-preview" style:background-color={value}></span>
-					<span class="hex-text">{value?.toUpperCase() || ''}</span>
+					<Text
+						as="span"
+						size="xs"
+						font="mono"
+						color="secondary"
+						class="hex-text"
+						text={value?.toUpperCase() || ''}
+					/>
 				{/if}
 			</button>
 		{/snippet}
 
 		{#snippet content(close)}
 			<div class="color-popover-panel" role="region" aria-label={resolvedLabel}>
-				<div class="panel-section-title">
-					{i18n.t('forms.color_palette_title')}
-				</div>
+				<Text
+					as="span"
+					size="xxs"
+					font="mono"
+					color="secondary"
+					transform="uppercase"
+					class="panel-section-title"
+					text={i18n.t('forms.color_palette_title')}
+				/>
 
 				<div
 					class="swatches-grid"
@@ -154,17 +170,13 @@
 							onclick={() => selectPreset(preset, close)}
 						>
 							{#if isSelected}
-								<svg
-									viewBox="0 0 16 16"
-									fill="none"
-									stroke={isLight ? '#221d1c' : '#fdfbf7'}
-									stroke-width="2.5"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									class="check-icon"
+								<span
+									class="swatch-check"
+									style:color={isLight ? 'var(--palette-amber-on-solid)' : 'var(--color-on-solid)'}
+									aria-hidden="true"
 								>
-									<polyline points="3 8.5 6.5 12 13 4.5" />
-								</svg>
+									<Check size={12} />
+								</span>
 							{/if}
 						</button>
 					{/each}
@@ -172,9 +184,15 @@
 
 				{#if allowCustom}
 					<div class="custom-section">
-						<div class="panel-section-title">
-							{i18n.t('forms.color_custom_title')}
-						</div>
+						<Text
+							as="span"
+							size="xxs"
+							font="mono"
+							color="secondary"
+							transform="uppercase"
+							class="panel-section-title"
+							text={i18n.t('forms.color_custom_title')}
+						/>
 						<div class="custom-controls">
 							<label
 								class="custom-native-wrapper"
@@ -188,8 +206,9 @@
 									aria-label={i18n.t('forms.color_custom_title')}
 								/>
 							</label>
-							<input
+							<Input
 								type="text"
+								size="sm"
 								bind:value
 								maxlength={7}
 								class="custom-hex-field"
@@ -214,14 +233,6 @@
 	.color-picker-wrapper.block {
 		width: 100%;
 		display: flex;
-	}
-
-	.color-picker-wrapper.block :global(.popover-root) {
-		width: 100%;
-	}
-
-	.color-picker-wrapper.block :global(.popover-trigger) {
-		width: 100%;
 	}
 
 	.color-trigger {
@@ -358,14 +369,6 @@
 		gap: var(--space-xs);
 	}
 
-	.panel-section-title {
-		font-size: var(--text-xxs);
-		font-family: var(--font-mono);
-		color: var(--text-secondary);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-	}
-
 	.swatches-grid {
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
@@ -405,9 +408,10 @@
 		outline-offset: 1px;
 	}
 
-	.check-icon {
-		width: 12px;
-		height: 12px;
+	.swatch-check {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	/* Seção Custom */
@@ -448,25 +452,6 @@
 		border: none;
 		padding: 0;
 		margin: 0;
-	}
-
-	.custom-hex-field {
-		flex: 1;
-		height: calc(var(--base) * 1.5);
-		border-radius: var(--radius-xs);
-		border: var(--border-width) solid var(--border-color);
-		background-color: var(--bg-input);
-		color: var(--text-primary);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		padding: 0 var(--space-xs);
-		outline: none;
-		box-sizing: border-box;
-	}
-
-	.custom-hex-field:focus-visible {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 1px var(--color-primary);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

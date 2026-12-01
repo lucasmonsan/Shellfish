@@ -43,6 +43,7 @@ describe('Tabs Navigation Primitive (WAI-ARIA APG & SSR)', () => {
 
 		// Deve renderizar tags <a> semânticas com href
 		expect(result.body).toContain('<a');
+		expect(result.body).toMatch(/<a[^>]*class="[^"]*\btab\b[^"]*\bfull-width\b/);
 		expect(result.body).toContain('href="/"');
 		expect(result.body).toContain('href="/votar"');
 		expect(result.body).toContain('href="/fiscalizar"');

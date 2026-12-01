@@ -1,7 +1,11 @@
 <script lang="ts">
+	import { setContext } from 'svelte';
 	import type { TableFooterProps } from '$lib/types/display.js';
+	import { TABLE_SECTION_CONTEXT_KEY, type TableSectionKind } from './table-context.js';
 
 	let { children, class: className = '', ...restProps }: TableFooterProps = $props();
+
+	setContext<TableSectionKind>(TABLE_SECTION_CONTEXT_KEY, 'foot');
 </script>
 
 <tfoot class="table-footer {className}" {...restProps}>

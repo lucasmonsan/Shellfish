@@ -5,6 +5,9 @@ import type { Variant, Size } from './tokens.js';
 /** Button visual variant, including ghost-danger and plain (borderless/no-background) actions. */
 export type ButtonVariant = Variant | 'ghost-danger' | 'plain';
 
+/** Horizontal content justification inside Button. */
+export type ButtonJustify = 'start' | 'center' | 'end' | 'between';
+
 /** Props for the semantic Button primitive. */
 export interface ButtonProps extends HTMLButtonAttributes {
 	/**
@@ -24,6 +27,12 @@ export interface ButtonProps extends HTMLButtonAttributes {
 	 * Default: false
 	 */
 	block?: boolean;
+
+	/**
+	 * Horizontal content alignment inside the button.
+	 * Default: 'center'
+	 */
+	justify?: ButtonJustify;
 
 	/**
 	 * Square aspect ratio 1:1 for single icon button.
