@@ -17,6 +17,7 @@
 	let showFadeBottom = $derived(scrollFadeBottom !== undefined ? scrollFadeBottom : scrollFades);
 
 	let contentElement = $state<HTMLElement>();
+	let contentInnerElement = $state<HTMLElement>();
 	let hasScrollTop = $state(false);
 	let hasScrollBottom = $state(false);
 
@@ -29,7 +30,7 @@
 	}
 
 	$effect(() => {
-		if (!contentElement) return;
+		if (!contentElement || !contentInnerElement) return;
 
 		updateScrollState();
 
@@ -38,6 +39,7 @@
 		});
 
 		observer.observe(contentElement);
+		observer.observe(contentInnerElement);
 
 		return () => {
 			observer.disconnect();
@@ -68,7 +70,9 @@
 			class:has-overflow-bottom={hasScrollBottom}
 			onscroll={updateScrollState}
 		>
-			{@render children()}
+			<div class="app-shell-content" bind:this={contentInnerElement}>
+				{@render children()}
+			</div>
 		</main>
 
 		{#if showFadeBottom}
@@ -133,6 +137,14 @@
 		overflow-x: hidden;
 		-webkit-overflow-scrolling: touch;
 		scroll-behavior: smooth;
+	}
+
+	.app-shell-content {
+		display: flex;
+		flex-direction: column;
+		min-height: 100%;
+		width: 100%;
+		box-sizing: border-box;
 	}
 
 	footer {

@@ -50,6 +50,7 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'Spinner',
 			'Progress',
 			'Skeleton',
+			'SplashScreen',
 			'Toast',
 			'ToastContainer',
 			'toast',

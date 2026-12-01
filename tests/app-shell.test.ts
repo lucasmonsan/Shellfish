@@ -16,6 +16,7 @@ describe('AppShell Component', () => {
 		});
 
 		expect(result.body).toMatch(/<main[^>]*>/);
+		expect(result.body).toContain('app-shell-content');
 		expect(result.body).not.toContain('shell-main');
 		expect(result.body).toContain('id="test-content"');
 		expect(result.body).toContain('Conteúdo Principal');
