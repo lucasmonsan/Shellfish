@@ -36,6 +36,7 @@
 		IconButton,
 		DragHandle,
 		Spinner,
+		SplashScreen,
 		Sun,
 		Moon,
 		Globe,
@@ -124,7 +125,16 @@
 
 	let currentTheme = $state<'light' | 'dark'>('light');
 	let manualLoading = $state(false);
+	let showSplashPreview = $state(false);
 	let notificationCount = $state(3);
+
+	$effect(() => {
+		if (!showSplashPreview) return;
+		const timer = setTimeout(() => {
+			showSplashPreview = false;
+		}, 1600);
+		return () => clearTimeout(timer);
+	});
 
 	onMount(() => {
 		const active = document.documentElement.dataset.theme;
@@ -587,7 +597,18 @@
 					<Spinner size="lg" />
 					<span class="mono">{i18n.t('catalog.size_lg')}</span>
 				</Card>
+				<Button variant="outline" size="sm" onclick={() => (showSplashPreview = true)}>
+					SplashScreen
+				</Button>
 			</Row>
+			{#if showSplashPreview}
+				<SplashScreen
+					appName="Shellfish"
+					subtitle={i18n.t('common.loading')}
+					minDuration={1200}
+					footerText="Monsan Suite"
+				/>
+			{/if}
 		</Card>
 
 		<Card gap="sm">

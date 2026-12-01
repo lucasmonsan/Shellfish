@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLProgressAttributes } from 'svelte/elements';
 import type { Size, Variant, PaletteColorId, Radius } from './tokens.js';
 
@@ -54,6 +55,30 @@ export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {
 	radius?: Radius;
 	/** Whether the shimmer pulse animation is enabled. Default: true. */
 	animate?: boolean;
+	/** Additional CSS classes. */
+	class?: string;
+}
+
+/** Props for the fullscreen application SplashScreen primitive. */
+export interface SplashScreenProps extends HTMLAttributes<HTMLDivElement> {
+	/** Application name displayed prominently on the splash screen (and used as accessible label). */
+	appName: string;
+	/** Optional brand logo image source rendered above the title. */
+	logoSrc?: string;
+	/** Accessible alternative text for the logo. Defaults to `appName`. */
+	logoAlt?: string;
+	/** Optional secondary line rendered below `appName`. */
+	subtitle?: string;
+	/** Optional footer text anchored at the bottom (e.g., copyright or version). */
+	footerText?: string;
+	/** Keeps the splash screen visible while async initialization is pending. Default: false */
+	loading?: boolean;
+	/** Minimum display duration in milliseconds after mount. Default: 1500 */
+	minDuration?: number;
+	/** Whether to display the canonical spinCube Spinner. Default: true */
+	showSpinner?: boolean;
+	/** Optional custom snippet replacing the default centered splash content. */
+	children?: Snippet;
 	/** Additional CSS classes. */
 	class?: string;
 }
