@@ -296,6 +296,12 @@
 		width: 100vw;
 	}
 
+	.auto {
+		width: fit-content;
+		min-width: min(calc(var(--base) * 18), 100vw);
+		max-width: min(calc(var(--base) * 44), 100vw);
+	}
+
 	.drawer-card {
 		display: flex;
 		flex-direction: column;
