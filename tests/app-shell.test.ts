@@ -130,16 +130,22 @@ describe('AppShell Component', () => {
 		expect(overrideInherit.body).toContain('scroll-fade--bottom');
 	});
 
-	it('differentiates header and footer surfaces from scrollable main using elevated suite tokens', () => {
+	it('differentiates header and footer surfaces from scrollable main using shell bar tokens', () => {
 		const source = fs.readFileSync(
 			path.resolve('src/lib/components/layout/AppShell.svelte'),
 			'utf8'
 		);
 		expect(source).toMatch(
-			/header\s*\{[^}]*var\(--backdrop-elevated\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
+			/header\s*\{[^}]*var\(--backdrop-shell-bar\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
 		);
 		expect(source).toMatch(
-			/footer\s*\{[^}]*var\(--backdrop-elevated\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
+			/footer\s*\{[^}]*var\(--backdrop-shell-bar\)[^}]*var\(--border-strong\)[^}]*var\(--shadow-sm\)/s
 		);
+
+		const variables = fs.readFileSync(path.resolve('src/lib/styles/variables.css'), 'utf8');
+		expect(variables).toContain('--bg-shell-bar:');
+		expect(variables).toContain('--backdrop-shell-bar:');
+		expect(variables).toContain('--backdrop-shell-bar: var(--bg-shell-bar) !important;');
+		expect(variables).toContain('@media (prefers-reduced-transparency: reduce)');
 	});
 });

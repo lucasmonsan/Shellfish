@@ -159,6 +159,8 @@
 	--blur-overlay: blur(4px);
 	--backdrop-surface: rgba(253, 251, 247, 0.82);
 	--backdrop-elevated: rgba(250, 246, 239, 0.88);
+	--bg-shell-bar: color-mix(in srgb, var(--bg-primary) 91%, var(--text-primary) 9%);
+	--backdrop-shell-bar: color-mix(in srgb, var(--bg-shell-bar) 90%, transparent);
 	--bg-overlay: rgba(45, 36, 34, 0.45);
 
 	/* ==========================================================================
@@ -341,6 +343,8 @@
 
 	--backdrop-surface: rgba(34, 29, 28, 0.85);
 	--backdrop-elevated: rgba(42, 36, 35, 0.88);
+	--bg-shell-bar: color-mix(in srgb, var(--bg-primary) 82%, black 18%);
+	--backdrop-shell-bar: color-mix(in srgb, var(--bg-shell-bar) 90%, transparent);
 	--bg-overlay: rgba(18, 14, 13, 0.65);
 
 	--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.28);
@@ -356,6 +360,7 @@
 	--blur-overlay: none !important;
 	--backdrop-surface: var(--bg-primary) !important;
 	--backdrop-elevated: var(--bg-elevated) !important;
+	--backdrop-shell-bar: var(--bg-shell-bar) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -364,5 +369,14 @@
 		--blur-overlay: none !important;
 		--backdrop-surface: var(--bg-primary) !important;
 		--backdrop-elevated: var(--bg-elevated) !important;
+		--backdrop-shell-bar: var(--bg-shell-bar) !important;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--backdrop-surface: var(--bg-primary) !important;
+		--backdrop-elevated: var(--bg-elevated) !important;
+		--backdrop-shell-bar: var(--bg-shell-bar) !important;
 	}
 }

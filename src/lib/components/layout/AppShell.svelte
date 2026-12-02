@@ -113,7 +113,7 @@
 	header {
 		flex-shrink: 0;
 		z-index: var(--layer-header);
-		background-color: var(--backdrop-elevated);
+		background-color: var(--backdrop-shell-bar);
 		backdrop-filter: var(--blur-surface);
 		border-bottom: var(--border-width) solid var(--border-strong);
 		box-shadow: var(--shadow-sm);
@@ -151,7 +151,7 @@
 	footer {
 		flex-shrink: 0;
 		z-index: var(--layer-sticky);
-		background-color: var(--backdrop-elevated);
+		background-color: var(--backdrop-shell-bar);
 		backdrop-filter: var(--blur-surface);
 		border-top: var(--border-width) solid var(--border-strong);
 		box-shadow: var(--shadow-sm);

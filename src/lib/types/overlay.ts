@@ -97,7 +97,7 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'chi
 export type DrawerPlacement = 'left' | 'right';
 
 /** Drawer width presets. */
-export type DrawerSize = 'sm' | 'md' | 'lg' | 'full';
+export type DrawerSize = 'sm' | 'md' | 'lg' | 'full' | 'auto';
 
 /** Props for the atomic Drawer overlay primitive. */
 export interface DrawerProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'children'> {
