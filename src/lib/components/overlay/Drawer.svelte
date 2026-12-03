@@ -230,7 +230,6 @@
 
 	.drawer-dialog::backdrop {
 		background-color: var(--bg-overlay);
-		backdrop-filter: var(--blur-overlay);
 	}
 
 	.drawer-dialog[open]:not(.is-closing)::backdrop {

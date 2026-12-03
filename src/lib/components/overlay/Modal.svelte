@@ -36,6 +36,49 @@
 	let previousActiveElement = $state<HTMLElement | null>(null);
 	let isClosing = $state(false);
 	let closeTimeoutId: ReturnType<typeof setTimeout> | null = null;
+	let vvTopPx = $state<string | undefined>(undefined);
+	let vvBottomPx = $state<string | undefined>(undefined);
+	let vvHeightPx = $state<string | undefined>(undefined);
+	let isKeyboardOpen = $state(false);
+	let focusScrollRafId: number | null = null;
+	let focusScrollTimeoutId: ReturnType<typeof setTimeout> | null = null;
+
+	function clearPendingFocusScroll() {
+		if (focusScrollRafId !== null && typeof cancelAnimationFrame === 'function') {
+			cancelAnimationFrame(focusScrollRafId);
+			focusScrollRafId = null;
+		}
+		if (focusScrollTimeoutId !== null) {
+			clearTimeout(focusScrollTimeoutId);
+			focusScrollTimeoutId = null;
+		}
+	}
+
+	function scrollTargetIntoView(target: HTMLElement | null) {
+		if (!open || !dialogEl || !target || !dialogEl.contains(target)) return;
+		if (typeof target.scrollIntoView === 'function') {
+			target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+		}
+	}
+
+	function scheduleFocusedIntoView(target?: HTMLElement | null) {
+		const el =
+			target ??
+			(typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null);
+		if (!open || !dialogEl || !el || !dialogEl.contains(el) || el === dialogEl) return;
+
+		clearPendingFocusScroll();
+		if (typeof requestAnimationFrame === 'function') {
+			focusScrollRafId = requestAnimationFrame(() => {
+				focusScrollRafId = null;
+				scrollTargetIntoView(el);
+			});
+		}
+		focusScrollTimeoutId = setTimeout(() => {
+			focusScrollTimeoutId = null;
+			scrollTargetIntoView(el);
+		}, 120);
+	}
 
 	function close() {
 		if (isClosing) return;
@@ -98,6 +141,46 @@
 				closeOnBack,
 				restoreFocusEl: previousActiveElement
 			});
+
+			const vv = window.visualViewport;
+			const updateVisualViewport = () => {
+				if (!vv) {
+					vvTopPx = undefined;
+					vvBottomPx = undefined;
+					vvHeightPx = undefined;
+					isKeyboardOpen = false;
+					return;
+				}
+
+				const top = Math.max(0, Math.round(vv.offsetTop));
+				const height = Math.max(0, Math.round(vv.height));
+				const bottom = Math.max(0, Math.round(window.innerHeight - (vv.offsetTop + vv.height)));
+				const viewportConstrained = vv.height < window.innerHeight - 2 || top > 0 || bottom > 2;
+				const keyboardDetected = window.innerHeight - vv.height > 100 || bottom > 100;
+
+				vvTopPx = viewportConstrained ? `${top}px` : undefined;
+				vvBottomPx = viewportConstrained ? `${bottom}px` : undefined;
+				vvHeightPx = viewportConstrained ? `${height}px` : undefined;
+				isKeyboardOpen = keyboardDetected;
+
+				if (keyboardDetected) {
+					scheduleFocusedIntoView();
+				}
+			};
+
+			updateVisualViewport();
+			vv?.addEventListener('resize', updateVisualViewport);
+			vv?.addEventListener('scroll', updateVisualViewport);
+
+			return () => {
+				vv?.removeEventListener('resize', updateVisualViewport);
+				vv?.removeEventListener('scroll', updateVisualViewport);
+				clearPendingFocusScroll();
+				vvTopPx = undefined;
+				vvBottomPx = undefined;
+				vvHeightPx = undefined;
+				isKeyboardOpen = false;
+			};
 		} else {
 			const currentlyClosing = untrack(() => isClosing);
 			if (dialogEl.open && !currentlyClosing) {
@@ -111,6 +194,7 @@
 	});
 
 	onDestroy(() => {
+		clearPendingFocusScroll();
 		if (closeTimeoutId) {
 			clearTimeout(closeTimeoutId);
 			closeTimeoutId = null;
@@ -120,6 +204,12 @@
 			dialogEl.close();
 		}
 	});
+
+	function handleFocusIn(e: FocusEvent) {
+		if (typeof HTMLElement !== 'undefined' && e.target instanceof HTMLElement) {
+			scheduleFocusedIntoView(e.target);
+		}
+	}
 
 	function handleDialogClick(e: MouseEvent) {
 		// O elemento <dialog> recebe o clique direto quando o usuário clica na área do ::backdrop
@@ -161,10 +251,15 @@
 	class="modal-dialog {size} {className}"
 	class:is-closing={isClosing}
 	class:closing={isClosing}
+	class:is-keyboard-open={isKeyboardOpen}
 	aria-labelledby={title ? titleId : undefined}
 	aria-label={!title ? ariaLabel || i18n.t('document.title') : undefined}
 	onclick={handleDialogClick}
 	oncancel={handleCancel}
+	onfocusin={handleFocusIn}
+	style:--modal-vv-top={vvTopPx}
+	style:--modal-vv-bottom={vvBottomPx}
+	style:--modal-vv-height={vvHeightPx}
 	{style}
 	{...restProps}
 >
@@ -213,6 +308,8 @@
 
 <style>
 	.modal-dialog {
+		top: var(--modal-vv-top, 0px);
+		bottom: var(--modal-vv-bottom, 0px);
 		margin: auto;
 		padding: 0;
 		border: var(--border-width) solid var(--border-color);
@@ -222,12 +319,11 @@
 		box-shadow: var(--shadow-lg);
 		box-sizing: border-box;
 		overflow: visible;
-		max-height: calc(100dvh - var(--space-xl) * 2);
+		max-height: calc(var(--modal-vv-height, 100dvh) - var(--space-xl) * 2);
 	}
 
 	.modal-dialog::backdrop {
 		background-color: var(--bg-overlay);
-		backdrop-filter: var(--blur-overlay);
 	}
 
 	.modal-dialog[open]:not(.is-closing)::backdrop {
@@ -276,7 +372,7 @@
 
 	.full {
 		width: calc(100vw - var(--space-md) * 2);
-		height: calc(100vh - var(--space-md) * 2);
+		height: calc(var(--modal-vv-height, 100dvh) - var(--space-md) * 2);
 		max-height: none;
 	}
 
@@ -319,6 +415,7 @@
 		line-height: 1.5;
 	}
 
+	.modal-dialog.is-keyboard-open .modal-body,
 	.modal-body.scrollable {
 		min-height: 0;
 		overflow-y: auto;
