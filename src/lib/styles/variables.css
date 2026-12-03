@@ -153,15 +153,15 @@
 	--color-info-subtle: #eff4fb;
 
 	/* ==========================================================================
-	   3. BLUR & DESEMPENHO
+	   3. SUPERFÍCIES, OVERLAYS & DESEMPENHO
 	   ========================================================================== */
-	--blur-surface: blur(12px);
-	--blur-overlay: blur(4px);
-	--backdrop-surface: rgba(253, 251, 247, 0.82);
-	--backdrop-elevated: rgba(250, 246, 239, 0.88);
+	--blur-surface: none;
+	--blur-overlay: none;
+	--backdrop-surface: var(--bg-primary);
+	--backdrop-elevated: var(--bg-elevated);
 	--bg-shell-bar: color-mix(in srgb, var(--bg-primary) 91%, var(--text-primary) 9%);
-	--backdrop-shell-bar: color-mix(in srgb, var(--bg-shell-bar) 90%, transparent);
-	--bg-overlay: rgba(45, 36, 34, 0.45);
+	--backdrop-shell-bar: var(--bg-shell-bar);
+	--bg-overlay: rgba(45, 36, 34, 0.56);
 
 	/* ==========================================================================
 	   4. ESCALA FLUIDA (--base), ESPAÇAMENTO E TIPOGRAFIA
@@ -341,11 +341,11 @@
 	--color-info: #3f70a1;
 	--color-info-subtle: #182533;
 
-	--backdrop-surface: rgba(34, 29, 28, 0.85);
-	--backdrop-elevated: rgba(42, 36, 35, 0.88);
+	--backdrop-surface: var(--bg-primary);
+	--backdrop-elevated: var(--bg-elevated);
 	--bg-shell-bar: color-mix(in srgb, var(--bg-primary) 82%, black 18%);
-	--backdrop-shell-bar: color-mix(in srgb, var(--bg-shell-bar) 90%, transparent);
-	--bg-overlay: rgba(18, 14, 13, 0.65);
+	--backdrop-shell-bar: var(--bg-shell-bar);
+	--bg-overlay: rgba(18, 14, 13, 0.72);
 
 	--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.28);
 	--shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.36), 0 2px 4px -2px rgba(0, 0, 0, 0.24);

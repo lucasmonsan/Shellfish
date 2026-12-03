@@ -85,7 +85,6 @@
 		margin-inline: auto;
 		padding: var(--space-sm) var(--space-md);
 		background-color: var(--backdrop-elevated);
-		backdrop-filter: var(--blur-surface);
 		border: var(--border-width) solid var(--border-color);
 		border-radius: var(--radius-xs);
 		box-shadow: var(--shadow-md);
