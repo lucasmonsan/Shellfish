@@ -59,13 +59,10 @@ describe('Feedback Primitives (Progress, Skeleton, Toast)', () => {
 			expect(resultRect.body).toContain('height: 24px');
 		});
 
-		it('supports circle and text variants', () => {
-			const resultCircle = render(Skeleton, { props: { variant: 'circle' } });
-			expect(resultCircle.body).toContain('circle');
-			expect(resultCircle.body).toContain('border-radius: 50%');
-
-			const resultText = render(Skeleton, { props: { variant: 'text' } });
+		it('supports rect and text variants with radius tokens', () => {
+			const resultText = render(Skeleton, { props: { variant: 'text', radius: 'sm' } });
 			expect(resultText.body).toContain('text');
+			expect(resultText.body).toContain('border-radius: var(--radius-sm)');
 		});
 	});
 

@@ -98,7 +98,7 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'Repeat1Icon',
 			'Shuffle',
 			'ShuffleIcon',
-			'MONSAN_PALETTE',
+			'PALETTE_COLOR_IDS',
 			'SHELLFISH_THEME_TOKENS',
 
 			// Forms

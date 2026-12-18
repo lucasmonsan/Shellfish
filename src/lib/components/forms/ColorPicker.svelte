@@ -1,53 +1,24 @@
 <script lang="ts">
 	import type { ColorPickerProps } from '$lib/types/forms.js';
+	import { PALETTE_COLOR_IDS, SHELLFISH_THEME_TOKENS } from '$lib/types/tokens.js';
 	import Popover from '$lib/components/overlay/Popover.svelte';
 	import Input from '$lib/components/forms/Input.svelte';
 	import Text from '$lib/components/display/Text.svelte';
 	import Check from '$lib/components/icons/Check.svelte';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
-	const DEFAULT_MONSAN_PRESETS: string[] = [
-		'#b94b38',
-		'#c44933',
-		'#e63946',
-		'#f4a261',
-		'#e9c46a',
-		'#2d6a4f',
-		'#236f4c',
-		'#1d767d',
-		'#76a5af',
-		'#295594',
-		'#4e449c',
-		'#823877',
-		'#a82b3d',
-		'#47535e'
-	];
+	const DEFAULT_PALETTE_PRESETS: string[] = PALETTE_COLOR_IDS.map(
+		(id) => SHELLFISH_THEME_TOKENS.light.palette[id].base
+	);
 
-	const COLOR_PRESET_I18N_KEYS: Record<string, string> = {
-		'#b94b38': 'palette.color_rust',
-		'#c44933': 'palette.color_classic_rust',
-		'#e63946': 'palette.color_red',
-		'#f4a261': 'palette.color_orange',
-		'#e9c46a': 'palette.color_yellow',
-		'#2d6a4f': 'palette.color_green',
-		'#236f4c': 'palette.color_emerald',
-		'#1d767d': 'palette.color_celadon',
-		'#76a5af': 'palette.color_teal',
-		'#295594': 'palette.color_blue',
-		'#4e449c': 'palette.color_purple',
-		'#823877': 'palette.color_plum',
-		'#a82b3d': 'palette.color_crimson',
-		'#47535e': 'palette.color_slate',
-		'#ffffff': 'palette.color_white',
-		'#f4efe6': 'palette.color_cream',
-		'#5e544f': 'palette.color_gray',
-		'#2d2422': 'palette.color_dark_brown'
-	};
+	const PALETTE_HEX_TO_ID = new Map<string, (typeof PALETTE_COLOR_IDS)[number]>(
+		PALETTE_COLOR_IDS.map((id) => [SHELLFISH_THEME_TOKENS.light.palette[id].base.toLowerCase(), id])
+	);
 
 	let {
-		value = $bindable('#b94b38'),
+		value = $bindable(SHELLFISH_THEME_TOKENS.light.terracotta.base),
 		size = 'md',
-		presets = DEFAULT_MONSAN_PRESETS,
+		presets = DEFAULT_PALETTE_PRESETS,
 		allowCustom = false,
 		showHexInput = true,
 		block = false,
@@ -66,12 +37,9 @@
 	let triggerLabel = $derived(explicitAriaLabel ?? `${resolvedLabel}: ${value}`);
 
 	function getPresetAriaLabel(presetHex: string): string {
-		const key = COLOR_PRESET_I18N_KEYS[presetHex.toLowerCase()];
-		if (key) {
-			const translated = i18n.t(key);
-			if (translated && translated !== key) {
-				return translated;
-			}
+		const paletteId = PALETTE_HEX_TO_ID.get(presetHex.toLowerCase());
+		if (paletteId) {
+			return i18n.t(`palette.${paletteId}`);
 		}
 		return i18n.t('forms.color_preset', { color: presetHex });
 	}
@@ -212,7 +180,7 @@
 								bind:value
 								maxlength={7}
 								class="custom-hex-field"
-								placeholder="#b94b38"
+								placeholder={SHELLFISH_THEME_TOKENS.light.terracotta.base}
 								aria-label={i18n.t('forms.color_hex_code')}
 							/>
 						</div>
@@ -373,6 +341,7 @@
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
 		gap: var(--space-xs);
+		isolation: isolate;
 	}
 
 	.palette-swatch {
@@ -395,12 +364,8 @@
 
 	.palette-swatch:hover {
 		transform: scale(1.1);
-		z-index: 2;
+		z-index: var(--layer-content);
 		border-color: var(--border-strong);
-	}
-
-	.palette-swatch.selected {
-		z-index: 1;
 	}
 
 	.palette-swatch:focus-visible {

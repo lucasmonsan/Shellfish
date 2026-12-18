@@ -327,7 +327,7 @@
 
 	.drawer-body {
 		position: relative;
-		z-index: 2;
+		z-index: var(--layer-content);
 		padding: var(--space-md);
 		overflow: visible;
 		flex: 1 1 auto;
@@ -347,7 +347,7 @@
 
 	.drawer-footer {
 		position: relative;
-		z-index: 1;
+		z-index: var(--layer-base);
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;

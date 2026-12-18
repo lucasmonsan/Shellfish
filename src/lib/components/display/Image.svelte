@@ -254,18 +254,6 @@
 		border-radius: var(--radius-sm);
 	}
 
-	.radius-md {
-		border-radius: var(--radius-md);
-	}
-
-	.radius-lg {
-		border-radius: var(--radius-lg);
-	}
-
-	.radius-full {
-		border-radius: var(--radius-full);
-	}
-
 	img {
 		width: 100%;
 		height: 100%;

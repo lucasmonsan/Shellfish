@@ -28,27 +28,27 @@
 		inputEl?.select();
 	}
 
-	function handleContainerClick(event: MouseEvent) {
+	function handleContainerPointerDown(event: PointerEvent) {
 		// Se o clique foi no próprio container ou adornamento decorativo, foca o input
 		if (event.target !== inputEl && !disabled) {
 			const targetEl = event.target as HTMLElement | null;
 			if (!targetEl?.closest('button, [href], input, select, textarea, [tabindex]')) {
+				event.preventDefault();
 				inputEl?.focus();
 			}
 		}
 	}
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
+	role="none"
 	class="input-container {size} {variant} {className}"
 	class:block
 	class:invalid
 	class:disabled
 	class:readonly
 	{style}
-	onclick={handleContainerClick}
+	onpointerdown={handleContainerPointerDown}
 >
 	{#if before}
 		<span class="adornment before">

@@ -2,10 +2,10 @@
 
 A **Svelte 5** interface-component and layout-primitive library for the Monsan suite.
 
-Shellfish is designed as the direct, simplified evolution of MonsanUI:
+Shellfish is designed as the canonical, minimalist Svelte 5 primitive library:
 
 - **No Div Soup**: Strict focus on semantic, accessible native HTML elements.
-- **Standardized Solid Shadow**: One tactile physical-shadow pattern (`--shadow: 1px 1px 0px var(--border-color)`).
+- **Standardized Elevation & Borders**: Tokenized borders (`--border-width: 2px`), strict near-square geometry (`--radius-none`, `--radius-xs: 2px`, `--radius-sm: 4px`), and minimal elevation tokens (`--shadow-none`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--shadow-border`).
 - **No unnecessary complexity**: Direct, lightweight, reactive and TypeScript-typed code.
 
 ---
@@ -17,7 +17,7 @@ Shellfish is designed as the direct, simplified evolution of MonsanUI:
 - **Language**: TypeScript (strict mode)
 - **Styles**: Native CSS with design-system variables
 - **Tests**: Vitest + Playwright Component Testing
-- **Local Port**: `5172` (`http://localhost:5172`)
+- **Local Port**: `4401` (`http://localhost:4401`)
 
 ---
 
@@ -40,7 +40,7 @@ Import components:
 
 ```svelte
 <script>
-	import { Main, Header, Section, Footer, Row, Column, Button, Input, Card } from 'shellfish';
+	import { AppShell, Section, Row, Column, Button, Input, Card } from 'shellfish';
 </script>
 ```
 
@@ -49,18 +49,27 @@ Import components:
 ## 🚀 Commands
 
 ```bash
-# Run every test and quality gate
+# Run standalone test and quality gate (local & CI)
 pnpm test
+
+# Run workspace governance checks (when inside Zoo/)
+pnpm run standards
+pnpm run policy
 
 # Run type checking
 pnpm run typecheck
 
-# Run linting and formatting
+# Run linting and formatting checks
 pnpm run lint
 pnpm run format
 
-# Build the package (dist/)
+# Run unit & browser component tests
+pnpm run test:unit
+
+# Build the catalog and package (dist/)
+pnpm run build
 pnpm run build:package
+pnpm run lint:package
 
 # Run the deployed catalog build
 pnpm start

@@ -78,7 +78,7 @@ describe('Image Display Primitive', () => {
 	});
 
 	it('supports all radius tokens', () => {
-		const radii = ['none', 'xs', 'sm', 'md', 'lg', 'full'] as const;
+		const radii = ['none', 'xs', 'sm'] as const;
 
 		for (const radius of radii) {
 			const result = render(Image, {

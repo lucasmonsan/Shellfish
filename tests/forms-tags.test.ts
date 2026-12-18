@@ -17,6 +17,7 @@ describe('Tag & Multi-Tag Form Primitives (Tag, Tags, Chip, TagInput)', () => {
 
 			expect(result.body).toContain('chip-root secondary md');
 			expect(result.body).toContain('Svelte 5');
+			expect(result.body).not.toContain('<button');
 			expect(result.body).not.toContain('role="button"');
 			expect(result.body).not.toContain('remove-button');
 		});
@@ -29,7 +30,8 @@ describe('Tag & Multi-Tag Form Primitives (Tag, Tags, Chip, TagInput)', () => {
 				}
 			});
 
-			expect(result.body).toContain('role="button"');
+			expect(result.body).toContain('<button');
+			expect(result.body).toContain('type="button"');
 			expect(result.body).toContain('aria-pressed="true"');
 			expect(result.body).toContain('selected');
 			expect(result.body).toContain('interactive');

@@ -29,12 +29,7 @@
 	function handleKeyDown(event: KeyboardEvent) {
 		if (disabled) return;
 
-		if (event.key === 'Enter' || event.key === ' ') {
-			if (onclick && isButton) {
-				event.preventDefault();
-				onclick(event as unknown as MouseEvent);
-			}
-		} else if ((event.key === 'Backspace' || event.key === 'Delete') && removable && onremove) {
+		if ((event.key === 'Backspace' || event.key === 'Delete') && removable && onremove) {
 			event.preventDefault();
 			onremove(event);
 		}
@@ -48,23 +43,7 @@
 	}
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<span
-	role={isButton ? 'button' : undefined}
-	tabindex={isButton && !disabled ? 0 : undefined}
-	aria-pressed={isButton && selected !== undefined ? selected : undefined}
-	aria-disabled={isButton && disabled ? 'true' : undefined}
-	class="chip-root {variant} {size} {className}"
-	class:has-avatar={avatar}
-	class:block
-	class:selected={selected === true}
-	class:removable
-	class:disabled
-	class:interactive={isButton && !disabled}
-	onclick={isButton ? onclick : undefined}
-	onkeydown={handleKeyDown}
-	{...restProps}
->
+{#snippet tagContent()}
 	<span class="label-content">
 		{#if children}
 			{@render children()}
@@ -85,7 +64,38 @@
 			<X size={size === 'sm' ? 10 : size === 'lg' ? 14 : 12} />
 		</button>
 	{/if}
-</span>
+{/snippet}
+
+{#if isButton}
+	<button
+		type="button"
+		{disabled}
+		aria-pressed={selected !== undefined ? selected : undefined}
+		class="chip-root {variant} {size} {className}"
+		class:has-avatar={avatar}
+		class:block
+		class:selected={selected === true}
+		class:disabled
+		class:interactive={!disabled}
+		{onclick}
+		{...restProps}
+	>
+		{@render tagContent()}
+	</button>
+{:else}
+	<span
+		class="chip-root {variant} {size} {className}"
+		class:has-avatar={avatar}
+		class:block
+		class:selected={selected === true}
+		class:removable
+		class:disabled
+		onkeydown={handleKeyDown}
+		{...restProps}
+	>
+		{@render tagContent()}
+	</span>
+{/if}
 
 <style>
 	.chip-root {
@@ -93,6 +103,7 @@
 		align-items: center;
 		position: relative;
 		box-sizing: border-box;
+		margin: 0;
 		border-radius: var(--radius-xs);
 		border: var(--border-width) solid var(--border-color);
 		font-family: var(--font-mono);

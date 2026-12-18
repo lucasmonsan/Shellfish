@@ -104,11 +104,11 @@
 	}
 
 	.tabpanel.is-active {
-		z-index: 1;
+		z-index: var(--layer-content);
 	}
 
 	.tabpanel:not(.is-active) {
-		z-index: 0;
+		z-index: var(--layer-base);
 		pointer-events: none;
 	}
 

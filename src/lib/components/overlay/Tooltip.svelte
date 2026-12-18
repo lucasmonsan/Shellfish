@@ -160,7 +160,6 @@
 		content: '';
 		position: absolute;
 		inset: calc(var(--space-xs, 4px) * -1);
-		z-index: -1;
 	}
 
 	/* Posicionamentos com elevação suave */

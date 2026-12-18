@@ -6,7 +6,7 @@ export type SpacePadding =
 	Space | [Space, Space] | [Space, Space, Space] | [Space, Space, Space, Space];
 
 /** Supported radius token. */
-export type Radius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
+export type Radius = 'none' | 'xs' | 'sm';
 
 /** Supported elevation shadow token. */
 export type Shadow = 'none' | 'sm' | 'md' | 'lg' | 'border';
@@ -73,29 +73,18 @@ export type PaletteColorId =
 	| 'crimson'
 	| 'slate';
 
-/** Definição canônica de uma cor da paleta Monsan. */
-export interface PaletteColorDef {
-	id: PaletteColorId;
-	hex: string;
-	subtleHex: string;
-	nameKey: string;
-}
-
-/**
- * Paleta Cromática Mineral Monsan (10 famílias canônicas calibradas).
- * Base unificada para Shellfish e produtos da suíte (ex: Whallet).
- */
-export const MONSAN_PALETTE: readonly PaletteColorDef[] = [
-	{ id: 'terracotta', hex: '#b94b38', subtleHex: '#fbeee9', nameKey: 'palette.terracotta' },
-	{ id: 'amber', hex: '#c2831b', subtleHex: '#fef8eb', nameKey: 'palette.amber' },
-	{ id: 'olive', hex: '#5b6e2d', subtleHex: '#f2f6e9', nameKey: 'palette.olive' },
-	{ id: 'emerald', hex: '#236f4c', subtleHex: '#edf7f1', nameKey: 'palette.emerald' },
-	{ id: 'celadon', hex: '#1d767d', subtleHex: '#ecf7f7', nameKey: 'palette.celadon' },
-	{ id: 'cobalt', hex: '#295594', subtleHex: '#eff4fb', nameKey: 'palette.cobalt' },
-	{ id: 'indigo', hex: '#4e449c', subtleHex: '#f2f1fa', nameKey: 'palette.indigo' },
-	{ id: 'plum', hex: '#823877', subtleHex: '#f9eff7', nameKey: 'palette.plum' },
-	{ id: 'crimson', hex: '#a82b3d', subtleHex: '#fdefef', nameKey: 'palette.crimson' },
-	{ id: 'slate', hex: '#47535e', subtleHex: '#edf1f3', nameKey: 'palette.slate' }
+/** Canonical ordered list of the 10 mineral palette family IDs. */
+export const PALETTE_COLOR_IDS: readonly PaletteColorId[] = [
+	'terracotta',
+	'amber',
+	'olive',
+	'emerald',
+	'celadon',
+	'cobalt',
+	'indigo',
+	'plum',
+	'crimson',
+	'slate'
 ] as const;
 
 /** Variantes cromáticas de cada família da Paleta Mineral Monsan por tema. */
@@ -299,19 +288,3 @@ export const SHELLFISH_THEME_TOKENS: ShellfishThemeTokens = {
 		palette: DARK_PALETTE_TOKENS
 	}
 } as const;
-
-/** Declared palette color token. */
-export type PaletteColor =
-	| PaletteColorId
-	| 'red'
-	| 'orange'
-	| 'purple'
-	| 'pink'
-	| 'green-dark'
-	| 'green-light'
-	| 'blue-dark'
-	| 'blue-light'
-	| 'yellow'
-	| 'white'
-	| 'gray'
-	| 'black';
