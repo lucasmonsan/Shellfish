@@ -49,10 +49,10 @@ Import components:
 ## 🚀 Commands
 
 ```bash
-# Run every test and quality gate
+# Run standalone test and quality gate (local & CI)
 pnpm test
 
-# Run governance and code policy checks
+# Run workspace governance checks (when inside Zoo/)
 pnpm run standards
 pnpm run policy
 

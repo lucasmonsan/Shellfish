@@ -51,12 +51,10 @@ No Shellfish creation, edit, removal or other change — including code, compone
 ## Quality Commands
 
 ```bash
+# Workspace Zoo governance (when inside Zoo/)
 pnpm standards
 pnpm policy
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm test:unit
-pnpm run lint:package
-pnpm test:e2e
+
+# Standalone full gate (local & GitHub Actions CI)
+pnpm test
 ```

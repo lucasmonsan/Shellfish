@@ -90,13 +90,16 @@ Raw numeric `z-index` values are forbidden in components. Always use the 7 canon
 
 ## 6. Quality Gate
 
-Run in order (matches `pnpm test`):
+Standalone CI/local gate (`pnpm test`):
 
-1. `pnpm standards` (`monsan-standards`)
-2. `pnpm policy` (`monsan-standards --policy`)
-3. `pnpm lint` (`prettier --check .` & `eslint .`)
-4. `pnpm typecheck` (`svelte-kit sync`, `svelte-check` & `tsc --noEmit`)
-5. `pnpm build` (`vite build` & `pnpm run build:package`)
-6. `pnpm test:unit` (Vitest unit, browser & architectural invariant tests)
-7. `pnpm run lint:package` (`publint run --pack false`)
-8. `pnpm test:e2e` (Playwright end-to-end & accessibility tests)
+1. `pnpm lint` (`prettier --check .` & `eslint .`)
+2. `pnpm typecheck` (`svelte-kit sync`, `svelte-check` & `tsc --noEmit`)
+3. `pnpm build` (`vite build` & `pnpm run build:package`)
+4. `pnpm test:unit` (Vitest unit, browser & architectural invariant tests)
+5. `pnpm run lint:package` (`publint run --pack false`)
+6. `pnpm test:e2e` (Playwright end-to-end & accessibility tests)
+
+Workspace `Zoo` governance checks (run locally when inside `Zoo/`):
+
+- `pnpm standards` (`monsan-standards`)
+- `pnpm policy` (`monsan-standards --policy`)

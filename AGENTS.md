@@ -28,6 +28,5 @@
 - **Filosofia LEGO:** Apenas primitivas atômicas desacopladas em `src/lib/`. Zero widgets monolíticos ou acoplamentos com domínios de produtos da suíte.
 - **Identidade Quadrada Estrita:** `--radius-none: 0px`, `--radius-xs: 2px` e `--radius-sm: 4px`. Proibido `--radius-md`, `--radius-lg`, `--radius-full`, `radius="full"` ou formas circulares (`50%`).
 - **i18n Mandatório:** 100% dos textos com suporte a `pt-BR`, `en-US` e `es` via `i18n.t(...)`.
-- **Quality Gate Obrigatório:** Todo commit deve passar limpo por:
-  `pnpm standards && pnpm policy && pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm run lint:package && pnpm test:e2e`
+- **Quality Gate Obrigatório:** Todo commit deve passar limpo por `pnpm test` (`pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm run lint:package && pnpm test:e2e`) e, localmente no workspace `Zoo`, também por `pnpm standards && pnpm policy`.
 - **Git & Branches:** Trabalhar sempre em branches de feature (`feat/...`, `fix/...`). Push, merge e criação de PR **somente** com autorização expressa do usuário.
