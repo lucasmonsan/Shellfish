@@ -212,6 +212,7 @@
 		position: relative;
 		width: 100%;
 		display: flex;
+		isolation: isolate;
 	}
 
 	.select-trigger {
@@ -329,7 +330,7 @@
 			border: none;
 			margin: 0;
 			padding: 0;
-			z-index: 2;
+			z-index: var(--layer-content);
 		}
 	}
 

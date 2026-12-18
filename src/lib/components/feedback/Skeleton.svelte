@@ -28,7 +28,7 @@
 	class:animate
 	style:width={resolvedWidth}
 	style:height={resolvedHeight}
-	style:border-radius={variant === 'circle' ? '50%' : radiusVar}
+	style:border-radius={radiusVar}
 	{style}
 	{...restProps}
 ></span>
@@ -49,13 +49,6 @@
 	.skeleton.text {
 		width: 100%;
 		height: calc(var(--base) * 0.9);
-	}
-
-	.skeleton.circle {
-		width: var(--control-height);
-		height: var(--control-height);
-		aspect-ratio: 1 / 1;
-		flex-shrink: 0;
 	}
 
 	.skeleton.animate {

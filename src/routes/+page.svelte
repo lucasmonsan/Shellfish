@@ -105,7 +105,7 @@
 		Repeat,
 		RepeatOnce,
 		Shuffle,
-		MONSAN_PALETTE,
+		PALETTE_COLOR_IDS,
 		SHELLFISH_THEME_TOKENS,
 		Tabs,
 		TabList,
@@ -506,18 +506,19 @@
 			<Heading level={2} text={i18n.t('palette.title')} />
 
 			<Grid minItemWidth="calc(var(--base) * 11)" gap="sm">
-				{#each MONSAN_PALETTE as color (color.id)}
-					{@const familyTokens = activeThemeTokens[color.id]}
+				{#each PALETTE_COLOR_IDS as colorId (colorId)}
+					{@const familyTokens = activeThemeTokens[colorId]}
+					{@const colorName = i18n.t(`palette.${colorId}`)}
 					<Card
 						variant="primary"
 						padding="xs"
 						gap="xs"
-						style="--palette-swatch: var(--palette-{color.id}); --palette-subtle: var(--palette-{color.id}-subtle); --palette-border: var(--palette-{color.id}-border); --palette-text: var(--palette-{color.id}-text); --palette-on-solid: var(--palette-{color.id}-on-solid);"
+						style="--palette-swatch: var(--palette-{colorId}); --palette-subtle: var(--palette-{colorId}-subtle); --palette-border: var(--palette-{colorId}-border); --palette-text: var(--palette-{colorId}-text); --palette-on-solid: var(--palette-{colorId}-on-solid);"
 					>
 						<div class="palette-swatches">
 							<div
 								class="palette-swatch-box solid"
-								title={i18n.t('palette.swatch_preview', { name: i18n.t(color.nameKey) })}
+								title={i18n.t('palette.swatch_preview', { name: colorName })}
 							>
 								<Text
 									size="xxs"
@@ -528,7 +529,7 @@
 							</div>
 							<div
 								class="palette-swatch-box subtle"
-								title={i18n.t('palette.swatch_preview', { name: i18n.t(color.nameKey) })}
+								title={i18n.t('palette.swatch_preview', { name: colorName })}
 							>
 								<Text
 									size="xxs"
@@ -538,7 +539,7 @@
 								/>
 							</div>
 						</div>
-						<Text size="xs" weight="semibold" color="primary" text={i18n.t(color.nameKey)} />
+						<Text size="xs" weight="semibold" color="primary" text={colorName} />
 					</Card>
 				{/each}
 			</Grid>
@@ -765,7 +766,7 @@
 		<Card gap="sm">
 			<Heading level={2} text={i18n.t('catalog.skeleton_title')} />
 			<Row gap="sm" align="center">
-				<Skeleton variant="circle" />
+				<Skeleton variant="rect" width="var(--control-height)" height="var(--control-height)" />
 				<Column gap="xs" style="flex: 1;">
 					<Skeleton variant="text" width="60%" />
 					<Skeleton variant="text" width="90%" />

@@ -41,7 +41,7 @@ export interface ProgressProps extends HTMLProgressAttributes {
 }
 
 /** Visual shapes for Skeleton loading placeholders. */
-export type SkeletonVariant = 'rect' | 'text' | 'circle';
+export type SkeletonVariant = 'rect' | 'text';
 
 /** Props for the Skeleton placeholder primitive. */
 export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {

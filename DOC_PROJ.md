@@ -12,7 +12,7 @@ No Shellfish creation, edit, removal or other change — including code, compone
 
 ## Shellfish Architectural Role in the Zoo Suite
 
-1. **Canonical UI package (`shellfish`)**: Provides composable LEGO primitives, semantic layout containers, fluid CSS tokens (`--base`) and a reactive i18n utility for every suite consumer app (`Owlth`, `Monsan`, `Koalify`, `Manki`, `Crocode`, `Rooster`, `Whallet`, `Octomate`).
+1. **Canonical UI package (`shellfish`)**: Provides composable LEGO primitives, semantic layout containers, fluid CSS tokens (`--base`), typed theme tokens (`SHELLFISH_THEME_TOKENS`) and a reactive i18n utility for Shellfish suite apps (`Vira-Pauta`, `Tucando`, and upcoming Shellfish applications; legacy `MonsanUI` apps remain on `MonsanUI` until migrated).
 2. **Interactive Catalog (`4401`)**: The interactive showcase at `src/routes/+page.svelte` runs on reserved port `4401` (`http://localhost:4401`). The catalog may be deployed as an authenticated internal Coolify app; see `docs/deployment.md`.
 3. **Gold Standard for Implementation & Dynamic Tests**: Shellfish is the technical reference for clean Svelte 5 code and scalable dynamic test suites that enforce architectural invariants, fluid tokens, reactive i18n and semantic markup.
 
@@ -27,7 +27,7 @@ No Shellfish creation, edit, removal or other change — including code, compone
   - Use declared CSS tokens only (`src/lib/styles/variables.css`). Hardcoded hex colors (`#...`), raw pixel/rem spacing, raw border-radius or raw box-shadow in components are forbidden.
   - Never use pure white (`#ffffff`, `rgba(255, 255, 255, ...)`) or pure black (`#000000`, `rgba(0, 0, 0, 1)`). Use warm suite tokens (`--bg-primary`, `--color-on-solid: #fdfbf7`, `--text-primary`) with WCAG AA+ contrast in Light and Dark themes.
   - Derive spacing (`--space-*`), typography (`--text-*`), control heights (`--control-height*`) and preset dimensions mathematically from the single fluid `--base` token (`clamp` + `calc`).
-  - Near-square aesthetic (`--radius-xs: 2px` default for controls, badges and `spinCube`) with `--border-width: 2px` (`var(--border-color)`), token-based hover (`--color-*-hover`), and tactile active feedback (`transform: scale(0.98)`).
+  - Strict near-square aesthetic (`--radius-none: 0px`, `--radius-xs: 2px` default, `--radius-sm: 4px`; `md`, `lg`, `full` and circular shapes are forbidden) with `--border-width: 2px` (`var(--border-color)`), token-based hover (`--color-*-hover`), and tactile active feedback (`transform: scale(0.98)`).
   - Inline action controls (`Button`, `IconButton`, `Input`, `Select`) enforce `min-height: var(--control-height*)`, vertical safety padding, `white-space: nowrap` and `flex-shrink: 0`.
   - `spinCube` is the single canonical loading indicator of the suite.
   - UI and catalog copy must be strictly minimal and functional (component names, variant tokens, and 1–2 word action labels), with zero promotional or explanatory text.
@@ -51,9 +51,12 @@ No Shellfish creation, edit, removal or other change — including code, compone
 ## Quality Commands
 
 ```bash
-pnpm test:unit
-pnpm check
+pnpm standards
+pnpm policy
 pnpm lint
+pnpm typecheck
 pnpm build
-pnpm build:package
+pnpm test:unit
+pnpm run lint:package
+pnpm test:e2e
 ```

@@ -26,8 +26,8 @@
 
 - **Svelte 5 Nativo:** Uso estrito de runes (`$state`, `$derived`, `$props`, `$effect`) e snippets (`{#snippet ...}`).
 - **Filosofia LEGO:** Apenas primitivas atômicas desacopladas em `src/lib/`. Zero widgets monolíticos ou acoplamentos com domínios de produtos da suíte.
-- **Identidade Quadrada Estrita:** `--radius-xs: 2px` e `--radius-sm: 4px`. Sem `radius="full"` ou cantos arredondados que fujam da identidade Shellfish.
+- **Identidade Quadrada Estrita:** `--radius-none: 0px`, `--radius-xs: 2px` e `--radius-sm: 4px`. Proibido `--radius-md`, `--radius-lg`, `--radius-full`, `radius="full"` ou formas circulares (`50%`).
 - **i18n Mandatório:** 100% dos textos com suporte a `pt-BR`, `en-US` e `es` via `i18n.t(...)`.
 - **Quality Gate Obrigatório:** Todo commit deve passar limpo por:
-  `pnpm format && pnpm lint && pnpm typecheck && pnpm test:unit && pnpm build`
+  `pnpm standards && pnpm policy && pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm run lint:package && pnpm test:e2e`
 - **Git & Branches:** Trabalhar sempre em branches de feature (`feat/...`, `fix/...`). Push, merge e criação de PR **somente** com autorização expressa do usuário.

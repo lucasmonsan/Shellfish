@@ -8,35 +8,30 @@ This is the single canonical, conflict-free rulebook and architectural decision 
 
 - **Zero Domain Monolith:** `src/lib/` contains only pure, reusable UI primitives, design tokens, types, icons and neutral utilities. Product-specific logic (compilers, flashcards, quiz engines, domain workflows) is strictly forbidden.
 - **LEGO Composition:** Instead of hyper-specific composite widgets, Shellfish provides composable primitives (`AppShell`, `Button`, `IconButton`, `Spinner`, `Card`, `Input`, `Dialog`, etc.) assembled through Svelte 5 Snippets (`{#snippet ...}`).
-- **Single Visual Authority:** Consumer apps (`Owlth`, `Monsan`, `Koalify`, `Manki`, `Crocode`, `Rooster`, `Whallet`, `Octomate`) must never override component CSS locally. Missing variants or behaviors are added in Shellfish first.
+- **Single Visual Authority:** Consumer apps (`Vira-Pauta`, `Tucando`, and upcoming Shellfish apps) must never override component CSS locally. Missing variants or behaviors are added in Shellfish first. Legacy `MonsanUI` apps (`Owlth`, `Monsan`, `Koalify`, `Manki`, `Crocode`, `Rooster`, `Whallet`, `Octomate`) remain on `MonsanUI` until their planned migration.
 - **Change Authority:** No creation, edit or removal in Shellfish is permitted without the user's explicit prior approval.
 
 ---
 
 ## 2. Local Suite Port Mapping (4400 Range)
 
-To isolate the Monsan Suite from external projects and default Vite ports, the suite uses the `4400` port range:
+To isolate the Shellfish ecosystem from legacy `MonsanUI` apps (`5171–5180`) and default Vite ports, Shellfish and its consumer apps use the `4400` port range (see `Zoo/docs/context.md`):
 
 - **`4401`:** Shellfish (UI Library & Interactive Showcase/Catalog)
-- **`4402`:** Owlth (Auth & SSO)
-- **`4403`:** Monsan (Suite Portal)
-- **`4404`:** Koalify (Exams & Questions)
-- **`4405`:** Manki (Flashcards)
-- **`4406`:** Crocode (IDE & Code)
-- **`4407`:** Rooster (Routine & Management)
-- **`4408`:** Whallet (Finances)
-- **`4409`:** Octomate (Automation)
+- **`4402`:** Vira-Pauta (Civic Platform)
+- **`4403`:** Tucando (Event Playlist Mixer)
+- **`4404+`:** Upcoming Shellfish applications
 
 ---
 
-## 3. Layout, Viewport & Blur Performance
+## 3. Layout, Viewport & Surface Performance
 
 - **`AppShell` 3-Block Structure (`100dvh`):**
-  1. **Top (`<header>`):** Fixed top bar with `backdrop-filter: var(--blur-surface)` and subtle border.
+  1. **Top (`<header>`):** Fixed top bar using solid surface token `--backdrop-shell-bar` and `--border-strong` bottom border.
   2. **Content (`<main>`):** Occupies remaining height (`flex: 1`, `min-height: 0`, `overflow-y: auto`) with automatic top/bottom scroll-fade indicators (`--scroll-fade-height`) triggered only when content overflows.
-  3. **Bottom (`<footer>`):** Fixed bottom bar or footer.
+  3. **Bottom (`<footer>`):** Fixed bottom bar using `--backdrop-shell-bar` and `--border-strong` top border.
 - **Performance & Reduced Motion:**
-  - Selective blur (`--blur-surface`) automatically degrades to solid surfaces (`--bg-primary` / `--bg-elevated`) when `:root[data-low-perf='true']` or `@media (prefers-reduced-motion: reduce)` is active.
+  - `--blur-surface` and `--blur-overlay` remain `none` and `backdrop-filter` is avoided on shells and overlays to preserve rendering performance and prevent mobile keyboard/layering glitches.
 
 ---
 
@@ -69,17 +64,17 @@ Raw numeric `z-index` values are forbidden in components. Always use the 7 canon
 
 ### Visual System (`SF-V`)
 
-| ID     | Rule                                                                                                                                                                                               | Validation                 |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| SF-V01 | Use declared CSS tokens only. Hardcoded hex colors (`#...`), raw pixel/rem spacing, raw border-radius or raw box-shadow in components are strictly forbidden.                                      | `token-invariants.test.ts` |
-| SF-V02 | Never use pure white (`#ffffff`) or pure black (`#000000`). Use warm suite tokens (`--bg-primary`, `--color-on-solid: #fdfbf7`, `--text-primary`) with WCAG AA+ contrast in Light and Dark themes. | `token-invariants.test.ts` |
-| SF-V03 | Derive spacing (`--space-*`), typography (`--text-*`) and control heights (`--control-height*`) mathematically from the single fluid `--base` token (`clamp` + `calc`).                            | `token-invariants.test.ts` |
-| SF-V04 | Use the canonical radius scale (`--radius-xs` `2px` near-square default for controls/badges/spinCube, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-full`).                               | `token-invariants.test.ts` |
-| SF-V05 | Inline action controls (`Button`, `IconButton`, `Input`, `Select`) enforce `min-height: var(--control-height*)`, vertical safety padding, `white-space: nowrap`, and `flex-shrink: 0`.             | `button.test.ts` + review  |
-| SF-V06 | Keep `overflow: visible` at rest so badges, focus rings and popovers are never clipped; apply `overflow: hidden` only during collapse/morphing transitions (`.morphing`).                          | `button.test.ts` + review  |
-| SF-V07 | Do not use `!important` in component styles (allowed only in the global reduced-motion / low-perf reset in `variables.css`).                                                                       | review                     |
-| SF-V08 | `spinCube` is the single canonical loading indicator of the suite. Never display redundant status badges or text when a control already communicates loading visually.                             | `icons-spinner.test.ts`    |
-| SF-V09 | UI and catalog copy must be strictly minimal and functional (component names, variant tokens, and 1–2 word action labels). Never include promotional copy, subtitles, or technical explanations.   | review                     |
+| ID     | Rule                                                                                                                                                                                                  | Validation                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| SF-V01 | Use declared CSS tokens only. Hardcoded hex colors (`#...`), raw pixel/rem spacing, raw border-radius or raw box-shadow in components are strictly forbidden.                                         | `token-invariants.test.ts` |
+| SF-V02 | Never use pure white (`#ffffff`) or pure black (`#000000`). Use warm suite tokens (`--bg-primary`, `--color-on-solid: #fdfbf7`, `--text-primary`) with WCAG AA+ contrast in Light and Dark themes.    | `token-invariants.test.ts` |
+| SF-V03 | Derive spacing (`--space-*`), typography (`--text-*`) and control heights (`--control-height*`) mathematically from the single fluid `--base` token (`clamp` + `calc`).                               | `token-invariants.test.ts` |
+| SF-V04 | Use strictly the near-square radius scale (`--radius-none` `0px`, `--radius-xs` `2px` default, `--radius-sm` `4px`). `--radius-md`, `--radius-lg`, `--radius-full`, `9999px` and `50%` are forbidden. | `token-invariants.test.ts` |
+| SF-V05 | Inline action controls (`Button`, `IconButton`, `Input`, `Select`) enforce `min-height: var(--control-height*)`, vertical safety padding, `white-space: nowrap`, and `flex-shrink: 0`.                | `button.test.ts` + review  |
+| SF-V06 | Keep `overflow: visible` at rest so badges, focus rings and popovers are never clipped; apply `overflow: hidden` only during collapse/morphing transitions (`.morphing`).                             | `button.test.ts` + review  |
+| SF-V07 | Do not use `!important` in component styles (allowed only in global reduced-motion, reduced-transparency and low-perf resets in `variables.css` and `index.css`).                                     | `token-invariants.test.ts` |
+| SF-V08 | `spinCube` is the single canonical loading indicator of the suite. Never display redundant status badges or text when a control already communicates loading visually.                                | `icons-spinner.test.ts`    |
+| SF-V09 | UI and catalog copy must be strictly minimal and functional (component names, variant tokens, and 1–2 word action labels). Never include promotional copy, subtitles, or technical explanations.      | review                     |
 
 ### Accessibility & Internationalization (`SF-X` & `SF-I`)
 
@@ -95,8 +90,13 @@ Raw numeric `z-index` values are forbidden in components. Always use the 7 canon
 
 ## 6. Quality Gate
 
-Run in order:
+Run in order (matches `pnpm test`):
 
-1. `pnpm test:unit` (Vitest unit & architectural invariant tests)
-2. `pnpm check` (`svelte-kit sync` & `svelte-check`)
+1. `pnpm standards` (`monsan-standards`)
+2. `pnpm policy` (`monsan-standards --policy`)
 3. `pnpm lint` (`prettier --check .` & `eslint .`)
+4. `pnpm typecheck` (`svelte-kit sync`, `svelte-check` & `tsc --noEmit`)
+5. `pnpm build` (`vite build` & `pnpm run build:package`)
+6. `pnpm test:unit` (Vitest unit, browser & architectural invariant tests)
+7. `pnpm run lint:package` (`publint run --pack false`)
+8. `pnpm test:e2e` (Playwright end-to-end & accessibility tests)

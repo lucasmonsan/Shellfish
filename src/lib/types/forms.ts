@@ -387,7 +387,7 @@ export interface TextareaProps extends HTMLTextareaAttributes {
 }
 
 /** Props for the atomic Tag / Chip primitive. */
-export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+export interface TagProps extends HTMLAttributes<HTMLElement> {
 	/** Visual style variant. Default: 'secondary' */
 	variant?: Variant;
 

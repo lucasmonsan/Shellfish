@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PALETTE_COLOR_IDS, SHELLFISH_THEME_TOKENS } from '$lib/types/tokens.js';
+import { extractThemeTokens } from './contrast-invariants.test.js';
 
 function walkDir(dir: string, fileList: string[] = []): string[] {
 	const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -77,7 +79,7 @@ function checkCssForHardcodedValues(
 
 		// 2. Verificação de Raio de Borda
 		if (radiusProps.test(prop)) {
-			const isAllowedLiteral = /^(0(px)?|50%|9999px|inherit|initial)$/.test(value);
+			const isAllowedLiteral = /^(0(px)?|inherit|initial)$/.test(value);
 			if (!isAllowedLiteral && !value.includes('var(--radius-') && !value.includes('var(--')) {
 				if (rawUnitRegex.test(value)) {
 					violations.push({
@@ -198,6 +200,127 @@ describe('Invariant Test: Zero Hardcoded Design Values in Library Code', () => {
 				expect(
 					/#[0-9a-fA-F]{3,8}\b/.test(styleMatch[1]),
 					`Cor hexadecimal hardcoded encontrada no <style> de ${relativePath}`
+				).toBe(false);
+			}
+
+			expect(
+				/#[0-9a-fA-F]{3,8}\b/.test(content),
+				`Cor hexadecimal hardcoded encontrada em ${relativePath}`
+			).toBe(false);
+
+			expect(
+				/\bz-index\s*:\s*-?\d+\b/.test(content),
+				`z-index numérico literal proibido encontrado em ${relativePath} (use var(--layer-*))`
+			).toBe(false);
+		}
+	});
+
+	it('guarantees strict square radius identity (none/xs/sm only; zero full/md/lg/circle)', () => {
+		const varsContent = fs.readFileSync(path.resolve('src/lib/styles/variables.css'), 'utf8');
+		expect(varsContent).not.toContain('--radius-md');
+		expect(varsContent).not.toContain('--radius-lg');
+		expect(varsContent).not.toContain('--radius-full');
+		expect(varsContent).not.toContain('9999px');
+
+		const libFiles = walkDir(path.resolve('src/lib'));
+		for (const file of libFiles) {
+			const relativePath = path.relative(process.cwd(), file);
+			const content = fs.readFileSync(file, 'utf8');
+
+			expect(
+				/\b(radius-full|--radius-full|--radius-md|--radius-lg|9999px)\b/.test(content),
+				`Raio proibido encontrado em ${relativePath}`
+			).toBe(false);
+			expect(
+				/border-radius\s*:\s*[^;]*50%/.test(content),
+				`border-radius circular (50%) proibido encontrado em ${relativePath}`
+			).toBe(false);
+		}
+	});
+
+	it('guarantees 1:1 token parity between variables.css and SHELLFISH_THEME_TOKENS', () => {
+		const varsContent = fs.readFileSync(path.resolve('src/lib/styles/variables.css'), 'utf8');
+		const cssTokens = extractThemeTokens(varsContent);
+
+		for (const theme of ['light', 'dark'] as const) {
+			const cssTheme = cssTokens[theme];
+			const tsTheme = SHELLFISH_THEME_TOKENS[theme];
+
+			expect(tsTheme.bgPrimary.toLowerCase()).toBe(cssTheme['--bg-primary'].toLowerCase());
+			expect(tsTheme.bgSecondary.toLowerCase()).toBe(cssTheme['--bg-secondary'].toLowerCase());
+			expect(tsTheme.bgElevated.toLowerCase()).toBe(cssTheme['--bg-elevated'].toLowerCase());
+			expect(tsTheme.textPrimary.toLowerCase()).toBe(cssTheme['--text-primary'].toLowerCase());
+			expect(tsTheme.textSecondary.toLowerCase()).toBe(cssTheme['--text-secondary'].toLowerCase());
+			expect(tsTheme.textMuted.toLowerCase()).toBe(cssTheme['--text-muted'].toLowerCase());
+			expect(tsTheme.borderColor.toLowerCase()).toBe(cssTheme['--border-color'].toLowerCase());
+			expect(tsTheme.borderStrong.toLowerCase()).toBe(cssTheme['--border-strong'].toLowerCase());
+
+			for (const family of PALETTE_COLOR_IDS) {
+				const tsFamily = tsTheme.palette[family];
+				expect(tsFamily.base.toLowerCase()).toBe(cssTheme[`--palette-${family}`].toLowerCase());
+				expect(tsFamily.hover.toLowerCase()).toBe(
+					cssTheme[`--palette-${family}-hover`].toLowerCase()
+				);
+				expect(tsFamily.subtle.toLowerCase()).toBe(
+					cssTheme[`--palette-${family}-subtle`].toLowerCase()
+				);
+				expect(tsFamily.text.toLowerCase()).toBe(
+					cssTheme[`--palette-${family}-text`].toLowerCase()
+				);
+				expect(tsFamily.onSolid.toLowerCase()).toBe(
+					cssTheme[`--palette-${family}-on-solid`].toLowerCase()
+				);
+			}
+		}
+	});
+
+	it('enforces physical zero-bypass policy across src/ (no ignore directives, explicit any, pure white/black, or rogue !important)', () => {
+		const srcFiles: string[] = [];
+		function collectSrc(dir: string) {
+			for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+				const full = path.join(dir, entry.name);
+				if (entry.isDirectory()) {
+					collectSrc(full);
+				} else if (
+					entry.isFile() &&
+					/\.(svelte|ts|js|css)$/.test(entry.name) &&
+					!entry.name.endsWith('.d.ts')
+				) {
+					srcFiles.push(full);
+				}
+			}
+		}
+		collectSrc(path.resolve('src'));
+
+		const bypassPatterns = [
+			new RegExp(['@ts-', '(?:ignore|nocheck|expect-error)'].join('')),
+			new RegExp(['eslint-', 'disable'].join('')),
+			new RegExp(['prettier-', 'ignore'].join('')),
+			new RegExp(['svelte-', 'ignore'].join('')),
+			/(?:\bas\s+any\b|:\s*any\b)/
+		];
+		const importantPattern = new RegExp(['!', 'important'].join(''));
+
+		for (const file of srcFiles) {
+			const rel = path.relative(process.cwd(), file);
+			const content = fs.readFileSync(file, 'utf8');
+
+			for (const pattern of bypassPatterns) {
+				expect(
+					pattern.test(content),
+					`Diretiva de supressão ou "any" explícito proibido em ${rel}`
+				).toBe(false);
+			}
+
+			expect(
+				/#(?:ffffff|000000)\b/i.test(content),
+				`Branco/preto puro (#ffffff/#000000) proibido encontrado em ${rel}`
+			).toBe(false);
+
+			if (!rel.endsWith('variables.css') && !rel.endsWith('index.css')) {
+				expect(
+					importantPattern.test(content),
+					`Uso de "!important" proibido encontrado em ${rel}`
 				).toBe(false);
 			}
 		}
