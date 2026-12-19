@@ -126,28 +126,28 @@
 
 	.tooltip-bubble {
 		position: absolute;
-		z-index: var(--layer-toast, 110);
+		z-index: var(--layer-toast);
 		width: max-content;
 		max-width: min(calc(var(--base) * 16), calc(100vw - var(--space-xl)));
 		white-space: normal;
 		text-align: center;
 		text-wrap: balance;
-		padding: var(--space-xs, 4px) var(--space-sm, 8px);
-		border: var(--border-width, 2px) solid var(--border-color);
-		border-radius: var(--radius-xs, 2px);
+		padding: var(--space-xs) var(--space-sm);
+		border: var(--border-width) solid var(--border-color);
+		border-radius: var(--radius-xs);
 		background-color: var(--text-primary);
 		color: var(--bg-primary);
 		font-family: var(--font-sans);
-		font-size: var(--text-xs, 0.75rem);
+		font-size: var(--text-xs);
 		font-weight: 500;
 		line-height: 1.3;
-		box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+		box-shadow: var(--shadow-md);
 		box-sizing: border-box;
 		opacity: 0;
 		pointer-events: none;
 		transition:
-			opacity var(--duration-fast, 125ms) var(--ease-standard),
-			transform var(--duration-fast, 125ms) var(--ease-standard);
+			opacity var(--duration-fast) var(--ease-standard),
+			transform var(--duration-fast) var(--ease-standard);
 	}
 
 	.tooltip-bubble.visible {
@@ -159,14 +159,14 @@
 	.tooltip-bubble::before {
 		content: '';
 		position: absolute;
-		inset: calc(var(--space-xs, 4px) * -1);
+		inset: calc(var(--space-xs) * -1);
 	}
 
 	/* Posicionamentos com elevação suave */
 	.placement-top {
-		bottom: calc(100% + var(--space-xs, 4px));
+		bottom: calc(100% + var(--space-xs));
 		left: 50%;
-		transform: translate(-50%, 4px) scale(0.96);
+		transform: translate(-50%, var(--space-xs)) scale(0.96);
 	}
 
 	.placement-top.visible {
@@ -174,9 +174,9 @@
 	}
 
 	.placement-bottom {
-		top: calc(100% + var(--space-xs, 4px));
+		top: calc(100% + var(--space-xs));
 		left: 50%;
-		transform: translate(-50%, -4px) scale(0.96);
+		transform: translate(-50%, calc(var(--space-xs) * -1)) scale(0.96);
 	}
 
 	.placement-bottom.visible {
@@ -184,9 +184,9 @@
 	}
 
 	.placement-left {
-		right: calc(100% + var(--space-xs, 4px));
+		right: calc(100% + var(--space-xs));
 		top: 50%;
-		transform: translate(4px, -50%) scale(0.96);
+		transform: translate(var(--space-xs), -50%) scale(0.96);
 	}
 
 	.placement-left.visible {
@@ -194,9 +194,9 @@
 	}
 
 	.placement-right {
-		left: calc(100% + var(--space-xs, 4px));
+		left: calc(100% + var(--space-xs));
 		top: 50%;
-		transform: translate(-4px, -50%) scale(0.96);
+		transform: translate(calc(var(--space-xs) * -1), -50%) scale(0.96);
 	}
 
 	.placement-right.visible {

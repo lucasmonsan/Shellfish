@@ -139,6 +139,25 @@ describe('Public API Contract Snapshot Invariant', () => {
 		// Garante que Chip e TagInput são aliases idênticos
 		expect(PublicApi.Chip).toBe(PublicApi.Tag);
 		expect(PublicApi.TagInput).toBe(PublicApi.Tags);
+
+		// Garante cobertura contratual de TODOS os ícones em src/lib/components/icons/
+		const iconsDir = path.resolve('src/lib/components/icons');
+		const iconNames = fs
+			.readdirSync(iconsDir)
+			.filter((file) => file.endsWith('.svelte'))
+			.map((file) => file.replace('.svelte', ''));
+
+		for (const icon of iconNames) {
+			expect(actualExports, `Ícone '${icon}' ausente em src/lib/index.ts`).toContain(icon);
+			expect(actualExports, `Alias '${icon}Icon' ausente em src/lib/index.ts`).toContain(
+				`${icon}Icon`
+			);
+			expect(PublicApi[icon as keyof typeof PublicApi]).toBeDefined();
+			expect(PublicApi[`${icon}Icon` as keyof typeof PublicApi]).toBeDefined();
+		}
+
+		expect(PublicApi.XTwitter).toBe(PublicApi.Twitter);
+		expect(PublicApi.XTwitterIcon).toBe(PublicApi.Twitter);
 	});
 
 	it('guarantees that compiled dist/ package has zero unresolved $lib aliases and valid CSS exports', () => {

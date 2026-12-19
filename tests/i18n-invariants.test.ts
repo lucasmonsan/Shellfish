@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { translations } from '$lib/utils/i18n.svelte.js';
+import { PALETTE_COLOR_IDS } from '$lib/types/tokens.js';
 import type { Locale } from '$lib/types/i18n.js';
 
 describe('Invariant Test: i18n Zero-Exception Linguistic & Structural Integrity', () => {
@@ -272,5 +273,40 @@ describe('Invariant Test: i18n Zero-Exception Linguistic & Structural Integrity'
 		}
 
 		expect(violations).toHaveLength(0);
+	});
+
+	it('guarantees zero unused/orphan keys in i18n translations dictionary', () => {
+		const corpusDirs = [path.resolve('src'), path.resolve('tests'), path.resolve('e2e')];
+		const corpusChunks: string[] = [];
+
+		function collectCode(dir: string) {
+			if (!fs.existsSync(dir)) return;
+			for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+				const full = path.join(dir, entry.name);
+				if (entry.isDirectory()) {
+					collectCode(full);
+				} else if (
+					entry.isFile() &&
+					/\.(svelte|ts|js)$/.test(entry.name) &&
+					!full.endsWith('i18n.svelte.ts') &&
+					!full.endsWith('i18n-invariants.test.ts')
+				) {
+					corpusChunks.push(fs.readFileSync(full, 'utf8'));
+				}
+			}
+		}
+
+		for (const dir of corpusDirs) collectCode(dir);
+		const corpus = corpusChunks.join('\n');
+		const dynamicPaletteKeys = new Set(PALETTE_COLOR_IDS.map((id) => `palette.${id}`));
+
+		const orphanKeys = Object.keys(pt).filter(
+			(key) => !dynamicPaletteKeys.has(key) && !corpus.includes(key)
+		);
+
+		expect(
+			orphanKeys,
+			`Chaves órfãs/sem uso encontradas no dicionário i18n:\n${orphanKeys.join('\n')}`
+		).toHaveLength(0);
 	});
 });

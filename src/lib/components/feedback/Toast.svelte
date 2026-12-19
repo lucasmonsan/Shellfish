@@ -138,14 +138,14 @@
 
 	.toast.is-dismissing {
 		opacity: 0;
-		transform: translateY(-8px) scale(0.96);
+		transform: translateY(calc(var(--space-sm) * -1)) scale(0.96);
 		pointer-events: none;
 	}
 
 	@keyframes toast-in {
 		from {
 			opacity: 0;
-			transform: translateY(-10px) scale(0.96);
+			transform: translateY(calc(var(--space-sm) * -1)) scale(0.96);
 		}
 		to {
 			opacity: 1;

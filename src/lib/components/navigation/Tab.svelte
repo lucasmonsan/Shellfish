@@ -159,8 +159,8 @@
 	}
 
 	.tab:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 1px;
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
 	}
 
 	.tab:disabled,

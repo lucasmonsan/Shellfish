@@ -330,8 +330,8 @@
 		border-radius: var(--radius-sm);
 		padding: var(--space-sm);
 		box-shadow: var(--shadow-md);
-		min-width: 200px;
-		max-width: 260px;
+		min-width: calc(var(--base) * 12.5);
+		max-width: calc(var(--base) * 16.25);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-xs);
@@ -369,8 +369,8 @@
 	}
 
 	.palette-swatch:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 1px;
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
 	}
 
 	.swatch-check {

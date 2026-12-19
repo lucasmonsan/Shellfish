@@ -39,9 +39,39 @@ function checkCssForHardcodedValues(
 	const radiusProps =
 		/^(border-radius|border-top-left-radius|border-top-right-radius|border-bottom-left-radius|border-bottom-right-radius)$/;
 	const shadowProps = /^(box-shadow)$/;
+	const outlineOrTransformProps = /^(outline|outline-offset|transform)$/;
+	const dimensionProps = /^(width|height|min-width|max-width|min-height|max-height)$/;
 
-	// Valores brutos não permitidos (ex: 12px, 0.5rem, 1em - exceto 0, 0px, 100%, 50%, etc.)
+	// Valores brutos não permitidos (ex: 12px, 0.5rem, 1em - exceto 0, 0px)
 	const rawUnitRegex = /\b\d+(\.\d+)?(px|rem|em)\b/;
+	const nonzeroUnitRegex = /\b(?!0(?:px|rem|em)\b)\d+(?:\.\d+)?(px|rem|em)\b/;
+
+	function extractVarFallbacks(input: string): Array<{ full: string; fallback: string }> {
+		const results: Array<{ full: string; fallback: string }> = [];
+		const startRegex = /var\(\s*--[\w-]+\s*,/g;
+		let match: RegExpExecArray | null;
+		while ((match = startRegex.exec(input)) !== null) {
+			let depth = 1;
+			let pos = match.index + match[0].length;
+			const fbStart = pos;
+			while (pos < input.length && depth > 0) {
+				if (input[pos] === '(') depth++;
+				else if (input[pos] === ')') depth--;
+				pos++;
+			}
+			if (depth === 0) {
+				results.push({
+					full: input.slice(match.index, pos),
+					fallback: input.slice(fbStart, pos - 1).trim()
+				});
+			}
+		}
+		return results;
+	}
+
+	let inSrOnlyBlock = false;
+	let braceDepth = 0;
+	let srOnlyDepth = -1;
 
 	for (let i = 0; i < lines.length; i++) {
 		const rawLine = lines[i].trim();
@@ -49,6 +79,21 @@ function checkCssForHardcodedValues(
 
 		// Ignora comentários CSS
 		if (rawLine.startsWith('/*') || rawLine.startsWith('*') || rawLine.endsWith('*/')) continue;
+
+		if (rawLine.includes('.sr-only') && rawLine.includes('{')) {
+			inSrOnlyBlock = true;
+			srOnlyDepth = braceDepth;
+		}
+		for (const ch of rawLine) {
+			if (ch === '{') braceDepth++;
+			else if (ch === '}') {
+				braceDepth--;
+				if (inSrOnlyBlock && braceDepth <= srOnlyDepth) {
+					inSrOnlyBlock = false;
+					srOnlyDepth = -1;
+				}
+			}
+		}
 
 		// Divide declaração "prop: value;"
 		const colonIndex = rawLine.indexOf(':');
@@ -103,6 +148,50 @@ function checkCssForHardcodedValues(
 					property: prop,
 					value,
 					reason: `Sombra fixa detectada. Use 'var(--shadow-*)' da suíte.`
+				});
+			}
+		}
+
+		// 4. Verificação de Outline / Transform sem unidades literais não-zero
+		if (outlineOrTransformProps.test(prop) && nonzeroUnitRegex.test(value)) {
+			violations.push({
+				file: filePath,
+				line: currentLineNumber,
+				property: prop,
+				value,
+				reason: `Unidade literal detectada em '${prop}'. Use tokens da suíte (var(--border-width), var(--space-*)).`
+			});
+		}
+
+		// 5. Verificação de Dimensões sem unidades literais não-zero (exceto 1px em .sr-only)
+		if (dimensionProps.test(prop) && nonzeroUnitRegex.test(value)) {
+			const isSrOnlyPixel = inSrOnlyBlock && value === '1px';
+			if (!isSrOnlyPixel) {
+				violations.push({
+					file: filePath,
+					line: currentLineNumber,
+					property: prop,
+					value,
+					reason: `Dimensão fixa detectada em '${prop}'. Derive de var(--base), var(--control-height*) ou var(--space-*).`
+				});
+			}
+		}
+
+		// 6. Proibição de fallbacks literais dentro de var(--token, fallback) (incluindo parênteses aninhados)
+		for (const { full, fallback } of extractVarFallbacks(value)) {
+			const isAllowedFallback =
+				fallback.startsWith('var(--') ||
+				fallback === '0' ||
+				fallback === '0px' ||
+				fallback === '100dvh' ||
+				fallback.startsWith('repeat(');
+			if (!isAllowedFallback) {
+				violations.push({
+					file: filePath,
+					line: currentLineNumber,
+					property: prop,
+					value: full,
+					reason: `Fallback literal proibido em '${full}'. Use apenas o token oficial.`
 				});
 			}
 		}
@@ -206,6 +295,11 @@ describe('Invariant Test: Zero Hardcoded Design Values in Library Code', () => {
 			expect(
 				/#[0-9a-fA-F]{3,8}\b/.test(content),
 				`Cor hexadecimal hardcoded encontrada em ${relativePath}`
+			).toBe(false);
+
+			expect(
+				/\brgba?\s*\(/.test(content),
+				`Cor rgb/rgba hardcoded encontrada em ${relativePath} (use tokens de variables.css)`
 			).toBe(false);
 
 			expect(
@@ -322,6 +416,38 @@ describe('Invariant Test: Zero Hardcoded Design Values in Library Code', () => {
 					importantPattern.test(content),
 					`Uso de "!important" proibido encontrado em ${rel}`
 				).toBe(false);
+			} else {
+				// Em variables.css e index.css, !important só é permitido dentro de blocos globais de acessibilidade/low-perf
+				const lines = content.split('\n');
+				let depth = 0;
+				let allowedBlockDepth = -1;
+				for (let idx = 0; idx < lines.length; idx++) {
+					const line = lines[idx];
+					if (
+						allowedBlockDepth === -1 &&
+						(/data-low-perf=['"]true['"]/.test(line) ||
+							/prefers-reduced-motion\s*:\s*reduce/.test(line) ||
+							/prefers-reduced-transparency\s*:\s*reduce/.test(line)) &&
+						line.includes('{')
+					) {
+						allowedBlockDepth = depth;
+					}
+					if (importantPattern.test(line)) {
+						expect(
+							allowedBlockDepth !== -1,
+							`"!important" fora de bloco de acessibilidade/low-perf em ${rel}:${idx + 1}`
+						).toBe(true);
+					}
+					for (const ch of line) {
+						if (ch === '{') depth++;
+						else if (ch === '}') {
+							depth--;
+							if (allowedBlockDepth !== -1 && depth <= allowedBlockDepth) {
+								allowedBlockDepth = -1;
+							}
+						}
+					}
+				}
 			}
 		}
 	});

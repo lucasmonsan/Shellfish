@@ -190,7 +190,7 @@
 		gap: var(--space-sm);
 	}
 	.chip-root.has-avatar .label-content :global(.sf-image) {
-		max-height: calc(100% - 4px);
+		max-height: calc(100% - var(--border-width) * 2);
 		width: auto;
 		aspect-ratio: 1 / 1;
 		flex-shrink: 0;
@@ -294,7 +294,7 @@
 	}
 
 	.remove-button:focus-visible {
-		outline: 1px solid currentColor;
+		outline: var(--border-width) solid currentColor;
 		opacity: 1;
 	}
 

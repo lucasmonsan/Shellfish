@@ -12,8 +12,8 @@ change.
 
 ## Screen reader and content
 
-- Verify labels, descriptions, current state and feedback with a screen reader.
-- Confirm Portuguese and English copy, including aria labels, are accurate.
+- Verify labels, current state and feedback with a screen reader.
+- Confirm Portuguese (`pt-BR`), English (`en-US`) and Spanish (`es`) copy, including aria labels, are accurate.
 - Confirm copied code remains English and matches the visible playground state.
 
 ## Visual behavior
