@@ -341,9 +341,9 @@
 		border: var(--border-width) solid var(--border-color);
 		border-radius: var(--radius-xs);
 		box-shadow: var(--shadow-md);
-		min-width: 180px;
+		min-width: calc(var(--base) * 11.25);
 		max-width: calc(100vw - var(--space-md) * 2);
-		max-height: 240px;
+		max-height: calc(var(--base) * 15);
 		overflow-y: auto;
 		padding: var(--space-xxs);
 		display: flex;

@@ -121,15 +121,15 @@
 	}
 
 	.tabpanel:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 2px;
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
 		border-radius: var(--radius-xs);
 	}
 
 	@keyframes tabpanel-in {
 		from {
 			opacity: 0;
-			transform: translateY(4px);
+			transform: translateY(var(--space-xs));
 		}
 		to {
 			opacity: 1;

@@ -181,7 +181,7 @@
 
 	.popover-panel {
 		position: fixed;
-		z-index: var(--layer-popover, 70);
+		z-index: var(--layer-popover);
 		box-sizing: border-box;
 		border-radius: var(--radius-xs);
 		box-shadow: var(--shadow-lg);
@@ -215,7 +215,7 @@
 	@keyframes popover-in-bottom {
 		from {
 			opacity: 0;
-			transform: translateY(-4px);
+			transform: translateY(calc(var(--space-xs) * -1));
 		}
 		to {
 			opacity: 1;
@@ -226,7 +226,7 @@
 	@keyframes popover-in-bottom-center {
 		from {
 			opacity: 0;
-			transform: translate(-50%, -4px);
+			transform: translate(-50%, calc(var(--space-xs) * -1));
 		}
 		to {
 			opacity: 1;
@@ -237,7 +237,7 @@
 	@keyframes popover-in-top {
 		from {
 			opacity: 0;
-			transform: translateY(4px);
+			transform: translateY(var(--space-xs));
 		}
 		to {
 			opacity: 1;
@@ -248,7 +248,7 @@
 	@keyframes popover-in-top-center {
 		from {
 			opacity: 0;
-			transform: translate(-50%, 4px);
+			transform: translate(-50%, var(--space-xs));
 		}
 		to {
 			opacity: 1;

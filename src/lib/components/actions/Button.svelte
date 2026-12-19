@@ -208,8 +208,8 @@
 	}
 
 	button:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 2px;
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
 	}
 
 	button:active:not(:disabled):not(.loading) {

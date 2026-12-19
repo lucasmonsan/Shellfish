@@ -275,7 +275,7 @@
 	let bioText = $state('');
 	let demoTags = $state(['Monsan', 'Shellfish', 'Svelte5']);
 	let demoFiles = $state<File[]>([]);
-	let demoColor = $state('#b94b38');
+	let demoColor = $state<string>(SHELLFISH_THEME_TOKENS.light.terracotta.base);
 	let demoDate = $state('2026-10-17');
 	let demoTime = $state('14:30');
 	let demoVolume = $state(75);
