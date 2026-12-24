@@ -58,7 +58,7 @@
 	--color-outline: #b94b38;
 
 	/* ==========================================================================
-	   PALETA CROMÁTICA MINERAL MONSAN (10 FAMÍLIAS DE CORES)
+	   PALETA CROMÁTICA MINERAL MONSAN (11 FAMÍLIAS DE CORES)
 	   ========================================================================== */
 	--palette-terracotta: #b94b38;
 	--palette-terracotta-hover: #9c3b2a;
@@ -68,11 +68,18 @@
 	--palette-terracotta-on-solid: #fdfbf7;
 
 	--palette-amber: #c2831b;
-	--palette-amber-hover: #a87114;
+	--palette-amber-hover: #d49425;
 	--palette-amber-subtle: #fef8eb;
 	--palette-amber-border: rgba(194, 131, 27, 0.3);
 	--palette-amber-text: #7a4b08;
 	--palette-amber-on-solid: #1d1817;
+
+	--palette-gold: #8a6d1c;
+	--palette-gold-hover: #735a15;
+	--palette-gold-subtle: #f8f4e6;
+	--palette-gold-border: rgba(138, 109, 28, 0.32);
+	--palette-gold-text: #664f10;
+	--palette-gold-on-solid: #fdfbf7;
 
 	--palette-olive: #5b6e2d;
 	--palette-olive-hover: #4b5b24;
@@ -248,7 +255,7 @@
 	--color-outline: #e8826b;
 
 	/* ==========================================================================
-	   PALETA CROMÁTICA MINERAL MONSAN (10 FAMÍLIAS DE CORES) - DARK THEME
+	   PALETA CROMÁTICA MINERAL MONSAN (11 FAMÍLIAS DE CORES) - DARK THEME
 	   ========================================================================== */
 	--palette-terracotta: #b94b38;
 	--palette-terracotta-hover: #a33f2d;
@@ -264,6 +271,13 @@
 	--palette-amber-text: #f8c575;
 	--palette-amber-on-solid: #1d1817;
 
+	--palette-gold: #c9a23b;
+	--palette-gold-hover: #d8b451;
+	--palette-gold-subtle: #2d2614;
+	--palette-gold-border: rgba(201, 162, 59, 0.35);
+	--palette-gold-text: #e6c76b;
+	--palette-gold-on-solid: #1d1817;
+
 	--palette-olive: #5f762a;
 	--palette-olive-hover: #4e6221;
 	--palette-olive-subtle: #232a13;
@@ -272,35 +286,35 @@
 	--palette-olive-on-solid: #fdfbf7;
 
 	--palette-emerald: #357a5b;
-	--palette-emerald-hover: #3e8e6b;
+	--palette-emerald-hover: #2a654a;
 	--palette-emerald-subtle: #182b22;
 	--palette-emerald-border: rgba(62, 166, 116, 0.35);
 	--palette-emerald-text: #7ed4a7;
 	--palette-emerald-on-solid: #fdfbf7;
 
 	--palette-celadon: #297a82;
-	--palette-celadon-hover: #338e97;
+	--palette-celadon-hover: #20646b;
 	--palette-celadon-subtle: #14282a;
 	--palette-celadon-border: rgba(57, 168, 177, 0.35);
 	--palette-celadon-text: #7ad9e1;
 	--palette-celadon-on-solid: #fdfbf7;
 
 	--palette-cobalt: #3f70a1;
-	--palette-cobalt-hover: #4c82b8;
+	--palette-cobalt-hover: #335d88;
 	--palette-cobalt-subtle: #182533;
 	--palette-cobalt-border: rgba(92, 142, 224, 0.35);
 	--palette-cobalt-text: #8db5f0;
 	--palette-cobalt-on-solid: #fdfbf7;
 
-	--palette-indigo: #5c52b8;
-	--palette-indigo-hover: #6b60cc;
+	--palette-indigo: #6960c9;
+	--palette-indigo-hover: #5950b5;
 	--palette-indigo-subtle: #211d3d;
 	--palette-indigo-border: rgba(138, 127, 232, 0.35);
 	--palette-indigo-text: #aba2f5;
 	--palette-indigo-on-solid: #fdfbf7;
 
-	--palette-plum: #8a3f7e;
-	--palette-plum-hover: #9c4b90;
+	--palette-plum: #9f4d91;
+	--palette-plum-hover: #893f7c;
 	--palette-plum-subtle: #33182f;
 	--palette-plum-border: rgba(199, 109, 184, 0.35);
 	--palette-plum-text: #e094d4;
@@ -313,8 +327,8 @@
 	--palette-crimson-text: #ff7b72;
 	--palette-crimson-on-solid: #fdfbf7;
 
-	--palette-slate: #536270;
-	--palette-slate-hover: #627485;
+	--palette-slate: #5e6f80;
+	--palette-slate-hover: #4f5e6d;
 	--palette-slate-subtle: #1d2328;
 	--palette-slate-border: rgba(118, 134, 148, 0.35);
 	--palette-slate-text: #aab8c4;
@@ -347,6 +361,121 @@
 	--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.28);
 	--shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.36), 0 2px 4px -2px rgba(0, 0, 0, 0.24);
 	--shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.45), 0 4px 8px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   ACENTO CONFIGURÁVEL POR APP (data-accent="<PaletteColorId>")
+   Apenas --color-primary* e --color-outline variam; superfícies, textos
+   neutros e status semânticos permanecem travados.
+   ========================================================================== */
+:root[data-accent='terracotta'],
+:root[data-theme='dark'][data-accent='terracotta'] {
+	--color-primary: var(--palette-terracotta);
+	--color-primary-hover: var(--palette-terracotta-hover);
+	--color-primary-subtle: var(--palette-terracotta-subtle);
+	--color-primary-selected: var(--palette-terracotta-border);
+	--color-primary-contrast: var(--palette-terracotta-on-solid);
+	--color-outline: var(--palette-terracotta-text);
+}
+
+:root[data-accent='amber'],
+:root[data-theme='dark'][data-accent='amber'] {
+	--color-primary: var(--palette-amber);
+	--color-primary-hover: var(--palette-amber-hover);
+	--color-primary-subtle: var(--palette-amber-subtle);
+	--color-primary-selected: var(--palette-amber-border);
+	--color-primary-contrast: var(--palette-amber-on-solid);
+	--color-outline: var(--palette-amber-text);
+}
+
+:root[data-accent='gold'],
+:root[data-theme='dark'][data-accent='gold'] {
+	--color-primary: var(--palette-gold);
+	--color-primary-hover: var(--palette-gold-hover);
+	--color-primary-subtle: var(--palette-gold-subtle);
+	--color-primary-selected: var(--palette-gold-border);
+	--color-primary-contrast: var(--palette-gold-on-solid);
+	--color-outline: var(--palette-gold-text);
+}
+
+:root[data-accent='olive'],
+:root[data-theme='dark'][data-accent='olive'] {
+	--color-primary: var(--palette-olive);
+	--color-primary-hover: var(--palette-olive-hover);
+	--color-primary-subtle: var(--palette-olive-subtle);
+	--color-primary-selected: var(--palette-olive-border);
+	--color-primary-contrast: var(--palette-olive-on-solid);
+	--color-outline: var(--palette-olive-text);
+}
+
+:root[data-accent='emerald'],
+:root[data-theme='dark'][data-accent='emerald'] {
+	--color-primary: var(--palette-emerald);
+	--color-primary-hover: var(--palette-emerald-hover);
+	--color-primary-subtle: var(--palette-emerald-subtle);
+	--color-primary-selected: var(--palette-emerald-border);
+	--color-primary-contrast: var(--palette-emerald-on-solid);
+	--color-outline: var(--palette-emerald-text);
+}
+
+:root[data-accent='celadon'],
+:root[data-theme='dark'][data-accent='celadon'] {
+	--color-primary: var(--palette-celadon);
+	--color-primary-hover: var(--palette-celadon-hover);
+	--color-primary-subtle: var(--palette-celadon-subtle);
+	--color-primary-selected: var(--palette-celadon-border);
+	--color-primary-contrast: var(--palette-celadon-on-solid);
+	--color-outline: var(--palette-celadon-text);
+}
+
+:root[data-accent='cobalt'],
+:root[data-theme='dark'][data-accent='cobalt'] {
+	--color-primary: var(--palette-cobalt);
+	--color-primary-hover: var(--palette-cobalt-hover);
+	--color-primary-subtle: var(--palette-cobalt-subtle);
+	--color-primary-selected: var(--palette-cobalt-border);
+	--color-primary-contrast: var(--palette-cobalt-on-solid);
+	--color-outline: var(--palette-cobalt-text);
+}
+
+:root[data-accent='indigo'],
+:root[data-theme='dark'][data-accent='indigo'] {
+	--color-primary: var(--palette-indigo);
+	--color-primary-hover: var(--palette-indigo-hover);
+	--color-primary-subtle: var(--palette-indigo-subtle);
+	--color-primary-selected: var(--palette-indigo-border);
+	--color-primary-contrast: var(--palette-indigo-on-solid);
+	--color-outline: var(--palette-indigo-text);
+}
+
+:root[data-accent='plum'],
+:root[data-theme='dark'][data-accent='plum'] {
+	--color-primary: var(--palette-plum);
+	--color-primary-hover: var(--palette-plum-hover);
+	--color-primary-subtle: var(--palette-plum-subtle);
+	--color-primary-selected: var(--palette-plum-border);
+	--color-primary-contrast: var(--palette-plum-on-solid);
+	--color-outline: var(--palette-plum-text);
+}
+
+:root[data-accent='crimson'],
+:root[data-theme='dark'][data-accent='crimson'] {
+	--color-primary: var(--palette-crimson);
+	--color-primary-hover: var(--palette-crimson-hover);
+	--color-primary-subtle: var(--palette-crimson-subtle);
+	--color-primary-selected: var(--palette-crimson-border);
+	--color-primary-contrast: var(--palette-crimson-on-solid);
+	--color-outline: var(--palette-crimson-text);
+}
+
+:root[data-accent='slate'],
+:root[data-theme='dark'][data-accent='slate'] {
+	--color-primary: var(--palette-slate);
+	--color-primary-hover: var(--palette-slate-hover);
+	--color-primary-subtle: var(--palette-slate-subtle);
+	--color-primary-selected: var(--palette-slate-border);
+	--color-primary-contrast: var(--palette-slate-on-solid);
+	--color-outline: var(--palette-slate-text);
 }
 
 /* ==========================================================================

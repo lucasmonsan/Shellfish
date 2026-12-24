@@ -12,7 +12,10 @@
 	);
 
 	const PALETTE_HEX_TO_ID = new Map<string, (typeof PALETTE_COLOR_IDS)[number]>(
-		PALETTE_COLOR_IDS.map((id) => [SHELLFISH_THEME_TOKENS.light.palette[id].base.toLowerCase(), id])
+		PALETTE_COLOR_IDS.flatMap((id) => [
+			[SHELLFISH_THEME_TOKENS.light.palette[id].base.toLowerCase(), id] as const,
+			[SHELLFISH_THEME_TOKENS.dark.palette[id].base.toLowerCase(), id] as const
+		])
 	);
 
 	let {
@@ -125,7 +128,13 @@
 				>
 					{#each presets as preset (preset)}
 						{@const isSelected = value?.toLowerCase() === preset.toLowerCase()}
+						{@const paletteId = PALETTE_HEX_TO_ID.get(preset.toLowerCase())}
 						{@const isLight = isLightColor(preset)}
+						{@const checkColor = paletteId
+							? `var(--palette-${paletteId}-on-solid)`
+							: isLight
+								? 'var(--palette-amber-on-solid)'
+								: 'var(--color-on-solid)'}
 						<button
 							type="button"
 							class="palette-swatch"
@@ -138,11 +147,7 @@
 							onclick={() => selectPreset(preset, close)}
 						>
 							{#if isSelected}
-								<span
-									class="swatch-check"
-									style:color={isLight ? 'var(--palette-amber-on-solid)' : 'var(--color-on-solid)'}
-									aria-hidden="true"
-								>
+								<span class="swatch-check" style:color={checkColor} aria-hidden="true">
 									<Check size={12} />
 								</span>
 							{/if}
@@ -339,7 +344,7 @@
 
 	.swatches-grid {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(6, 1fr);
 		gap: var(--space-xs);
 		isolation: isolate;
 	}

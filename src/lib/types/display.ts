@@ -2,6 +2,7 @@ import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type {
 	Variant,
+	PaletteColorId,
 	Size,
 	Space,
 	SpacePadding,
@@ -33,6 +34,8 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 	align?: 'start' | 'center' | 'end' | 'stretch';
 	/** Optional elevation shadow token override ('none' | 'sm' | 'md' | 'lg' | 'border'). */
 	shadow?: Shadow;
+	/** Optional mineral palette color for subtle surface and border highlight. */
+	palette?: PaletteColorId;
 	/** Additional CSS classes. */
 	class?: string;
 }
@@ -45,6 +48,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 	label?: string;
 	/** Visual variant. Default: 'secondary'. */
 	variant?: Variant;
+	/** Optional mineral palette color (subtle/text/border by default; solid when variant='primary'). */
+	palette?: PaletteColorId;
 	/** Badge size preset ('sm' or 'md'). Default: 'md'. */
 	size?: Extract<Size, 'sm' | 'md'>;
 	/** Renders the badge with a 1:1 square aspect ratio. Default: false. */
@@ -125,6 +130,51 @@ export interface ImageProps extends Omit<HTMLAttributes<HTMLElement>, 'onclick'>
 	/** Callback when image loads successfully. */
 	onload?: (event: Event) => void;
 	/** Callback when image fails to load. */
+	onerror?: (event: Event) => void;
+}
+
+/** Preloading hint for the Video display primitive. */
+export type VideoPreload = 'none' | 'metadata' | 'auto';
+
+/** Props for the atomic Video display primitive. */
+export interface VideoProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onerror'> {
+	/** Primary video source URL (e.g. MP4). */
+	src?: string | null;
+	/** Optional WebM video source URL prioritized before primary src. */
+	webmSrc?: string | null;
+	/** Optional poster image URL shown before playback starts. */
+	poster?: string;
+	/** Object-fit behavior. Default: 'cover'. */
+	fit?: ImageFit;
+	/** Aspect ratio preset or CSS aspect-ratio string. Default: '16/9'. */
+	aspectRatio?: ImageAspectRatio;
+	/** Corner radius token. Default: 'xs'. */
+	radius?: Radius;
+	/** Whether to display a border matching Shellfish border tokens. Default: false. */
+	bordered?: boolean;
+	/** Whether playback starts automatically (disabled under prefers-reduced-motion: reduce). Default: false. */
+	autoplay?: boolean;
+	/** Whether playback loops continuously. Default: false. */
+	loop?: boolean;
+	/** Whether audio starts muted. Default: true. */
+	muted?: boolean;
+	/** Inline playback attribute required for iOS Safari. Default: true. */
+	playsinline?: boolean;
+	/** Whether native browser controls are displayed. Default: false. */
+	controls?: boolean;
+	/** Browser preloading strategy ('none' | 'metadata' | 'auto'). Default: 'metadata'. */
+	preload?: VideoPreload;
+	/** Fallback text or snippet rendered when source is absent or fails to load. */
+	fallback?: string | Snippet;
+	/** Accessible label for the video element or fallback container. */
+	ariaLabel?: string;
+	/** Additional CSS classes. */
+	class?: string;
+	/** Additional inline styles. */
+	style?: string;
+	/** Callback invoked when video frame data is loaded. */
+	onloadeddata?: (event: Event) => void;
+	/** Callback invoked when video fails to load. */
 	onerror?: (event: Event) => void;
 }
 

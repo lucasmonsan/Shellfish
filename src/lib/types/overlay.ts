@@ -71,7 +71,7 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'chi
 	closeOnEscape?: boolean;
 	/** Whether clicking on the backdrop closes the modal when it is the topmost overlay. Default: true. */
 	closeOnClickOutside?: boolean;
-	/** Whether the browser/mobile Back button closes the modal without route navigation. Default: true. */
+	/** Whether the browser/mobile Back button closes the modal without route navigation. Default: false. */
 	closeOnBack?: boolean;
 	/** Whether to display the canonical header close 'X' button. Default: true. */
 	showCloseButton?: boolean;
@@ -117,7 +117,7 @@ export interface DrawerProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'ch
 	closeOnEscape?: boolean;
 	/** Whether clicking on the backdrop closes the drawer when it is the topmost overlay. Default: true. */
 	closeOnClickOutside?: boolean;
-	/** Whether the browser/mobile Back button closes the drawer without route navigation. Default: true. */
+	/** Whether the browser/mobile Back button closes the drawer without route navigation. Default: false. */
 	closeOnBack?: boolean;
 	/** Whether to display the canonical header close 'X' button. Default: true. */
 	showCloseButton?: boolean;

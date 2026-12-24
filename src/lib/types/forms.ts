@@ -6,7 +6,7 @@ import type {
 	HTMLSelectAttributes,
 	HTMLTextareaAttributes
 } from 'svelte/elements';
-import type { Size, Space, Variant } from './tokens.js';
+import type { PaletteColorId, Size, Space, Variant } from './tokens.js';
 
 /** Visual variant for the Input primitive. */
 export type InputVariant = 'default' | 'unstyled';
@@ -390,6 +390,9 @@ export interface TextareaProps extends HTMLTextareaAttributes {
 export interface TagProps extends HTMLAttributes<HTMLElement> {
 	/** Visual style variant. Default: 'secondary' */
 	variant?: Variant;
+
+	/** Optional mineral palette color (subtle/text/border by default; solid when selected or variant='primary'). */
+	palette?: PaletteColorId;
 
 	/** Visual size preset ('sm', 'md', 'lg') derived from fluid --base. Default: 'md' */
 	size?: Size;

@@ -118,11 +118,13 @@ describe('Layout Primitives (Section, Row, Column, Grid)', () => {
 		expect(result.body).toContain('floating-banner-close');
 	});
 
-	it('exposes typed SHELLFISH_THEME_TOKENS for light and dark themes and all 10 Monsan mineral families', () => {
+	it('exposes typed SHELLFISH_THEME_TOKENS for light and dark themes and all 11 mineral families including gold', () => {
 		expect(SHELLFISH_THEME_TOKENS.light.bgPrimary).toBe('#fdfbf7');
 		expect(SHELLFISH_THEME_TOKENS.dark.bgPrimary).toBe('#221d1c');
 		expect(SHELLFISH_THEME_TOKENS.light.terracotta.base).toBe('#b94b38');
 		expect(SHELLFISH_THEME_TOKENS.dark.terracotta.text).toBe('#f09a88');
+		expect(SHELLFISH_THEME_TOKENS.light.gold.base).toBe('#8a6d1c');
+		expect(SHELLFISH_THEME_TOKENS.dark.gold.base).toBe('#c9a23b');
 		expect(SHELLFISH_THEME_TOKENS.light.amber.onSolid).toBe('#1d1817');
 		expect(SHELLFISH_THEME_TOKENS.dark.slate.subtle).toBe('#1d2328');
 	});
@@ -210,9 +212,15 @@ describe('Display Primitives (Card, Badge, Divider)', () => {
 			props: { variant: 'primary', shadow: 'md', children }
 		});
 		expect(shadowCard.body).toContain('shadow-md');
+
+		const paletteCard = render(Card, {
+			props: { variant: 'primary', palette: 'gold', children }
+		});
+		expect(paletteCard.body).toContain('has-palette');
+		expect(paletteCard.body).toContain('palette-gold');
 	});
 
-	it('renders Badge with all suite variants and sizes', () => {
+	it('renders Badge with all suite variants, sizes, and optional palette families', () => {
 		const variants = [
 			'primary',
 			'secondary',
@@ -238,6 +246,19 @@ describe('Display Primitives (Card, Badge, Divider)', () => {
 			props: { variant: 'primary', size: 'md', square: true, label: '1' }
 		});
 		expect(squareBadge.body).toContain('square');
+
+		const goldSubtleBadge = render(Badge, {
+			props: { palette: 'gold', label: 'PR' }
+		});
+		expect(goldSubtleBadge.body).toContain('has-palette');
+		expect(goldSubtleBadge.body).toContain('palette-gold');
+
+		const cobaltPrimaryBadge = render(Badge, {
+			props: { variant: 'primary', palette: 'cobalt', label: 'RX' }
+		});
+		expect(cobaltPrimaryBadge.body).toContain('primary');
+		expect(cobaltPrimaryBadge.body).toContain('has-palette');
+		expect(cobaltPrimaryBadge.body).toContain('palette-cobalt');
 	});
 
 	it('renders horizontal <hr> and vertical separator for Divider', () => {

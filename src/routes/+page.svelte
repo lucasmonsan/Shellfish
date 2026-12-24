@@ -14,6 +14,7 @@
 		Image,
 		Marquee,
 		Text,
+		Video,
 		Popover,
 		Modal,
 		Drawer,
@@ -28,6 +29,7 @@
 		Switch,
 		Select,
 		Textarea,
+		Tag,
 		Tags,
 		FileUpload,
 		ColorPicker,
@@ -105,8 +107,18 @@
 		Repeat,
 		RepeatOnce,
 		Shuffle,
+		Dumbbell,
+		Timer,
+		Camera,
+		Calendar,
+		Bookmark,
+		Ruler,
+		Bell,
+		Users,
+		CreditCard,
 		PALETTE_COLOR_IDS,
 		SHELLFISH_THEME_TOKENS,
+		type PaletteColorId,
 		Tabs,
 		TabList,
 		Tab,
@@ -129,6 +141,7 @@
 	const i18n = getI18n();
 
 	let currentTheme = $state<'light' | 'dark'>('light');
+	let currentAccent = $state<PaletteColorId>('terracotta');
 	let manualLoading = $state(false);
 	let showSplashPreview = $state(false);
 	let notificationCount = $state(3);
@@ -146,7 +159,18 @@
 		if (active === 'dark' || active === 'light') {
 			currentTheme = active;
 		}
+		const activeAccent = document.documentElement.dataset.accent as PaletteColorId | undefined;
+		if (activeAccent && PALETTE_COLOR_IDS.includes(activeAccent)) {
+			currentAccent = activeAccent;
+		}
 	});
+
+	function setAccent(accent: PaletteColorId) {
+		currentAccent = accent;
+		if (typeof document !== 'undefined') {
+			document.documentElement.dataset.accent = accent;
+		}
+	}
 
 	function toggleTheme() {
 		const next = currentTheme === 'light' ? 'dark' : 'light';
@@ -231,7 +255,16 @@
 		{ name: 'MusicNotes', component: MusicNotes },
 		{ name: 'Repeat', component: Repeat },
 		{ name: 'RepeatOnce', component: RepeatOnce },
-		{ name: 'Shuffle', component: Shuffle }
+		{ name: 'Shuffle', component: Shuffle },
+		{ name: 'Dumbbell', component: Dumbbell },
+		{ name: 'Timer', component: Timer },
+		{ name: 'Camera', component: Camera },
+		{ name: 'Calendar', component: Calendar },
+		{ name: 'Bookmark', component: Bookmark },
+		{ name: 'Ruler', component: Ruler },
+		{ name: 'Bell', component: Bell },
+		{ name: 'Users', component: Users },
+		{ name: 'CreditCard', component: CreditCard }
 	];
 
 	const SAMPLE_IMAGE =
@@ -547,6 +580,48 @@
 			<Divider spacing="xxs" />
 
 			<Column gap="xs">
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('palette.accent_title')} />
+				<Row gap="xs" wrap>
+					{#each PALETTE_COLOR_IDS as colorId (colorId)}
+						<Tag
+							palette={colorId}
+							selected={currentAccent === colorId}
+							label={i18n.t(`palette.${colorId}`)}
+							onclick={() => setAccent(colorId)}
+						/>
+					{/each}
+				</Row>
+			</Column>
+
+			<Divider spacing="xxs" />
+
+			<Column gap="xs">
+				<Text size="xs" font="mono" color="secondary" text={i18n.t('palette.components_title')} />
+				<Row gap="xs" wrap>
+					<Badge palette="gold">{i18n.t('palette.gold')}</Badge>
+					<Badge variant="primary" palette="gold">{i18n.t('palette.gold')}</Badge>
+					<Badge palette="emerald">{i18n.t('palette.emerald')}</Badge>
+					<Badge palette="cobalt">{i18n.t('palette.cobalt')}</Badge>
+				</Row>
+				<Grid minItemWidth="calc(var(--base) * 11)" gap="sm">
+					<Card variant="primary" palette="gold" padding="sm" gap="xxs">
+						<Text size="xs" weight="semibold" text={i18n.t('palette.gold')} />
+						<Text size="xxs" font="mono" color="secondary" text="palette: gold" />
+					</Card>
+					<Card variant="primary" palette="emerald" padding="sm" gap="xxs">
+						<Text size="xs" weight="semibold" text={i18n.t('palette.emerald')} />
+						<Text size="xxs" font="mono" color="secondary" text="palette: emerald" />
+					</Card>
+					<Card variant="primary" palette="cobalt" padding="sm" gap="xxs">
+						<Text size="xs" weight="semibold" text={i18n.t('palette.cobalt')} />
+						<Text size="xxs" font="mono" color="secondary" text="palette: cobalt" />
+					</Card>
+				</Grid>
+			</Column>
+
+			<Divider spacing="xxs" />
+
+			<Column gap="xs">
 				<Text size="xs" font="mono" color="secondary" text={i18n.t('palette.theme_tokens_title')} />
 				<Row gap="xs" wrap>
 					<Badge size="sm" variant="secondary">{`bgPrimary: ${activeThemeTokens.bgPrimary}`}</Badge>
@@ -767,7 +842,7 @@
 			<Heading level={2} text={i18n.t('catalog.skeleton_title')} />
 			<Row gap="sm" align="center">
 				<Skeleton variant="rect" width="var(--control-height)" height="var(--control-height)" />
-				<Column gap="xs" style="flex: 1;">
+				<Column gap="xs" class="demo-flex-1">
 					<Skeleton variant="text" width="60%" />
 					<Skeleton variant="text" width="90%" />
 				</Column>
@@ -820,8 +895,8 @@
 					text={i18n.t('image.interactive_playground')}
 				/>
 				<Row gap="md" align="center" wrap>
-					<!-- Contained Interactive Preview (Square 180x180 to contrast with 2:1 image) -->
-					<div style="width: 180px; height: 180px; flex-shrink: 0;">
+					<!-- Contained Interactive Preview (Square 1:1 to contrast with 2:1 image) -->
+					<div class="demo-image-preview">
 						<Image
 							src={currentImageSrc}
 							alt={i18n.t('image.sample_alt')}
@@ -831,7 +906,7 @@
 							bordered
 						>
 							{#if imageState === 'error'}
-								<Column align="center" gap="xxs" style="color: var(--color-danger);">
+								<Column align="center" gap="xxs" class="demo-color-danger">
 									<AlertCircle size={28} />
 									<Text
 										size="xs"
@@ -842,7 +917,7 @@
 									/>
 								</Column>
 							{:else}
-								<Column align="center" gap="xxs" style="color: var(--text-secondary);">
+								<Column align="center" gap="xxs" class="demo-color-secondary">
 									<FileText size={28} />
 									<Text
 										size="xs"
@@ -965,7 +1040,7 @@
 							</Image>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="xs" gap="xxs" style="min-width: 160px;">
+							<Card variant="primary" padding="xs" gap="xxs" class="demo-popover-sm">
 								<Button variant="ghost" size="sm" block justify="start" onclick={close}>
 									<User size={14} />
 									<span>{i18n.t('popover.profile_account')}</span>
@@ -997,6 +1072,28 @@
 		</Card>
 
 		<Card gap="sm">
+			<Heading level={2} text={i18n.t('video.title')} />
+			<Grid minItemWidth="calc(var(--base) * 14)" gap="sm">
+				<Card variant="primary" padding="xs" gap="xs">
+					<Video
+						src="data:video/mp4;base64,"
+						poster={SAMPLE_IMAGE}
+						preload="none"
+						controls
+						aspectRatio="16/9"
+						bordered
+						ariaLabel={i18n.t('video.label')}
+					/>
+					<Text size="xxs" font="mono" color="secondary" text="16/9 · poster + controls" />
+				</Card>
+				<Card variant="primary" padding="xs" gap="xs">
+					<Video src={null} aspectRatio="16/9" bordered />
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('image.state_empty')} />
+				</Card>
+			</Grid>
+		</Card>
+
+		<Card gap="sm">
 			<Heading level={2} text={i18n.t('popover.title')} />
 
 			<!-- 1. Interactive Profile Menu Composition (Canonical LEGO) -->
@@ -1021,7 +1118,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 220px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-lg">
 								<Row gap="xs" align="center">
 									<Image size="md" src={SAMPLE_AVATAR} alt="" bordered />
 									<Column gap="none">
@@ -1068,7 +1165,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.align_start')} />
 								<Text
 									as="p"
@@ -1092,7 +1189,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.align_center')} />
 								<Text
 									as="p"
@@ -1116,7 +1213,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.align_end')} />
 								<Text
 									as="p"
@@ -1148,7 +1245,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.placement_auto')} />
 								<Text
 									as="p"
@@ -1172,7 +1269,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.placement_top')} />
 								<Text
 									as="p"
@@ -1196,7 +1293,7 @@
 							</Button>
 						{/snippet}
 						{#snippet children(close)}
-							<Card variant="primary" padding="sm" gap="xs" shadow="md" style="min-width: 200px;">
+							<Card variant="primary" padding="sm" gap="xs" shadow="md" class="demo-popover-md">
 								<Text as="strong" size="xs" text={i18n.t('popover.placement_bottom')} />
 								<Text
 									as="p"
@@ -1314,7 +1411,7 @@
 
 			<!-- 1. Tamanhos e Estados (Input Atômico Puro) -->
 			<Column gap="xs">
-				<Grid minItemWidth={220} gap="sm" style="align-items: center;">
+				<Grid minItemWidth={220} gap="sm" class="demo-align-center">
 					<Input
 						size="sm"
 						placeholder={i18n.t('forms.size_sm')}
@@ -1480,7 +1577,7 @@
 								{i18n.t('forms.submit')}
 							</Button>
 							{#if formSubmitted}
-								<Row gap="xs" align="center" style="color: var(--color-success);">
+								<Row gap="xs" align="center" class="demo-color-success">
 									<CheckCircle size={16} />
 									<Text size="xxs" font="mono" color="success" text={i18n.t('forms.submitted')} />
 								</Row>
@@ -1622,7 +1719,7 @@
 							<FormField
 								label={i18n.t('forms.date_label')}
 								forId="demo-date-picker"
-								style="width: auto;"
+								class="demo-width-auto"
 							>
 								{#snippet control(ctx)}
 									<DatePicker
@@ -1636,7 +1733,7 @@
 							<FormField
 								label={i18n.t('forms.time_label')}
 								forId="demo-time-picker"
-								style="width: auto;"
+								class="demo-width-auto"
 							>
 								{#snippet control(ctx)}
 									<TimePicker
@@ -1712,7 +1809,7 @@
 				text={`${i18n.t('catalog.sortable_title')} & ${i18n.t('catalog.marquee_title')}`}
 			/>
 
-			<Column gap="xs" style="max-width: 420px;">
+			<Column gap="xs" class="demo-sortable-wrap">
 				<Marquee
 					tag="strong"
 					size="sm"
@@ -1727,15 +1824,15 @@
 							<Card variant="secondary" padding="xs" gap="none">
 								<Row gap="xs" align="center" wrap={false} fullWidth>
 									<DragHandle size="sm" />
-									<Column gap="none" style="flex: 1; min-width: 0;">
+									<Column gap="none" class="demo-flex-1 demo-min-w-0">
 										<Marquee tag="strong" size="sm" weight="semibold" block text={track.title} />
-										<Row gap="xxs" align="center" wrap={false} style="min-width: 0;">
+										<Row gap="xxs" align="center" wrap={false} class="demo-min-w-0">
 											<Marquee size="xs" color="secondary" text={track.artist} />
 											<Text
 												size="xxs"
 												font="mono"
 												color="secondary"
-												style="flex-shrink: 0;"
+												class="demo-shrink-0"
 												text={`· ${track.duration}`}
 											/>
 										</Row>
@@ -1838,5 +1935,59 @@
 		background-color: var(--palette-subtle);
 		border: var(--border-width) solid var(--palette-border);
 		color: var(--palette-text);
+	}
+
+	.demo-image-preview {
+		width: calc(var(--base) * 11.25);
+		height: calc(var(--base) * 11.25);
+		flex-shrink: 0;
+	}
+
+	:global(.demo-flex-1) {
+		flex: 1;
+	}
+
+	:global(.demo-min-w-0) {
+		min-width: 0;
+	}
+
+	:global(.demo-shrink-0) {
+		flex-shrink: 0;
+	}
+
+	:global(.demo-align-center) {
+		align-items: center;
+	}
+
+	:global(.demo-width-auto) {
+		width: auto;
+	}
+
+	:global(.demo-color-danger) {
+		color: var(--color-danger);
+	}
+
+	:global(.demo-color-secondary) {
+		color: var(--text-secondary);
+	}
+
+	:global(.demo-color-success) {
+		color: var(--color-success);
+	}
+
+	:global(.demo-popover-sm) {
+		min-width: calc(var(--base) * 10);
+	}
+
+	:global(.demo-popover-md) {
+		min-width: calc(var(--base) * 12.5);
+	}
+
+	:global(.demo-popover-lg) {
+		min-width: calc(var(--base) * 13.75);
+	}
+
+	:global(.demo-sortable-wrap) {
+		max-width: calc(var(--base) * 26.25);
 	}
 </style>

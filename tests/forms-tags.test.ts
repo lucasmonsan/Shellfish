@@ -93,6 +93,29 @@ describe('Tag & Multi-Tag Form Primitives (Tag, Tags, Chip, TagInput)', () => {
 			expect(blockTag.body).toContain('block');
 			expect(blockTag.body).toContain('remove-button');
 		});
+
+		it('supports optional palette family on default and selected tags', () => {
+			const subtleTag = render(Tag, {
+				props: {
+					label: 'Goldenrod',
+					palette: 'gold'
+				}
+			});
+			expect(subtleTag.body).toContain('has-palette');
+			expect(subtleTag.body).toContain('palette-gold');
+
+			const selectedTag = render(Tag, {
+				props: {
+					label: 'Goldenrod',
+					palette: 'gold',
+					selected: true
+				}
+			});
+			expect(selectedTag.body).toContain('has-palette');
+			expect(selectedTag.body).toContain('palette-gold');
+			expect(selectedTag.body).toContain('selected');
+			expect(selectedTag.body).toContain('aria-pressed="true"');
+		});
 	});
 
 	describe('Tags (and TagInput alias)', () => {

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PopoverProps, PopoverAriaProps } from '$lib/types/overlay.js';
 	import { overlayStack } from '$lib/utils/overlay.svelte.js';
+	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
 	let {
 		open = $bindable(false),
@@ -9,7 +10,7 @@
 		offset = 4,
 		disabled = false,
 		block = false,
-		ariaLabel = 'Popover',
+		ariaLabel,
 		trigger,
 		children,
 		content,
@@ -18,6 +19,9 @@
 		style = '',
 		...restProps
 	}: PopoverProps = $props();
+
+	const i18n = getI18n();
+	let resolvedAriaLabel = $derived(ariaLabel ?? i18n.t('popover.title'));
 
 	let rootEl = $state<HTMLDivElement>();
 	let panelEl = $state<HTMLDivElement>();
@@ -145,7 +149,7 @@
 			bind:this={panelEl}
 			id={panelId}
 			role="region"
-			aria-label={ariaLabel}
+			aria-label={resolvedAriaLabel}
 			tabindex="-1"
 			style={panelStyle}
 			data-floating-positioned="true"
