@@ -60,10 +60,11 @@ export type TextAlign = 'start' | 'center' | 'end' | 'justify' | 'inherit';
 /** CSS text-transform options. */
 export type TextTransform = 'none' | 'uppercase' | 'lowercase' | 'capitalize';
 
-/** Identificador das 10 famílias de cores minerais da paleta Monsan. */
+/** Identificador das 11 famílias de cores minerais da paleta Monsan. */
 export type PaletteColorId =
 	| 'terracotta'
 	| 'amber'
+	| 'gold'
 	| 'olive'
 	| 'emerald'
 	| 'celadon'
@@ -73,10 +74,11 @@ export type PaletteColorId =
 	| 'crimson'
 	| 'slate';
 
-/** Canonical ordered list of the 10 mineral palette family IDs. */
+/** Canonical ordered list of the 11 mineral palette family IDs. */
 export const PALETTE_COLOR_IDS: readonly PaletteColorId[] = [
 	'terracotta',
 	'amber',
+	'gold',
 	'olive',
 	'emerald',
 	'celadon',
@@ -122,10 +124,17 @@ const LIGHT_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 	},
 	amber: {
 		base: '#c2831b',
-		hover: '#a87114',
+		hover: '#d49425',
 		subtle: '#fef8eb',
 		text: '#7a4b08',
 		onSolid: '#1d1817'
+	},
+	gold: {
+		base: '#8a6d1c',
+		hover: '#735a15',
+		subtle: '#f8f4e6',
+		text: '#664f10',
+		onSolid: '#fdfbf7'
 	},
 	olive: {
 		base: '#5b6e2d',
@@ -200,6 +209,13 @@ const DARK_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 		text: '#f8c575',
 		onSolid: '#1d1817'
 	},
+	gold: {
+		base: '#c9a23b',
+		hover: '#d8b451',
+		subtle: '#2d2614',
+		text: '#e6c76b',
+		onSolid: '#1d1817'
+	},
 	olive: {
 		base: '#5f762a',
 		hover: '#4e6221',
@@ -209,35 +225,35 @@ const DARK_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 	},
 	emerald: {
 		base: '#357a5b',
-		hover: '#3e8e6b',
+		hover: '#2a654a',
 		subtle: '#182b22',
 		text: '#7ed4a7',
 		onSolid: '#fdfbf7'
 	},
 	celadon: {
 		base: '#297a82',
-		hover: '#338e97',
+		hover: '#20646b',
 		subtle: '#14282a',
 		text: '#7ad9e1',
 		onSolid: '#fdfbf7'
 	},
 	cobalt: {
 		base: '#3f70a1',
-		hover: '#4c82b8',
+		hover: '#335d88',
 		subtle: '#182533',
 		text: '#8db5f0',
 		onSolid: '#fdfbf7'
 	},
 	indigo: {
-		base: '#5c52b8',
-		hover: '#6b60cc',
+		base: '#6960c9',
+		hover: '#5950b5',
 		subtle: '#211d3d',
 		text: '#aba2f5',
 		onSolid: '#fdfbf7'
 	},
 	plum: {
-		base: '#8a3f7e',
-		hover: '#9c4b90',
+		base: '#9f4d91',
+		hover: '#893f7c',
 		subtle: '#33182f',
 		text: '#e094d4',
 		onSolid: '#fdfbf7'
@@ -250,8 +266,8 @@ const DARK_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 		onSolid: '#fdfbf7'
 	},
 	slate: {
-		base: '#536270',
-		hover: '#627485',
+		base: '#5e6f80',
+		hover: '#4f5e6d',
 		subtle: '#1d2328',
 		text: '#aab8c4',
 		onSolid: '#fdfbf7'

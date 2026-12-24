@@ -156,7 +156,7 @@
 	}
 
 	.switch-root.checked .thumb {
-		background-color: var(--color-on-solid);
+		background-color: var(--color-primary-contrast);
 	}
 
 	.switch-root.invalid .track {
@@ -171,6 +171,10 @@
 	.switch-root.invalid.checked .track {
 		background-color: var(--color-danger);
 		border-color: var(--border-color);
+	}
+
+	.switch-root.invalid.checked .thumb {
+		background-color: var(--color-on-solid);
 	}
 
 	.label-text {

@@ -107,7 +107,7 @@
 		border: var(--border-width) solid var(--border-color);
 		border-radius: var(--radius-xs);
 		background-color: var(--bg-primary);
-		color: var(--color-on-solid);
+		color: var(--color-primary-contrast);
 		flex-shrink: 0;
 		transition:
 			background-color 0.15s ease,
@@ -179,6 +179,7 @@
 	.checkbox-root.invalid.checked .indicator,
 	.checkbox-root.invalid.indeterminate .indicator {
 		background-color: var(--color-danger);
+		color: var(--color-on-solid);
 		border-color: var(--border-color);
 	}
 

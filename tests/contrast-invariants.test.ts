@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PALETTE_COLOR_IDS, type PaletteColorId } from '$lib/types/tokens.js';
 
 export interface RgbaColor {
 	r: number;
@@ -35,6 +36,33 @@ export function extractThemeTokens(cssContent: string): { light: TokenMap; dark:
 	const dark = { ...light, ...darkOverrides };
 
 	return { light, dark };
+}
+
+/**
+ * Extrai os overrides de `:root[data-accent='<family>']` (e `:root[data-theme='dark'][data-accent='<family>']`)
+ * do variables.css e aplica sobre o mapa de tokens do tema informado.
+ */
+export function extractAccentOverrides(cssContent: string): Record<PaletteColorId, TokenMap> {
+	const overrides = {} as Record<PaletteColorId, TokenMap>;
+
+	for (const family of PALETTE_COLOR_IDS) {
+		const blockRegex = new RegExp(
+			`:root\\[data-accent=['"]${family}['"]\\](?:,\\s*:root\\[data-theme=['"]dark['"]\\]\\[data-accent=['"]${family}['"]\\])?\\s*\\{([\\s\\S]*?)\\n\\}`
+		);
+		const match = cssContent.match(blockRegex);
+		const tokens: TokenMap = {};
+		if (match) {
+			for (const line of match[1].split('\n')) {
+				const tokenMatch = line.match(/^\s*(--[\w-]+)\s*:\s*([^;]+);/);
+				if (tokenMatch) {
+					tokens[tokenMatch[1]] = tokenMatch[2].trim();
+				}
+			}
+		}
+		overrides[family] = tokens;
+	}
+
+	return overrides;
 }
 
 /**
@@ -212,7 +240,7 @@ describe('Invariant Test: Universal WCAG 2.1 Color Contrast Matrix (Hard Fail)',
 			context: 'Texto sobre botão/badge Primary AA'
 		},
 		{
-			fg: '--color-on-solid',
+			fg: '--color-primary-contrast',
 			bg: '--color-primary-hover',
 			minRatio: 4.5,
 			context: 'Texto sobre botão Primary Hover AA'
@@ -288,32 +316,92 @@ describe('Invariant Test: Universal WCAG 2.1 Color Contrast Matrix (Hard Fail)',
 		}
 	];
 
-	const paletteFamilies = [
-		'terracotta',
-		'amber',
-		'olive',
-		'emerald',
-		'celadon',
-		'cobalt',
-		'indigo',
-		'plum',
-		'crimson',
-		'slate'
+	const paletteFamilies = PALETTE_COLOR_IDS;
+	const accentOverrides = extractAccentOverrides(cssContent);
+
+	const paletteSolidPairs: ContrastPairSpec[] = paletteFamilies.flatMap((family) => [
+		{
+			fg: `--palette-${family}-on-solid`,
+			bg: `--palette-${family}`,
+			minRatio: 4.5,
+			context: `Texto sobre fundo sólido da paleta ${family} (WCAG AA >= 4.5:1)`
+		},
+		{
+			fg: `--palette-${family}-on-solid`,
+			bg: `--palette-${family}-hover`,
+			minRatio: 4.5,
+			context: `Texto sobre fundo sólido hover da paleta ${family} (WCAG AA >= 4.5:1)`
+		},
+		{
+			fg: `--palette-${family}`,
+			bg: '--bg-primary',
+			minRatio: 3.0,
+			context: `Sólido da paleta ${family} sobre fundo primário (WCAG 1.4.11 >= 3.0:1)`
+		}
+	]);
+
+	const paletteTextPairs: ContrastPairSpec[] = paletteFamilies.flatMap((family) => [
+		{
+			fg: `--palette-${family}-text`,
+			bg: '--bg-primary',
+			minRatio: 4.5,
+			context: `Texto de sotaque da paleta ${family} sobre fundo primário (WCAG AA >= 4.5:1)`
+		},
+		{
+			fg: `--palette-${family}-text`,
+			bg: `--palette-${family}-subtle`,
+			minRatio: 4.5,
+			context: `Texto de sotaque da paleta ${family} sobre superfície subtle (WCAG AA >= 4.5:1)`
+		},
+		{
+			fg: '--text-primary',
+			bg: `--palette-${family}-subtle`,
+			minRatio: 7.0,
+			context: `Texto primário sobre superfície subtle da paleta ${family} (WCAG AAA >= 7.0:1)`
+		}
+	]);
+
+	const accentPairs: ContrastPairSpec[] = [
+		{
+			fg: '--color-primary',
+			bg: '--bg-primary',
+			minRatio: 3.0,
+			context: 'data-accent --color-primary sobre --bg-primary (WCAG 1.4.11 >= 3.0:1)'
+		},
+		{
+			fg: '--color-primary-contrast',
+			bg: '--color-primary',
+			minRatio: 4.5,
+			context: 'data-accent --color-primary-contrast sobre --color-primary (WCAG AA >= 4.5:1)'
+		},
+		{
+			fg: '--color-primary-contrast',
+			bg: '--color-primary-hover',
+			minRatio: 4.5,
+			context: 'data-accent --color-primary-contrast sobre --color-primary-hover (WCAG AA >= 4.5:1)'
+		},
+		{
+			fg: '--color-outline',
+			bg: '--bg-primary',
+			minRatio: 4.5,
+			context: 'data-accent --color-outline sobre --bg-primary (WCAG AA >= 4.5:1)'
+		}
+	];
+
+	const lockedTokens = [
+		'--bg-primary',
+		'--bg-secondary',
+		'--bg-elevated',
+		'--text-primary',
+		'--text-secondary',
+		'--text-muted',
+		'--border-color',
+		'--color-success',
+		'--color-warning',
+		'--color-danger',
+		'--color-error',
+		'--color-info'
 	] as const;
-
-	const paletteSolidPairs: ContrastPairSpec[] = paletteFamilies.map((family) => ({
-		fg: `--palette-${family}-on-solid`,
-		bg: `--palette-${family}`,
-		minRatio: 4.5,
-		context: `Texto sobre fundo sólido da paleta ${family} (WCAG AA >= 4.5:1)`
-	}));
-
-	const paletteTextPairs: ContrastPairSpec[] = paletteFamilies.map((family) => ({
-		fg: `--palette-${family}-text`,
-		bg: '--bg-primary',
-		minRatio: 4.5,
-		context: `Texto de sotaque da paleta ${family} sobre fundo primário (WCAG AA >= 4.5:1)`
-	}));
 
 	describe('Light Theme (:root)', () => {
 		it('enforces WCAG AAA/AA on all typography and surface combinations', () => {
@@ -328,12 +416,41 @@ describe('Invariant Test: Universal WCAG 2.1 Color Contrast Matrix (Hard Fail)',
 			assertContrastMatrix('Light', light, semanticAccentPairs);
 		});
 
-		it('enforces WCAG AA (>= 4.5:1) on all 10 Monsan palette solid backgrounds', () => {
+		it('enforces WCAG AA (>= 4.5:1) and 1.4.11 (>= 3.0:1) on all 11 palette solid backgrounds', () => {
 			assertContrastMatrix('Light', light, paletteSolidPairs);
 		});
 
-		it('enforces WCAG AA (>= 4.5:1) on all 10 Monsan palette text accents on primary background', () => {
+		it('enforces WCAG AA/AAA on all 11 palette text accents and subtle surfaces', () => {
 			assertContrastMatrix('Light', light, paletteTextPairs);
+		});
+
+		it('enforces WCAG AA/1.4.11 and keeps neutral/semantic tokens locked across all 11 data-accent families', () => {
+			for (const family of paletteFamilies) {
+				const overrides = accentOverrides[family];
+				expect(
+					Object.keys(overrides),
+					`Bloco [data-accent='${family}'] ausente em variables.css`
+				).toEqual(
+					expect.arrayContaining([
+						'--color-primary',
+						'--color-primary-hover',
+						'--color-primary-subtle',
+						'--color-primary-selected',
+						'--color-primary-contrast',
+						'--color-outline'
+					])
+				);
+
+				for (const locked of lockedTokens) {
+					expect(
+						overrides[locked],
+						`[data-accent='${family}'] não pode sobrescrever token travado '${locked}'`
+					).toBeUndefined();
+				}
+
+				const accentedTokens = { ...light, ...overrides };
+				assertContrastMatrix('Light', accentedTokens, accentPairs);
+			}
 		});
 	});
 
@@ -350,12 +467,20 @@ describe('Invariant Test: Universal WCAG 2.1 Color Contrast Matrix (Hard Fail)',
 			assertContrastMatrix('Dark', dark, semanticAccentPairs);
 		});
 
-		it('enforces WCAG AA (>= 4.5:1) on all 10 Monsan palette solid backgrounds', () => {
+		it('enforces WCAG AA (>= 4.5:1) and 1.4.11 (>= 3.0:1) on all 11 palette solid backgrounds', () => {
 			assertContrastMatrix('Dark', dark, paletteSolidPairs);
 		});
 
-		it('enforces WCAG AA (>= 4.5:1) on all 10 Monsan palette text accents on primary background', () => {
+		it('enforces WCAG AA/AAA on all 11 palette text accents and subtle surfaces', () => {
 			assertContrastMatrix('Dark', dark, paletteTextPairs);
+		});
+
+		it('enforces WCAG AA/1.4.11 and keeps neutral/semantic tokens locked across all 11 data-accent families', () => {
+			for (const family of paletteFamilies) {
+				const overrides = accentOverrides[family];
+				const accentedTokens = { ...dark, ...overrides };
+				assertContrastMatrix('Dark', accentedTokens, accentPairs);
+			}
 		});
 	});
 });

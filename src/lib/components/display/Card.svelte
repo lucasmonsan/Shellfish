@@ -9,6 +9,7 @@
 		gap = 'sm',
 		align = 'stretch',
 		shadow,
+		palette,
 		class: className = '',
 		style = '',
 		...restProps
@@ -18,7 +19,10 @@
 </script>
 
 <article
-	class="{variant} align-{align} {shadow ? `shadow-${shadow}` : ''} {className}"
+	class="{variant} align-{align} {shadow ? `shadow-${shadow}` : ''} {palette
+		? `palette-${palette}`
+		: ''} {className}"
+	class:has-palette={Boolean(palette)}
 	style="--card-pad: {resolvedPadding.css}; --card-gap: var(--space-{gap}); {style}"
 	{...restProps}
 >
@@ -57,6 +61,67 @@
 
 	.outlined {
 		background-color: transparent;
+	}
+
+	.palette-terracotta {
+		--card-palette-subtle: var(--palette-terracotta-subtle);
+		--card-palette-border: var(--palette-terracotta-border);
+	}
+
+	.palette-amber {
+		--card-palette-subtle: var(--palette-amber-subtle);
+		--card-palette-border: var(--palette-amber-border);
+	}
+
+	.palette-gold {
+		--card-palette-subtle: var(--palette-gold-subtle);
+		--card-palette-border: var(--palette-gold-border);
+	}
+
+	.palette-olive {
+		--card-palette-subtle: var(--palette-olive-subtle);
+		--card-palette-border: var(--palette-olive-border);
+	}
+
+	.palette-emerald {
+		--card-palette-subtle: var(--palette-emerald-subtle);
+		--card-palette-border: var(--palette-emerald-border);
+	}
+
+	.palette-celadon {
+		--card-palette-subtle: var(--palette-celadon-subtle);
+		--card-palette-border: var(--palette-celadon-border);
+	}
+
+	.palette-cobalt {
+		--card-palette-subtle: var(--palette-cobalt-subtle);
+		--card-palette-border: var(--palette-cobalt-border);
+	}
+
+	.palette-indigo {
+		--card-palette-subtle: var(--palette-indigo-subtle);
+		--card-palette-border: var(--palette-indigo-border);
+	}
+
+	.palette-plum {
+		--card-palette-subtle: var(--palette-plum-subtle);
+		--card-palette-border: var(--palette-plum-border);
+	}
+
+	.palette-crimson {
+		--card-palette-subtle: var(--palette-crimson-subtle);
+		--card-palette-border: var(--palette-crimson-border);
+	}
+
+	.palette-slate {
+		--card-palette-subtle: var(--palette-slate-subtle);
+		--card-palette-border: var(--palette-slate-border);
+	}
+
+	.has-palette {
+		background-color: var(--card-palette-subtle);
+		border-color: var(--card-palette-border);
+		color: var(--text-primary);
 	}
 
 	.shadow-none {

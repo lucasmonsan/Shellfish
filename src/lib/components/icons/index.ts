@@ -65,6 +65,15 @@ import MusicNotes from './MusicNotes.svelte';
 import Repeat from './Repeat.svelte';
 import RepeatOnce from './RepeatOnce.svelte';
 import Shuffle from './Shuffle.svelte';
+import Dumbbell from './Dumbbell.svelte';
+import Timer from './Timer.svelte';
+import Camera from './Camera.svelte';
+import Calendar from './Calendar.svelte';
+import Bookmark from './Bookmark.svelte';
+import Ruler from './Ruler.svelte';
+import Bell from './Bell.svelte';
+import Users from './Users.svelte';
+import CreditCard from './CreditCard.svelte';
 
 export {
 	Sun,
@@ -203,7 +212,25 @@ export {
 	RepeatOnce as Repeat1,
 	RepeatOnce as Repeat1Icon,
 	Shuffle,
-	Shuffle as ShuffleIcon
+	Shuffle as ShuffleIcon,
+	Dumbbell,
+	Dumbbell as DumbbellIcon,
+	Timer,
+	Timer as TimerIcon,
+	Camera,
+	Camera as CameraIcon,
+	Calendar,
+	Calendar as CalendarIcon,
+	Bookmark,
+	Bookmark as BookmarkIcon,
+	Ruler,
+	Ruler as RulerIcon,
+	Bell,
+	Bell as BellIcon,
+	Users,
+	Users as UsersIcon,
+	CreditCard,
+	CreditCard as CreditCardIcon
 };
 
 // Re-export Spinner for convenience when importing with icons
