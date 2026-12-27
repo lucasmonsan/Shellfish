@@ -63,5 +63,20 @@ describe('Modal & Performance Tokens', () => {
 		expect(source).toContain("scrollIntoView({ block: 'nearest', inline: 'nearest' })");
 		expect(source).toContain("vv?.removeEventListener('resize'");
 		expect(source).toContain("vv?.removeEventListener('scroll'");
+		expect(source).toContain(
+			'max-height: calc(var(--modal-vv-height, 100dvh) - var(--space-2xl) * 2);'
+		);
+		expect(source).toContain('.modal-dialog.fixed-height:not(.full)');
+
+		const fixedResult = render(Modal, {
+			props: {
+				title: 'Lista filtrável',
+				fixedHeight: true,
+				scrollable: true,
+				children: childrenSnippet
+			}
+		});
+		expect(fixedResult.body).toContain('fixed-height');
+		expect(fixedResult.body).toContain('scrollable');
 	});
 });

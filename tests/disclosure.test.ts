@@ -52,4 +52,21 @@ describe('Disclosure', () => {
 		expect(body).toContain('disabled');
 		expect(body).toContain('is-disabled');
 	});
+
+	it('renders bottom divider by default and omits it when divider is false', () => {
+		const withDivider = render(Disclosure, {
+			props: {
+				title: 'Com divisor'
+			}
+		});
+		expect(withDivider.body).toContain('has-divider');
+
+		const withoutDivider = render(Disclosure, {
+			props: {
+				title: 'Sem divisor',
+				divider: false
+			}
+		});
+		expect(withoutDivider.body).not.toContain('has-divider');
+	});
 });

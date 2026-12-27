@@ -76,6 +76,10 @@ describe('Public API Contract Snapshot Invariant', () => {
 			// Icons & Tokens
 			'Share',
 			'ShareIcon',
+			'Import',
+			'ImportIcon',
+			'Export',
+			'ExportIcon',
 			'Play',
 			'PlayIcon',
 			'Pause',

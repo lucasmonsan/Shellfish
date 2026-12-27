@@ -106,10 +106,6 @@
 		outline-offset: var(--space-xxs);
 	}
 
-	.sortable-item.disabled {
-		opacity: 0.5;
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.sortable-item {
 			transition: none;

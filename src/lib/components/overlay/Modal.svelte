@@ -11,6 +11,7 @@
 		open = $bindable(false),
 		size = 'md',
 		scrollable = false,
+		fixedHeight = false,
 		title,
 		ariaLabel,
 		closeOnEscape = true,
@@ -249,6 +250,7 @@
 	bind:this={dialogEl}
 	id={modalId}
 	class="modal-dialog {size} {className}"
+	class:fixed-height={fixedHeight}
 	class:is-closing={isClosing}
 	class:closing={isClosing}
 	class:is-keyboard-open={isKeyboardOpen}
@@ -319,7 +321,11 @@
 		box-shadow: var(--shadow-lg);
 		box-sizing: border-box;
 		overflow: visible;
-		max-height: calc(var(--modal-vv-height, 100dvh) - var(--space-xl) * 2);
+		max-height: calc(var(--modal-vv-height, 100dvh) - var(--space-2xl) * 2);
+	}
+
+	.modal-dialog.fixed-height:not(.full) {
+		height: calc(var(--modal-vv-height, 100dvh) - var(--space-2xl) * 2);
 	}
 
 	.modal-dialog::backdrop {
