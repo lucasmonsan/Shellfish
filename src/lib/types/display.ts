@@ -350,3 +350,23 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
 	/** Additional inline styles. */
 	style?: string;
 }
+
+/** Props for the accessible collapsible Disclosure primitive. */
+export interface DisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ontoggle'> {
+	/** Optional plain-text trigger title when summary snippet is omitted. */
+	title?: string;
+	/** Optional custom trigger content snippet. */
+	summary?: Snippet;
+	/** Optional compact badge text rendered beside the title. */
+	badge?: string;
+	/** Two-way bindable expanded state. Default: false. */
+	open?: boolean;
+	/** Disables toggling. Default: false. */
+	disabled?: boolean;
+	/** Collapsible content snippet. */
+	children?: Snippet;
+	/** Callback invoked whenever the expanded state toggles. */
+	ontoggle?: (open: boolean) => void;
+	/** Additional CSS classes. */
+	class?: string;
+}
