@@ -363,6 +363,8 @@ export interface DisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
 	open?: boolean;
 	/** Disables toggling. Default: false. */
 	disabled?: boolean;
+	/** Renders the subtle bottom divider border under the disclosure. Default: true. */
+	divider?: boolean;
 	/** Collapsible content snippet. */
 	children?: Snippet;
 	/** Callback invoked whenever the expanded state toggles. */

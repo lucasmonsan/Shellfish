@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'svelte/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import { DragHandle, createSortableList } from '$lib/index.js';
 import SortableTestFixture from './SortableTestFixture.svelte';
 
@@ -292,5 +294,13 @@ describe('DragHandle & Vertical SortableList System', () => {
 		} finally {
 			vi.unstubAllGlobals();
 		}
+	});
+
+	it('keeps SortableItem card at full opacity when disabled so only DragHandle dims', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/layout/SortableItem.svelte'),
+			'utf8'
+		);
+		expect(source).not.toMatch(/\.sortable-item\.disabled\s*\{[^}]*opacity:/);
 	});
 });

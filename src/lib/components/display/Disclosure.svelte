@@ -9,6 +9,7 @@
 		badge,
 		open = $bindable(false),
 		disabled = false,
+		divider = true,
 		children,
 		ontoggle,
 		class: className = '',
@@ -28,6 +29,7 @@
 
 <div
 	class="disclosure {className}"
+	class:has-divider={divider}
 	class:is-open={open}
 	class:is-disabled={disabled}
 	{...restProps}
@@ -69,6 +71,9 @@
 		flex-direction: column;
 		width: 100%;
 		box-sizing: border-box;
+	}
+
+	.disclosure.has-divider {
 		border-bottom: var(--border-width) solid var(--border-subtle);
 	}
 

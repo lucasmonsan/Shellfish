@@ -31,6 +31,8 @@ import RotateCw from './RotateCw.svelte';
 import Save from './Save.svelte';
 import Download from './Download.svelte';
 import Upload from './Upload.svelte';
+import Import from './Import.svelte';
+import Export from './Export.svelte';
 import ListBullets from './ListBullets.svelte';
 import BarChart from './BarChart.svelte';
 import DotsSixVertical from './DotsSixVertical.svelte';
@@ -205,6 +207,10 @@ export {
 	Download as DownloadIcon,
 	Upload,
 	Upload as UploadIcon,
+	Import,
+	Import as ImportIcon,
+	Export,
+	Export as ExportIcon,
 	ListBullets,
 	ListBullets as ListBulletsIcon,
 	BarChart,

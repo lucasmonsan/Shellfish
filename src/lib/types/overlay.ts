@@ -63,6 +63,8 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDialogElement>, 'chi
 	size?: ModalSize;
 	/** Whether the modal body has explicit vertical scroll overflow. Default: false (overflow: visible allows floating dropdowns). */
 	scrollable?: boolean;
+	/** Locks modal height to the maximum available height to avoid resizing with dynamic/filtered content. Default: false. */
+	fixedHeight?: boolean;
 	/** Accessible title rendered in the dialog header. */
 	title?: string;
 	/** Accessible fallback label for screen readers when title is omitted. */
