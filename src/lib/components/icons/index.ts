@@ -74,6 +74,70 @@ import Ruler from './Ruler.svelte';
 import Bell from './Bell.svelte';
 import Users from './Users.svelte';
 import CreditCard from './CreditCard.svelte';
+import Activity from './Activity.svelte';
+import Apple from './Apple.svelte';
+import ArrowLeft from './ArrowLeft.svelte';
+import Axe from './Axe.svelte';
+import Biohazard from './Biohazard.svelte';
+import BookOpen from './BookOpen.svelte';
+import BookmarkCheck from './BookmarkCheck.svelte';
+import Brain from './Brain.svelte';
+import Bug from './Bug.svelte';
+import Castle from './Castle.svelte';
+import Clock from './Clock.svelte';
+import Coins from './Coins.svelte';
+import Compass from './Compass.svelte';
+import Cpu from './Cpu.svelte';
+import Crosshair from './Crosshair.svelte';
+import DoorOpen from './DoorOpen.svelte';
+import Feather from './Feather.svelte';
+import Flame from './Flame.svelte';
+import FlaskConical from './FlaskConical.svelte';
+import Footprints from './Footprints.svelte';
+import Frown from './Frown.svelte';
+import Gem from './Gem.svelte';
+import Ghost from './Ghost.svelte';
+import GitCommit from './GitCommit.svelte';
+import HardDrive from './HardDrive.svelte';
+import Heart from './Heart.svelte';
+import HeartCrack from './HeartCrack.svelte';
+import Home from './Home.svelte';
+import Info from './Info.svelte';
+import Key from './Key.svelte';
+import Layers from './Layers.svelte';
+import LayoutGrid from './LayoutGrid.svelte';
+import Leaf from './Leaf.svelte';
+import Monitor from './Monitor.svelte';
+import Mountain from './Mountain.svelte';
+import Package from './Package.svelte';
+import Pill from './Pill.svelte';
+import Radiation from './Radiation.svelte';
+import Broadcast from './Broadcast.svelte';
+import Redo2 from './Redo2.svelte';
+import RefreshCw from './RefreshCw.svelte';
+import RotateCcw from './RotateCcw.svelte';
+import Rows3 from './Rows3.svelte';
+import Scroll from './Scroll.svelte';
+import Shield from './Shield.svelte';
+import ShieldAlert from './ShieldAlert.svelte';
+import ShieldCheck from './ShieldCheck.svelte';
+import Shirt from './Shirt.svelte';
+import Skull from './Skull.svelte';
+import Sliders from './Sliders.svelte';
+import Smile from './Smile.svelte';
+import Snowflake from './Snowflake.svelte';
+import Sparkle from './Sparkle.svelte';
+import Sword from './Sword.svelte';
+import Target from './Target.svelte';
+import Thermometer from './Thermometer.svelte';
+import Type from './Type.svelte';
+import Undo2 from './Undo2.svelte';
+import UtensilsCrossed from './UtensilsCrossed.svelte';
+import Weight from './Weight.svelte';
+import Wind from './Wind.svelte';
+import Workflow from './Workflow.svelte';
+import ZoomIn from './ZoomIn.svelte';
+import ZoomOut from './ZoomOut.svelte';
 
 export {
 	Sun,
@@ -230,7 +294,136 @@ export {
 	Users,
 	Users as UsersIcon,
 	CreditCard,
-	CreditCard as CreditCardIcon
+	CreditCard as CreditCardIcon,
+	Activity,
+	Activity as ActivityIcon,
+	Apple,
+	Apple as AppleIcon,
+	ArrowLeft,
+	ArrowLeft as ArrowLeftIcon,
+	Axe,
+	Axe as AxeIcon,
+	Biohazard,
+	Biohazard as BiohazardIcon,
+	BookOpen,
+	BookOpen as BookOpenIcon,
+	BookmarkCheck,
+	BookmarkCheck as BookmarkCheckIcon,
+	Brain,
+	Brain as BrainIcon,
+	Bug,
+	Bug as BugIcon,
+	Castle,
+	Castle as CastleIcon,
+	Clock,
+	Clock as ClockIcon,
+	Coins,
+	Coins as CoinsIcon,
+	Compass,
+	Compass as CompassIcon,
+	Cpu,
+	Cpu as CpuIcon,
+	Crosshair,
+	Crosshair as CrosshairIcon,
+	DoorOpen,
+	DoorOpen as DoorOpenIcon,
+	Feather,
+	Feather as FeatherIcon,
+	Flame,
+	Flame as FlameIcon,
+	FlaskConical,
+	FlaskConical as FlaskConicalIcon,
+	Footprints,
+	Footprints as FootprintsIcon,
+	Frown,
+	Frown as FrownIcon,
+	Gem,
+	Gem as GemIcon,
+	Ghost,
+	Ghost as GhostIcon,
+	GitCommit,
+	GitCommit as GitCommitIcon,
+	HardDrive,
+	HardDrive as HardDriveIcon,
+	Heart,
+	Heart as HeartIcon,
+	HeartCrack,
+	HeartCrack as HeartCrackIcon,
+	Home,
+	Home as HomeIcon,
+	Info,
+	Info as InfoIcon,
+	Key,
+	Key as KeyIcon,
+	Layers,
+	Layers as LayersIcon,
+	LayoutGrid,
+	LayoutGrid as LayoutGridIcon,
+	Leaf,
+	Leaf as LeafIcon,
+	Monitor,
+	Monitor as MonitorIcon,
+	Mountain,
+	Mountain as MountainIcon,
+	Package,
+	Package as PackageIcon,
+	Pill,
+	Pill as PillIcon,
+	Radiation,
+	Radiation as RadiationIcon,
+	Broadcast,
+	Broadcast as BroadcastIcon,
+	Broadcast as RadioIcon,
+	Redo2,
+	Redo2 as Redo2Icon,
+	RefreshCw,
+	RefreshCw as RefreshCwIcon,
+	RotateCcw,
+	RotateCcw as RotateCcwIcon,
+	Rows3,
+	Rows3 as Rows3Icon,
+	Scroll,
+	Scroll as ScrollIcon,
+	Shield,
+	Shield as ShieldIcon,
+	ShieldAlert,
+	ShieldAlert as ShieldAlertIcon,
+	ShieldCheck,
+	ShieldCheck as ShieldCheckIcon,
+	Shirt,
+	Shirt as ShirtIcon,
+	Skull,
+	Skull as SkullIcon,
+	Sliders,
+	Sliders as SlidersIcon,
+	Smile,
+	Smile as SmileIcon,
+	Snowflake,
+	Snowflake as SnowflakeIcon,
+	Sparkle,
+	Sparkle as SparkleIcon,
+	Sword,
+	Sword as SwordIcon,
+	Target,
+	Target as TargetIcon,
+	Thermometer,
+	Thermometer as ThermometerIcon,
+	Type,
+	Type as TypeIcon,
+	Undo2,
+	Undo2 as Undo2Icon,
+	UtensilsCrossed,
+	UtensilsCrossed as UtensilsCrossedIcon,
+	Weight,
+	Weight as WeightIcon,
+	Wind,
+	Wind as WindIcon,
+	Workflow,
+	Workflow as WorkflowIcon,
+	ZoomIn,
+	ZoomIn as ZoomInIcon,
+	ZoomOut,
+	ZoomOut as ZoomOutIcon
 };
 
 // Re-export Spinner for convenience when importing with icons

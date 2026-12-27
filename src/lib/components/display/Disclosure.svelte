@@ -1,0 +1,144 @@
+<script lang="ts">
+	import type { DisclosureProps } from '$lib/types/display.js';
+	import Badge from './Badge.svelte';
+	import ChevronRight from '../icons/ChevronRight.svelte';
+
+	let {
+		title,
+		summary,
+		badge,
+		open = $bindable(false),
+		disabled = false,
+		children,
+		ontoggle,
+		class: className = '',
+		...restProps
+	}: DisclosureProps = $props();
+
+	const uid = $props.id();
+	const triggerId = $derived(`${uid}-trigger`);
+	const panelId = $derived(`${uid}-panel`);
+
+	function handleToggle() {
+		if (disabled) return;
+		open = !open;
+		ontoggle?.(open);
+	}
+</script>
+
+<div
+	class="disclosure {className}"
+	class:is-open={open}
+	class:is-disabled={disabled}
+	{...restProps}
+>
+	<button
+		type="button"
+		id={triggerId}
+		class="trigger"
+		aria-expanded={open}
+		aria-controls={panelId}
+		{disabled}
+		onclick={handleToggle}
+	>
+		<span class="label">
+			{#if summary}
+				{@render summary()}
+			{:else if title}
+				{title}
+			{/if}
+		</span>
+		{#if badge}
+			<Badge size="sm" variant="secondary" label={badge} />
+		{/if}
+		<span class="chevron" class:rotated={open} aria-hidden="true">
+			<ChevronRight size={16} />
+		</span>
+	</button>
+
+	{#if open}
+		<div id={panelId} class="panel" role="region" aria-labelledby={triggerId}>
+			{@render children?.()}
+		</div>
+	{/if}
+</div>
+
+<style>
+	.disclosure {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		box-sizing: border-box;
+		border-bottom: var(--border-width) solid var(--border-subtle);
+	}
+
+	.trigger {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-xs);
+		width: 100%;
+		min-height: var(--control-height-sm);
+		padding: var(--space-xs) var(--space-sm);
+		box-sizing: border-box;
+		background: transparent;
+		border: 0;
+		border-radius: var(--radius-xs);
+		color: var(--text-secondary);
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		font-weight: 700;
+		line-height: var(--leading-tight);
+		text-align: left;
+		cursor: pointer;
+		transition: color var(--transition-fast);
+	}
+
+	.trigger:hover:not(:disabled) {
+		color: var(--text-primary);
+	}
+
+	.trigger:focus-visible {
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
+	}
+
+	.trigger:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	.label {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.chevron {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		color: var(--text-secondary);
+		transition: transform var(--transition-fast);
+	}
+
+	.chevron.rotated {
+		transform: rotate(90deg);
+	}
+
+	.panel {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+		padding: var(--space-xs) var(--space-sm) var(--space-md);
+		box-sizing: border-box;
+		min-width: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.trigger,
+		.chevron {
+			transition: none;
+		}
+	}
+</style>

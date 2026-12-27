@@ -105,7 +105,136 @@ import {
 	Repeat1,
 	Repeat1Icon,
 	Shuffle,
-	ShuffleIcon
+	ShuffleIcon,
+	Activity,
+	ActivityIcon,
+	Apple,
+	AppleIcon,
+	ArrowLeft,
+	ArrowLeftIcon,
+	Axe,
+	AxeIcon,
+	Biohazard,
+	BiohazardIcon,
+	BookOpen,
+	BookOpenIcon,
+	BookmarkCheck,
+	BookmarkCheckIcon,
+	Brain,
+	BrainIcon,
+	Bug,
+	BugIcon,
+	Castle,
+	CastleIcon,
+	Clock,
+	ClockIcon,
+	Coins,
+	CoinsIcon,
+	Compass,
+	CompassIcon,
+	Cpu,
+	CpuIcon,
+	Crosshair,
+	CrosshairIcon,
+	DoorOpen,
+	DoorOpenIcon,
+	Feather,
+	FeatherIcon,
+	Flame,
+	FlameIcon,
+	FlaskConical,
+	FlaskConicalIcon,
+	Footprints,
+	FootprintsIcon,
+	Frown,
+	FrownIcon,
+	Gem,
+	GemIcon,
+	Ghost,
+	GhostIcon,
+	GitCommit,
+	GitCommitIcon,
+	HardDrive,
+	HardDriveIcon,
+	Heart,
+	HeartIcon,
+	HeartCrack,
+	HeartCrackIcon,
+	Home,
+	HomeIcon,
+	Info,
+	InfoIcon,
+	Key,
+	KeyIcon,
+	Layers,
+	LayersIcon,
+	LayoutGrid,
+	LayoutGridIcon,
+	Leaf,
+	LeafIcon,
+	Monitor,
+	MonitorIcon,
+	Mountain,
+	MountainIcon,
+	Package,
+	PackageIcon,
+	Pill,
+	PillIcon,
+	Radiation,
+	RadiationIcon,
+	Broadcast,
+	BroadcastIcon,
+	RadioIcon,
+	Redo2,
+	Redo2Icon,
+	RefreshCw,
+	RefreshCwIcon,
+	RotateCcw,
+	RotateCcwIcon,
+	Rows3,
+	Rows3Icon,
+	Scroll,
+	ScrollIcon,
+	Shield,
+	ShieldIcon,
+	ShieldAlert,
+	ShieldAlertIcon,
+	ShieldCheck,
+	ShieldCheckIcon,
+	Shirt,
+	ShirtIcon,
+	Skull,
+	SkullIcon,
+	Sliders,
+	SlidersIcon,
+	Smile,
+	SmileIcon,
+	Snowflake,
+	SnowflakeIcon,
+	Sparkle,
+	SparkleIcon,
+	Sword,
+	SwordIcon,
+	Target,
+	TargetIcon,
+	Thermometer,
+	ThermometerIcon,
+	Type,
+	TypeIcon,
+	Undo2,
+	Undo2Icon,
+	UtensilsCrossed,
+	UtensilsCrossedIcon,
+	Weight,
+	WeightIcon,
+	Wind,
+	WindIcon,
+	Workflow,
+	WorkflowIcon,
+	ZoomIn,
+	ZoomInIcon,
+	ZoomOut,
+	ZoomOutIcon
 } from '$lib/components/icons/index.js';
 
 describe('Spinner Component (spinCube)', () => {
@@ -206,7 +335,71 @@ describe('Curated Vector Icons', () => {
 		{ name: 'MusicNotes', component: MusicNotes },
 		{ name: 'Repeat', component: Repeat },
 		{ name: 'RepeatOnce', component: RepeatOnce },
-		{ name: 'Shuffle', component: Shuffle }
+		{ name: 'Shuffle', component: Shuffle },
+		{ name: 'Activity', component: Activity },
+		{ name: 'Apple', component: Apple },
+		{ name: 'ArrowLeft', component: ArrowLeft },
+		{ name: 'Axe', component: Axe },
+		{ name: 'Biohazard', component: Biohazard },
+		{ name: 'BookOpen', component: BookOpen },
+		{ name: 'BookmarkCheck', component: BookmarkCheck },
+		{ name: 'Brain', component: Brain },
+		{ name: 'Bug', component: Bug },
+		{ name: 'Castle', component: Castle },
+		{ name: 'Clock', component: Clock },
+		{ name: 'Coins', component: Coins },
+		{ name: 'Compass', component: Compass },
+		{ name: 'Cpu', component: Cpu },
+		{ name: 'Crosshair', component: Crosshair },
+		{ name: 'DoorOpen', component: DoorOpen },
+		{ name: 'Feather', component: Feather },
+		{ name: 'Flame', component: Flame },
+		{ name: 'FlaskConical', component: FlaskConical },
+		{ name: 'Footprints', component: Footprints },
+		{ name: 'Frown', component: Frown },
+		{ name: 'Gem', component: Gem },
+		{ name: 'Ghost', component: Ghost },
+		{ name: 'GitCommit', component: GitCommit },
+		{ name: 'HardDrive', component: HardDrive },
+		{ name: 'Heart', component: Heart },
+		{ name: 'HeartCrack', component: HeartCrack },
+		{ name: 'Home', component: Home },
+		{ name: 'Info', component: Info },
+		{ name: 'Key', component: Key },
+		{ name: 'Layers', component: Layers },
+		{ name: 'LayoutGrid', component: LayoutGrid },
+		{ name: 'Leaf', component: Leaf },
+		{ name: 'Monitor', component: Monitor },
+		{ name: 'Mountain', component: Mountain },
+		{ name: 'Package', component: Package },
+		{ name: 'Pill', component: Pill },
+		{ name: 'Radiation', component: Radiation },
+		{ name: 'Broadcast', component: Broadcast },
+		{ name: 'Redo2', component: Redo2 },
+		{ name: 'RefreshCw', component: RefreshCw },
+		{ name: 'RotateCcw', component: RotateCcw },
+		{ name: 'Rows3', component: Rows3 },
+		{ name: 'Scroll', component: Scroll },
+		{ name: 'Shield', component: Shield },
+		{ name: 'ShieldAlert', component: ShieldAlert },
+		{ name: 'ShieldCheck', component: ShieldCheck },
+		{ name: 'Shirt', component: Shirt },
+		{ name: 'Skull', component: Skull },
+		{ name: 'Sliders', component: Sliders },
+		{ name: 'Smile', component: Smile },
+		{ name: 'Snowflake', component: Snowflake },
+		{ name: 'Sparkle', component: Sparkle },
+		{ name: 'Sword', component: Sword },
+		{ name: 'Target', component: Target },
+		{ name: 'Thermometer', component: Thermometer },
+		{ name: 'Type', component: Type },
+		{ name: 'Undo2', component: Undo2 },
+		{ name: 'UtensilsCrossed', component: UtensilsCrossed },
+		{ name: 'Weight', component: Weight },
+		{ name: 'Wind', component: Wind },
+		{ name: 'Workflow', component: Workflow },
+		{ name: 'ZoomIn', component: ZoomIn },
+		{ name: 'ZoomOut', component: ZoomOut }
 	];
 
 	for (const { name, component } of icons) {
@@ -276,5 +469,70 @@ describe('Curated Vector Icons', () => {
 		expect(RepeatOnce).toBe(Repeat1);
 		expect(RepeatOnce).toBe(Repeat1Icon);
 		expect(Shuffle).toBe(ShuffleIcon);
+		expect(Activity).toBe(ActivityIcon);
+		expect(Apple).toBe(AppleIcon);
+		expect(ArrowLeft).toBe(ArrowLeftIcon);
+		expect(Axe).toBe(AxeIcon);
+		expect(Biohazard).toBe(BiohazardIcon);
+		expect(BookOpen).toBe(BookOpenIcon);
+		expect(BookmarkCheck).toBe(BookmarkCheckIcon);
+		expect(Brain).toBe(BrainIcon);
+		expect(Bug).toBe(BugIcon);
+		expect(Castle).toBe(CastleIcon);
+		expect(Clock).toBe(ClockIcon);
+		expect(Coins).toBe(CoinsIcon);
+		expect(Compass).toBe(CompassIcon);
+		expect(Cpu).toBe(CpuIcon);
+		expect(Crosshair).toBe(CrosshairIcon);
+		expect(DoorOpen).toBe(DoorOpenIcon);
+		expect(Feather).toBe(FeatherIcon);
+		expect(Flame).toBe(FlameIcon);
+		expect(FlaskConical).toBe(FlaskConicalIcon);
+		expect(Footprints).toBe(FootprintsIcon);
+		expect(Frown).toBe(FrownIcon);
+		expect(Gem).toBe(GemIcon);
+		expect(Ghost).toBe(GhostIcon);
+		expect(GitCommit).toBe(GitCommitIcon);
+		expect(HardDrive).toBe(HardDriveIcon);
+		expect(Heart).toBe(HeartIcon);
+		expect(HeartCrack).toBe(HeartCrackIcon);
+		expect(Home).toBe(HomeIcon);
+		expect(Info).toBe(InfoIcon);
+		expect(Key).toBe(KeyIcon);
+		expect(Layers).toBe(LayersIcon);
+		expect(LayoutGrid).toBe(LayoutGridIcon);
+		expect(Leaf).toBe(LeafIcon);
+		expect(Monitor).toBe(MonitorIcon);
+		expect(Mountain).toBe(MountainIcon);
+		expect(Package).toBe(PackageIcon);
+		expect(Pill).toBe(PillIcon);
+		expect(Radiation).toBe(RadiationIcon);
+		expect(Broadcast).toBe(BroadcastIcon);
+		expect(Broadcast).toBe(RadioIcon);
+		expect(Redo2).toBe(Redo2Icon);
+		expect(RefreshCw).toBe(RefreshCwIcon);
+		expect(RotateCcw).toBe(RotateCcwIcon);
+		expect(Rows3).toBe(Rows3Icon);
+		expect(Scroll).toBe(ScrollIcon);
+		expect(Shield).toBe(ShieldIcon);
+		expect(ShieldAlert).toBe(ShieldAlertIcon);
+		expect(ShieldCheck).toBe(ShieldCheckIcon);
+		expect(Shirt).toBe(ShirtIcon);
+		expect(Skull).toBe(SkullIcon);
+		expect(Sliders).toBe(SlidersIcon);
+		expect(Smile).toBe(SmileIcon);
+		expect(Snowflake).toBe(SnowflakeIcon);
+		expect(Sparkle).toBe(SparkleIcon);
+		expect(Sword).toBe(SwordIcon);
+		expect(Target).toBe(TargetIcon);
+		expect(Thermometer).toBe(ThermometerIcon);
+		expect(Type).toBe(TypeIcon);
+		expect(Undo2).toBe(Undo2Icon);
+		expect(UtensilsCrossed).toBe(UtensilsCrossedIcon);
+		expect(Weight).toBe(WeightIcon);
+		expect(Wind).toBe(WindIcon);
+		expect(Workflow).toBe(WorkflowIcon);
+		expect(ZoomIn).toBe(ZoomInIcon);
+		expect(ZoomOut).toBe(ZoomOutIcon);
 	});
 });
