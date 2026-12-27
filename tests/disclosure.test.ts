@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
 import { createRawSnippet } from 'svelte';
+import fs from 'node:fs';
+import path from 'node:path';
 import Disclosure from '$lib/components/display/Disclosure.svelte';
 
 describe('Disclosure', () => {
@@ -68,5 +70,15 @@ describe('Disclosure', () => {
 			}
 		});
 		expect(withoutDivider.body).not.toContain('has-divider');
+	});
+
+	it('applies slide transition respecting prefers-reduced-motion', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/display/Disclosure.svelte'),
+			'utf8'
+		);
+		expect(source).toContain("import { slide } from 'svelte/transition';");
+		expect(source).toContain('prefers-reduced-motion: reduce');
+		expect(source).toContain('transition:slide={{ duration: prefersReducedMotion ? 0 : 200 }}');
 	});
 });

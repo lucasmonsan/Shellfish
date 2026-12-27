@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { slide } from 'svelte/transition';
 	import type { DisclosureProps } from '$lib/types/display.js';
 	import Badge from './Badge.svelte';
 	import ChevronRight from '../icons/ChevronRight.svelte';
@@ -19,6 +20,20 @@
 	const uid = $props.id();
 	const triggerId = $derived(`${uid}-trigger`);
 	const panelId = $derived(`${uid}-panel`);
+	let prefersReducedMotion = $state(false);
+
+	$effect(() => {
+		if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+		prefersReducedMotion = mq.matches;
+
+		function handleChange(event: MediaQueryListEvent) {
+			prefersReducedMotion = event.matches;
+		}
+
+		mq.addEventListener('change', handleChange);
+		return () => mq.removeEventListener('change', handleChange);
+	});
 
 	function handleToggle() {
 		if (disabled) return;
@@ -59,7 +74,13 @@
 	</button>
 
 	{#if open}
-		<div id={panelId} class="panel" role="region" aria-labelledby={triggerId}>
+		<div
+			id={panelId}
+			class="panel"
+			role="region"
+			aria-labelledby={triggerId}
+			transition:slide={{ duration: prefersReducedMotion ? 0 : 200 }}
+		>
 			{@render children?.()}
 		</div>
 	{/if}
