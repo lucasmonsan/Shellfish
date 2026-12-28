@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TooltipProps } from '$lib/types/overlay.js';
+	import type { TooltipPlacement, TooltipProps } from '$lib/types/overlay.js';
 
 	let {
 		text = '',
@@ -14,11 +14,79 @@
 	}: TooltipProps = $props();
 
 	const tooltipId = $props.id();
+	let rootEl = $state<HTMLDivElement>();
+	let bubbleEl = $state<HTMLDivElement>();
 	let mounted = $state(false);
 	let visible = $state(false);
+	let pinned = $state(false);
+	let resolvedPlacement = $derived<TooltipPlacement>(placement);
+	let bubbleStyle = $state('');
 	let timeoutId = $state<ReturnType<typeof setTimeout> | null>(null);
 	let rafId: number | null = null;
 	let unmountTimeoutId: ReturnType<typeof setTimeout> | null = null;
+
+	function updatePosition() {
+		if (!rootEl || typeof window === 'undefined') return;
+
+		const rect = rootEl.getBoundingClientRect();
+		const bubbleRect = bubbleEl?.getBoundingClientRect();
+		const bubbleWidth = bubbleRect?.width || bubbleEl?.offsetWidth || 160;
+		const bubbleHeight = bubbleRect?.height || bubbleEl?.offsetHeight || 36;
+		const vw = window.innerWidth;
+		const vh = window.innerHeight;
+		const gap = 6;
+		const pad = 8;
+
+		let activePlacement: TooltipPlacement = placement;
+
+		if (
+			activePlacement === 'top' &&
+			rect.top - gap - bubbleHeight < pad &&
+			vh - rect.bottom > rect.top
+		) {
+			activePlacement = 'bottom';
+		} else if (
+			activePlacement === 'bottom' &&
+			rect.bottom + gap + bubbleHeight > vh - pad &&
+			rect.top > vh - rect.bottom
+		) {
+			activePlacement = 'top';
+		} else if (
+			activePlacement === 'left' &&
+			rect.left - gap - bubbleWidth < pad &&
+			vw - rect.right > rect.left
+		) {
+			activePlacement = 'right';
+		} else if (
+			activePlacement === 'right' &&
+			rect.right + gap + bubbleWidth > vw - pad &&
+			rect.left > vw - rect.right
+		) {
+			activePlacement = 'left';
+		}
+
+		let left: number;
+		let top: number;
+
+		if (activePlacement === 'top' || activePlacement === 'bottom') {
+			const rawLeft = rect.left + rect.width / 2 - bubbleWidth / 2;
+			left = Math.max(pad, Math.min(rawLeft, vw - bubbleWidth - pad));
+			top =
+				activePlacement === 'top'
+					? Math.max(pad, rect.top - gap - bubbleHeight)
+					: Math.min(vh - bubbleHeight - pad, rect.bottom + gap);
+		} else {
+			const rawTop = rect.top + rect.height / 2 - bubbleHeight / 2;
+			top = Math.max(pad, Math.min(rawTop, vh - bubbleHeight - pad));
+			left =
+				activePlacement === 'left'
+					? Math.max(pad, rect.left - gap - bubbleWidth)
+					: Math.min(vw - bubbleWidth - pad, rect.right + gap);
+		}
+
+		resolvedPlacement = activePlacement;
+		bubbleStyle = `left: ${Math.round(left)}px; top: ${Math.round(top)}px;`;
+	}
 
 	function show() {
 		if (disabled || !text) return;
@@ -30,10 +98,12 @@
 		mounted = true;
 		if (delay > 0) {
 			timeoutId = setTimeout(() => {
+				updatePosition();
 				visible = true;
 			}, delay);
 		} else {
 			rafId = requestAnimationFrame(() => {
+				updatePosition();
 				visible = true;
 				rafId = null;
 			});
@@ -42,11 +112,35 @@
 
 	function hide() {
 		clear();
+		pinned = false;
 		visible = false;
 		unmountTimeoutId = setTimeout(() => {
 			mounted = false;
 			unmountTimeoutId = null;
 		}, 200);
+	}
+
+	function toggle(event?: MouseEvent) {
+		if (disabled || !text) return;
+		event?.stopPropagation();
+
+		if (pinned) {
+			hide();
+			return;
+		}
+
+		clear();
+		if (unmountTimeoutId) {
+			clearTimeout(unmountTimeoutId);
+			unmountTimeoutId = null;
+		}
+		pinned = true;
+		mounted = true;
+		visible = true;
+		rafId = requestAnimationFrame(() => {
+			updatePosition();
+			rafId = null;
+		});
 	}
 
 	function clear() {
@@ -60,26 +154,75 @@
 		}
 	}
 
+	function handlePointerEnter(e: PointerEvent) {
+		if (e.pointerType === 'touch' || pinned) return;
+		show();
+	}
+
+	function handlePointerLeave(e: PointerEvent) {
+		if (e.pointerType === 'touch' || pinned) return;
+		hide();
+	}
+
+	function handleFocusIn() {
+		if (pinned) return;
+		show();
+	}
+
+	function handleFocusOut(e: FocusEvent) {
+		if (rootEl && e.relatedTarget instanceof Node && rootEl.contains(e.relatedTarget)) {
+			return;
+		}
+		hide();
+	}
+
 	function handleKeyDown(e: KeyboardEvent) {
-		if (e.key === 'Escape' && visible) {
+		if (e.key === 'Escape' && (visible || pinned)) {
+			e.preventDefault();
 			e.stopPropagation();
 			hide();
 		}
 	}
 
 	$effect(() => {
-		if (!visible) return;
+		if (!mounted) return;
+		updatePosition();
+
+		function onViewportChange() {
+			updatePosition();
+		}
+
+		window.addEventListener('resize', onViewportChange, { passive: true });
+		window.addEventListener('scroll', onViewportChange, { passive: true, capture: true });
+		return () => {
+			window.removeEventListener('resize', onViewportChange);
+			window.removeEventListener('scroll', onViewportChange, true);
+		};
+	});
+
+	$effect(() => {
+		if (!visible && !pinned) return;
 
 		function onGlobalKeyDown(e: KeyboardEvent) {
 			if (e.key === 'Escape') {
+				e.preventDefault();
 				e.stopPropagation();
 				hide();
 			}
 		}
 
-		window.addEventListener('keydown', onGlobalKeyDown);
+		function onGlobalPointerDown(e: PointerEvent) {
+			const target = e.target as Node | null;
+			if (!target) return;
+			if (rootEl?.contains(target) || bubbleEl?.contains(target)) return;
+			hide();
+		}
+
+		window.addEventListener('keydown', onGlobalKeyDown, true);
+		document.addEventListener('pointerdown', onGlobalPointerDown, true);
 		return () => {
-			window.removeEventListener('keydown', onGlobalKeyDown);
+			window.removeEventListener('keydown', onGlobalKeyDown, true);
+			document.removeEventListener('pointerdown', onGlobalPointerDown, true);
 		};
 	});
 
@@ -94,23 +237,32 @@
 </script>
 
 <div
+	bind:this={rootEl}
 	class="tooltip-root {className}"
-	onpointerenter={show}
-	onpointerleave={hide}
-	onfocusin={show}
-	onfocusout={hide}
+	onpointerenter={handlePointerEnter}
+	onpointerleave={handlePointerLeave}
+	onfocusin={handleFocusIn}
+	onfocusout={handleFocusOut}
 	onkeydown={handleKeyDown}
 	{style}
 	{...restProps}
 >
 	{#if trigger}
-		{@render trigger(visible ? tooltipId : undefined)}
+		{@render trigger(visible ? tooltipId : undefined, toggle, visible)}
 	{:else if children}
-		{@render children(visible ? tooltipId : undefined)}
+		{@render children(visible ? tooltipId : undefined, toggle, visible)}
 	{/if}
 
 	{#if mounted && text}
-		<div id={tooltipId} role="tooltip" class="tooltip-bubble placement-{placement}" class:visible>
+		<div
+			bind:this={bubbleEl}
+			id={tooltipId}
+			role="tooltip"
+			data-floating-positioned="true"
+			style={bubbleStyle}
+			class="tooltip-bubble placement-{resolvedPlacement}"
+			class:visible
+		>
 			{text}
 		</div>
 	{/if}
@@ -125,7 +277,7 @@
 	}
 
 	.tooltip-bubble {
-		position: absolute;
+		position: fixed;
 		z-index: var(--layer-toast);
 		width: max-content;
 		max-width: min(calc(var(--base) * 16), calc(100vw - var(--space-xl)));
@@ -159,48 +311,40 @@
 	.tooltip-bubble::before {
 		content: '';
 		position: absolute;
-		inset: calc(var(--space-xs) * -1);
+		inset: calc(var(--space-sm) * -1);
 	}
 
 	/* Posicionamentos com elevação suave */
 	.placement-top {
-		bottom: calc(100% + var(--space-xs));
-		left: 50%;
-		transform: translate(-50%, var(--space-xs)) scale(0.96);
+		transform: translateY(var(--space-xs)) scale(0.96);
 	}
 
 	.placement-top.visible {
-		transform: translate(-50%, 0) scale(1);
+		transform: translateY(0) scale(1);
 	}
 
 	.placement-bottom {
-		top: calc(100% + var(--space-xs));
-		left: 50%;
-		transform: translate(-50%, calc(var(--space-xs) * -1)) scale(0.96);
+		transform: translateY(calc(var(--space-xs) * -1)) scale(0.96);
 	}
 
 	.placement-bottom.visible {
-		transform: translate(-50%, 0) scale(1);
+		transform: translateY(0) scale(1);
 	}
 
 	.placement-left {
-		right: calc(100% + var(--space-xs));
-		top: 50%;
-		transform: translate(var(--space-xs), -50%) scale(0.96);
+		transform: translateX(var(--space-xs)) scale(0.96);
 	}
 
 	.placement-left.visible {
-		transform: translate(0, -50%) scale(1);
+		transform: translateX(0) scale(1);
 	}
 
 	.placement-right {
-		left: calc(100% + var(--space-xs));
-		top: 50%;
-		transform: translate(calc(var(--space-xs) * -1), -50%) scale(0.96);
+		transform: translateX(calc(var(--space-xs) * -1)) scale(0.96);
 	}
 
 	.placement-right.visible {
-		transform: translate(0, -50%) scale(1);
+		transform: translateX(0) scale(1);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -211,15 +355,12 @@
 		.placement-top,
 		.placement-top.visible,
 		.placement-bottom,
-		.placement-bottom.visible {
-			transform: translate(-50%, 0);
-		}
-
+		.placement-bottom.visible,
 		.placement-left,
 		.placement-left.visible,
 		.placement-right,
 		.placement-right.visible {
-			transform: translate(0, -50%);
+			transform: none;
 		}
 	}
 </style>

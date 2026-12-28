@@ -18,6 +18,7 @@ import Eye from './Eye.svelte';
 import EyeOff from './EyeOff.svelte';
 import AlertCircle from './AlertCircle.svelte';
 import CheckCircle from './CheckCircle.svelte';
+import CircleHelp from './CircleHelp.svelte';
 import Copy from './Copy.svelte';
 import Share from './Share.svelte';
 import User from './User.svelte';
@@ -181,6 +182,8 @@ export {
 	AlertCircle as TriangleAlertIcon,
 	CheckCircle,
 	CheckCircle as CheckCircleIcon,
+	CircleHelp,
+	CircleHelp as CircleHelpIcon,
 	Copy,
 	Copy as CopyIcon,
 	Share,

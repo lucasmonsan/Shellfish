@@ -3,6 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
 import { createRawSnippet } from 'svelte';
 import Tooltip from '$lib/components/overlay/Tooltip.svelte';
+import FormField from '$lib/components/forms/FormField.svelte';
 import TooltipTestFixture from './TooltipTestFixture.svelte';
 
 describe('Tooltip Interactive Browser Component Test', () => {
@@ -114,6 +115,99 @@ describe('Tooltip Interactive Browser Component Test', () => {
 		btn.element().dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }));
 
 		// Após a transição de saída (200ms), a bolha deve ser desmontada do DOM
+		await expect.element(tooltip).not.toBeInTheDocument();
+	});
+
+	it('toggles tooltip on click/tap with aria-expanded and closes on outside click or Escape', async () => {
+		render(TooltipTestFixture);
+
+		const btn = page.getByRole('button', { name: 'Ajuda Interativa' });
+		const tooltip = page.getByRole('tooltip');
+
+		await expect.element(btn).toHaveAttribute('aria-expanded', 'false');
+		await expect.element(tooltip).not.toBeInTheDocument();
+
+		// Clique abre e fixa o tooltip
+		await btn.click();
+		await expect.element(tooltip).toBeVisible();
+		await expect.element(tooltip).toHaveTextContent('Dica interativa para touch');
+		await expect.element(btn).toHaveAttribute('aria-expanded', 'true');
+
+		// Clique fora fecha o tooltip
+		document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+		await expect.element(tooltip).not.toBeInTheDocument();
+		await expect.element(btn).toHaveAttribute('aria-expanded', 'false');
+
+		// Reabre por clique e fecha com Escape
+		await btn.click();
+		await expect.element(tooltip).toBeVisible();
+		await userEvent.keyboard('{Escape}');
+		await expect.element(tooltip).not.toBeInTheDocument();
+	});
+
+	it('positions tooltip with fixed coordinates so it escapes overflow-clipped modal containers', async () => {
+		const container = document.createElement('div');
+		container.style.cssText =
+			'position: relative; width: 120px; height: 60px; overflow: hidden; margin: 100px;';
+		document.body.appendChild(container);
+
+		try {
+			render(Tooltip, {
+				target: container,
+				props: {
+					text: 'Texto longo de ajuda que não deve ser cortado pelo overflow do modal',
+					placement: 'top',
+					delay: 0,
+					trigger: createRawSnippet(() => ({
+						render: () => '<button type="button">Ajuda Modal</button>'
+					}))
+				}
+			});
+
+			const btn = page.getByRole('button', { name: 'Ajuda Modal' });
+			await btn.hover();
+
+			const tooltip = page.getByRole('tooltip');
+			await expect.element(tooltip).toBeVisible();
+
+			const bubbleEl = document.querySelector('[role="tooltip"]') as HTMLElement;
+			expect(window.getComputedStyle(bubbleEl).position).toBe('fixed');
+			const rect = bubbleEl.getBoundingClientRect();
+			expect(rect.left).toBeGreaterThanOrEqual(8);
+			expect(rect.right).toBeLessThanOrEqual(window.innerWidth - 8);
+		} finally {
+			container.remove();
+		}
+	});
+
+	it('FormField help button toggles tooltip without focusing input while clicking label focuses input', async () => {
+		render(FormField, {
+			props: {
+				label: 'Token secreto',
+				forId: 'secret-token-input',
+				tooltip: 'Gerado nas configurações da conta.',
+				style: 'margin: 80px;',
+				children: createRawSnippet(() => ({
+					render: () => '<input id="secret-token-input" type="text" />'
+				}))
+			}
+		});
+
+		const input = page.getByLabelText('Token secreto', { exact: true });
+		const helpBtn = page.getByRole('button', { name: 'Ajuda sobre Token secreto' });
+		const tooltip = page.getByRole('tooltip');
+
+		// Clicar no botão ? abre apenas o tooltip sem focar o input
+		await helpBtn.click();
+		await expect.element(tooltip).toBeVisible();
+		await expect.element(tooltip).toHaveTextContent('Gerado nas configurações da conta.');
+		await expect.element(helpBtn).toHaveAttribute('aria-expanded', 'true');
+		expect(document.activeElement?.id).not.toBe('secret-token-input');
+
+		// Clicar no texto da label continua focando o input normalmente
+		const labelText = page.getByText('Token secreto');
+		await labelText.click();
+		await expect.element(input).toHaveFocus();
 		await expect.element(tooltip).not.toBeInTheDocument();
 	});
 });
