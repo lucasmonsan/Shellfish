@@ -202,6 +202,57 @@ describe('Form Primitives (FormField, Input, FormStack)', () => {
 			expect(result.body).toContain('label-extra');
 			expect(result.body).toContain('Esqueci a senha');
 		});
+
+		it('omits help tooltip trigger when tooltip is omitted or whitespace-only', () => {
+			const withoutTooltip = render(FormField, {
+				props: {
+					label: 'Nome',
+					forId: 'name-input',
+					children: inputSnippet
+				}
+			});
+			expect(withoutTooltip.body).not.toContain('tooltip-trigger');
+
+			const blankTooltip = render(FormField, {
+				props: {
+					label: 'Nome',
+					forId: 'name-input',
+					tooltip: '   ',
+					children: inputSnippet
+				}
+			});
+			expect(blankTooltip.body).not.toContain('tooltip-trigger');
+		});
+
+		it('renders compact help button as a sibling outside <label> and preserves extra snippet when tooltip is provided', () => {
+			const extraSnippet = createRawSnippet(() => ({
+				render: () => '<a href="/docs">Saiba mais</a>'
+			}));
+
+			const result = render(FormField, {
+				props: {
+					label: 'Chave API',
+					forId: 'api-key',
+					tooltip: 'Usada para autenticar integrações externas.',
+					tooltipPlacement: 'bottom',
+					extra: extraSnippet,
+					children: inputSnippet
+				}
+			});
+
+			expect(result.body).toContain('tooltip-trigger');
+			expect(result.body).toContain('type="button"');
+			expect(result.body).toContain('aria-label="Ajuda sobre Chave API"');
+			expect(result.body).toContain('aria-expanded="false"');
+			expect(result.body).toContain('label-extra');
+			expect(result.body).toContain('Saiba mais');
+
+			// O botão de ajuda NÃO pode estar aninhado dentro de <label>
+			const labelMatch = result.body.match(/<label[^>]*>[\s\S]*?<\/label>/);
+			expect(labelMatch).not.toBeNull();
+			expect(labelMatch?.[0]).not.toContain('tooltip-trigger');
+			expect(labelMatch?.[0]).not.toContain('<button');
+		});
 	});
 
 	describe('FormStack', () => {

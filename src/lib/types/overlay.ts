@@ -154,10 +154,14 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
 	delay?: number;
 	/** Whether the tooltip is disabled. Default: false. */
 	disabled?: boolean;
-	/** Trigger snippet providing the unique aria-describedby ID when active. */
-	trigger?: Snippet<[ariaDescribedBy: string | undefined]>;
-	/** Fallback children snippet when trigger snippet is not used, also receiving ariaDescribedBy when active. */
-	children?: Snippet<[ariaDescribedBy: string | undefined]>;
+	/** Trigger snippet providing the unique aria-describedby ID when active, a click/tap toggle handler, and open state for aria-expanded. */
+	trigger?: Snippet<
+		[ariaDescribedBy: string | undefined, toggle: (event?: MouseEvent) => void, isOpen: boolean]
+	>;
+	/** Fallback children snippet when trigger snippet is not used, also receiving ariaDescribedBy, toggle handler, and open state. */
+	children?: Snippet<
+		[ariaDescribedBy: string | undefined, toggle: (event?: MouseEvent) => void, isOpen: boolean]
+	>;
 	/** Additional CSS classes for the root wrapper. */
 	class?: string;
 	/** Additional inline styles. */

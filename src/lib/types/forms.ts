@@ -7,6 +7,7 @@ import type {
 	HTMLTextareaAttributes
 } from 'svelte/elements';
 import type { PaletteColorId, Size, Space, Variant } from './tokens.js';
+import type { TooltipPlacement } from './overlay.js';
 
 /** Visual variant for the Input primitive. */
 export type InputVariant = 'default' | 'unstyled';
@@ -120,6 +121,18 @@ export interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {
 	 * Custom error element ID. Defaults to `${forId}-error`.
 	 */
 	errorId?: string;
+
+	/**
+	 * Optional contextual help tooltip text rendered via a compact help button beside the label.
+	 * Only rendered when non-empty.
+	 */
+	tooltip?: string;
+
+	/**
+	 * Placement for the optional help tooltip.
+	 * Default: 'top'
+	 */
+	tooltipPlacement?: TooltipPlacement;
 
 	/**
 	 * Optional extra action or info in the label header (e.g. "Forgot password?").

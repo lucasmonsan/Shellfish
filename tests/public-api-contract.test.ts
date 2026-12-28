@@ -80,6 +80,8 @@ describe('Public API Contract Snapshot Invariant', () => {
 			'ImportIcon',
 			'Export',
 			'ExportIcon',
+			'CircleHelp',
+			'CircleHelpIcon',
 			'Play',
 			'PlayIcon',
 			'Pause',

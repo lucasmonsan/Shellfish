@@ -1,5 +1,8 @@
 <script lang="ts">
 	import type { FormFieldProps } from '$lib/types/forms.js';
+	import { getI18n } from '$lib/utils/i18n.svelte.js';
+	import Tooltip from '../overlay/Tooltip.svelte';
+	import CircleHelp from '../icons/CircleHelp.svelte';
 
 	let {
 		label,
@@ -10,6 +13,8 @@
 		disabled = false,
 		helperId,
 		errorId,
+		tooltip,
+		tooltipPlacement = 'top',
 		extra,
 		children,
 		control,
@@ -17,22 +22,45 @@
 		...restProps
 	}: FormFieldProps = $props();
 
+	const i18n = getI18n();
+
 	let resolvedHelperId = $derived(helper ? (helperId ?? `${forId}-helper`) : undefined);
 	let resolvedErrorId = $derived(error ? (errorId ?? `${forId}-error`) : undefined);
 	let describedby = $derived(
 		[resolvedHelperId, resolvedErrorId].filter(Boolean).join(' ') || undefined
 	);
 	let invalid = $derived(Boolean(error));
+	let trimmedTooltip = $derived(tooltip?.trim() ?? '');
+	let hasTooltip = $derived(trimmedTooltip.length > 0);
 </script>
 
 <div class="form-field {className}" class:disabled class:invalid {...restProps}>
 	<div class="label-row">
-		<label for={forId}>
-			<span class="label-text">{label}</span>
-			{#if required}
-				<span class="required-indicator" aria-hidden="true">*</span>
+		<div class="label-group">
+			<label for={forId}>
+				<span class="label-text">{label}</span>
+				{#if required}
+					<span class="required-indicator" aria-hidden="true">*</span>
+				{/if}
+			</label>
+
+			{#if hasTooltip}
+				<Tooltip text={trimmedTooltip} placement={tooltipPlacement}>
+					{#snippet trigger(describedBy, toggle, isOpen)}
+						<button
+							type="button"
+							class="tooltip-trigger"
+							aria-label={i18n.t('forms.field_help', { label })}
+							aria-describedby={describedBy}
+							aria-expanded={isOpen}
+							onclick={toggle}
+						>
+							<CircleHelp size={14} />
+						</button>
+					{/snippet}
+				</Tooltip>
 			{/if}
-		</label>
+		</div>
 
 		{#if extra}
 			<div class="label-extra">
@@ -77,6 +105,13 @@
 		min-width: 0;
 	}
 
+	.label-group {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xxs);
+		min-width: 0;
+	}
+
 	label {
 		display: inline-flex;
 		align-items: center;
@@ -89,6 +124,33 @@
 		line-height: var(--leading-none);
 		cursor: pointer;
 		user-select: none;
+	}
+
+	.tooltip-trigger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: calc(var(--base) * 1.75);
+		min-height: calc(var(--base) * 1.75);
+		padding: 0;
+		margin: calc(var(--space-xxs) * -1) 0;
+		background: transparent;
+		border: 0;
+		border-radius: var(--radius-xs);
+		color: var(--text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: color var(--transition-fast);
+	}
+
+	.tooltip-trigger:hover {
+		color: var(--color-primary);
+	}
+
+	.tooltip-trigger:focus-visible {
+		color: var(--color-primary);
+		outline: var(--border-width) solid var(--color-primary);
+		outline-offset: var(--border-width);
 	}
 
 	.required-indicator {
@@ -130,5 +192,11 @@
 	.disabled label {
 		opacity: 0.5;
 		cursor: not-allowed;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tooltip-trigger {
+			transition: none;
+		}
 	}
 </style>

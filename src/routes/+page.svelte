@@ -60,6 +60,7 @@
 		EyeOff,
 		AlertCircle,
 		CheckCircle,
+		CircleHelp,
 		Copy,
 		Share,
 		User,
@@ -273,6 +274,7 @@
 		{ name: 'EyeOff', component: EyeOff },
 		{ name: 'AlertCircle', component: AlertCircle },
 		{ name: 'CheckCircle', component: CheckCircle },
+		{ name: 'CircleHelp', component: CircleHelp },
 		{ name: 'Copy', component: Copy },
 		{ name: 'Share', component: Share },
 		{ name: 'User', component: User },
@@ -1641,6 +1643,7 @@
 						label={i18n.t('forms.email')}
 						forId="demo-email-helper"
 						helper={i18n.t('forms.email_helper')}
+						tooltip={i18n.t('forms.email_helper')}
 						required
 					>
 						{#snippet control(ctx)}
