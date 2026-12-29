@@ -23,6 +23,7 @@
 		getFullWidth: () => fullWidth
 	});
 	let listElement = $state<HTMLElement | null>(null);
+	let size = $derived(tabsCtx?.getSize() ?? 'md');
 
 	function handleKeydown(event: KeyboardEvent) {
 		if (!tabsCtx || !listElement) return;
@@ -82,7 +83,7 @@
 	<nav
 		bind:this={listElement}
 		aria-label={label}
-		class="tablist as-nav {tabsCtx?.getOrientation() ?? 'horizontal'} {className}"
+		class="tablist as-nav {size} {tabsCtx?.getOrientation() ?? 'horizontal'} {className}"
 		class:full-width={fullWidth}
 		class:clean={variant === 'clean' || asNav}
 		onkeydown={handleKeydown}
@@ -96,7 +97,7 @@
 		role="tablist"
 		aria-label={label}
 		aria-orientation={tabsCtx?.getOrientation() ?? 'horizontal'}
-		class="tablist {tabsCtx?.getOrientation() ?? 'horizontal'} {className}"
+		class="tablist {size} {tabsCtx?.getOrientation() ?? 'horizontal'} {className}"
 		class:full-width={fullWidth}
 		class:clean={variant === 'clean'}
 		onkeydown={handleKeydown}
@@ -120,6 +121,18 @@
 		box-sizing: border-box;
 		overflow-x: auto;
 		max-width: 100%;
+	}
+
+	.tablist.sm {
+		height: var(--control-height-sm);
+	}
+
+	.tablist.md {
+		height: var(--control-height);
+	}
+
+	.tablist.lg {
+		height: var(--control-height-lg);
 	}
 
 	.tablist.clean,

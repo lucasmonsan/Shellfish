@@ -130,10 +130,12 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		width: calc(var(--base) * 1.75);
+		height: calc(var(--base) * 1.75);
 		min-width: calc(var(--base) * 1.75);
 		min-height: calc(var(--base) * 1.75);
 		padding: 0;
-		margin: calc(var(--space-xxs) * -1) 0;
+		margin-block: calc(var(--space-sm) * -1);
 		background: transparent;
 		border: 0;
 		border-radius: var(--radius-xs);
