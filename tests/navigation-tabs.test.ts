@@ -77,6 +77,13 @@ describe('Tabs Navigation Primitive (WAI-ARIA APG & SSR)', () => {
 		for (const size of ['sm', 'md', 'lg'] as const) {
 			const res = render(TabsTestFixture, { props: { size } });
 			expect(res.body).toMatch(new RegExp(`class="[^"]*\\btablist\\b[^"]*\\b${size}\\b`));
+			expect(res.body).toContain('fit-height');
 		}
+
+		const navRes = render(TabsNavRouteFixture, { props: { value: '/votar' } });
+		expect(navRes.body).not.toContain('fit-height');
+
+		const verticalRes = render(TabsTestFixture, { props: { orientation: 'vertical' } });
+		expect(verticalRes.body).not.toContain('fit-height');
 	});
 });

@@ -12,4 +12,5 @@ export interface TabsContext {
 
 export interface TabListContext {
 	getFullWidth: () => boolean;
+	isBoxedHorizontal?: () => boolean;
 }

@@ -28,6 +28,7 @@
 	let size = $derived(tabsCtx?.getSize() ?? 'md');
 	let baseId = $derived(tabsCtx?.getBaseId() ?? 'tabs');
 	let fullWidth = $derived(tabListCtx?.getFullWidth() ?? false);
+	let fitHeight = $derived(tabListCtx?.isBoxedHorizontal?.() ?? false);
 
 	function handleClick(event: MouseEvent) {
 		if (disabled) {
@@ -53,6 +54,7 @@
 		class="tab {size} {className}"
 		class:selected={isSelected}
 		class:full-width={fullWidth}
+		class:fit-height={fitHeight}
 		class:disabled
 		onclick={handleClick}
 		{...restProps}
@@ -78,6 +80,7 @@
 		class="tab {size} {className}"
 		class:selected={isSelected}
 		class:full-width={fullWidth}
+		class:fit-height={fitHeight}
 		onclick={handleClick}
 		{...restProps}
 	>
@@ -137,6 +140,10 @@
 		height: var(--control-height-lg);
 		padding: 0 var(--space-md);
 		font-size: var(--text-md);
+	}
+
+	.tab.fit-height {
+		height: 100%;
 	}
 
 	.tab:hover:not(:disabled):not(.disabled):not(.selected) {
