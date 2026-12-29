@@ -90,4 +90,14 @@ describe('Disclosure', () => {
 		expect(source).toMatch(/\.trigger\s*\{[^}]*padding:\s*var\(--space-xs\);/);
 		expect(source).toMatch(/\.panel\s*\{[^}]*padding:\s*var\(--space-xs\);/);
 	});
+
+	it('vertically centers label text with Badge and chevron using --leading-none', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/display/Disclosure.svelte'),
+			'utf8'
+		);
+		expect(source).toMatch(/\.label\s*\{[^}]*display:\s*inline-flex;/);
+		expect(source).toMatch(/\.label\s*\{[^}]*align-items:\s*center;/);
+		expect(source).toMatch(/\.label\s*\{[^}]*line-height:\s*var\(--leading-none\);/);
+	});
 });

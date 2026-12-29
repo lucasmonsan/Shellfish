@@ -135,8 +135,11 @@
 	}
 
 	.label {
+		display: inline-flex;
+		align-items: center;
 		flex: 1;
 		min-width: 0;
+		line-height: var(--leading-none);
 	}
 
 	.chevron {
