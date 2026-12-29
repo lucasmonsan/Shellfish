@@ -34,4 +34,21 @@ describe('Tabs Interactive Browser Component Test', () => {
 		const graficosPanel = page.getByTestId('panel-graficos');
 		await expect.element(graficosPanel).toBeVisible();
 	});
+
+	it('scales tablist computed height strictly with sm < md < lg', async () => {
+		const sm = render(TabsTestFixture, { props: { value: 'extrato', size: 'sm' } });
+		const smHeight = sm.container.querySelector('[role="tablist"]')!.getBoundingClientRect().height;
+		sm.unmount();
+
+		const md = render(TabsTestFixture, { props: { value: 'extrato', size: 'md' } });
+		const mdHeight = md.container.querySelector('[role="tablist"]')!.getBoundingClientRect().height;
+		md.unmount();
+
+		const lg = render(TabsTestFixture, { props: { value: 'extrato', size: 'lg' } });
+		const lgHeight = lg.container.querySelector('[role="tablist"]')!.getBoundingClientRect().height;
+		lg.unmount();
+
+		expect(smHeight).toBeLessThan(mdHeight);
+		expect(mdHeight).toBeLessThan(lgHeight);
+	});
 });

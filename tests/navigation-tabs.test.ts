@@ -72,4 +72,11 @@ describe('Tabs Navigation Primitive (WAI-ARIA APG & SSR)', () => {
 		expect(autoResult.body).toContain('width-auto');
 		expect(autoResult.body).toContain('data-width="auto"');
 	});
+
+	it('applies size classes (sm, md, lg) to tablist matching Tabs size context', () => {
+		for (const size of ['sm', 'md', 'lg'] as const) {
+			const res = render(TabsTestFixture, { props: { size } });
+			expect(res.body).toMatch(new RegExp(`class="[^"]*\\btablist\\b[^"]*\\b${size}\\b`));
+		}
+	});
 });

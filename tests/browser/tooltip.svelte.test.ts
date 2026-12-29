@@ -210,4 +210,51 @@ describe('Tooltip Interactive Browser Component Test', () => {
 		await expect.element(input).toHaveFocus();
 		await expect.element(tooltip).not.toBeInTheDocument();
 	});
+
+	it('keeps FormField label-row and input top aligned between fields with and without tooltip', async () => {
+		const grid = document.createElement('div');
+		grid.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 64px;';
+		document.body.appendChild(grid);
+
+		try {
+			const withTooltip = render(FormField, {
+				target: grid,
+				props: {
+					label: 'Com ajuda',
+					forId: 'align-with-tooltip',
+					tooltip: 'Explicação curta.',
+					children: createRawSnippet(() => ({
+						render: () => '<input id="align-with-tooltip" type="text" />'
+					}))
+				}
+			});
+			const withoutTooltip = render(FormField, {
+				target: grid,
+				props: {
+					label: 'Sem ajuda',
+					forId: 'align-without-tooltip',
+					children: createRawSnippet(() => ({
+						render: () => '<input id="align-without-tooltip" type="text" />'
+					}))
+				}
+			});
+
+			const rowWith = grid.querySelectorAll('.label-row')[0]!.getBoundingClientRect();
+			const rowWithout = grid.querySelectorAll('.label-row')[1]!.getBoundingClientRect();
+			expect(Math.abs(rowWith.height - rowWithout.height)).toBeLessThanOrEqual(0.5);
+
+			const inputWith = grid.querySelector('#align-with-tooltip')!.getBoundingClientRect();
+			const inputWithout = grid.querySelector('#align-without-tooltip')!.getBoundingClientRect();
+			expect(Math.abs(inputWith.top - inputWithout.top)).toBeLessThanOrEqual(0.5);
+
+			const helpBtnRect = grid.querySelector('.tooltip-trigger')!.getBoundingClientRect();
+			expect(Math.round(helpBtnRect.width)).toBeGreaterThanOrEqual(24);
+			expect(Math.round(helpBtnRect.height)).toBeGreaterThanOrEqual(24);
+
+			withTooltip.unmount();
+			withoutTooltip.unmount();
+		} finally {
+			grid.remove();
+		}
+	});
 });
