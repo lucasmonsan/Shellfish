@@ -20,7 +20,9 @@
 
 	const tabsCtx = getContext<TabsContext | undefined>(TABS_CONTEXT_KEY);
 	setContext<TabListContext>(TABLIST_CONTEXT_KEY, {
-		getFullWidth: () => fullWidth
+		getFullWidth: () => fullWidth,
+		isBoxedHorizontal: () =>
+			(tabsCtx?.getOrientation() ?? 'horizontal') === 'horizontal' && variant !== 'clean' && !asNav
 	});
 	let listElement = $state<HTMLElement | null>(null);
 	let size = $derived(tabsCtx?.getSize() ?? 'md');

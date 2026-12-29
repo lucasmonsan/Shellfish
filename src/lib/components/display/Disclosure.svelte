@@ -105,7 +105,7 @@
 		gap: var(--space-xs);
 		width: 100%;
 		min-height: var(--control-height-sm);
-		padding: var(--space-xs) var(--space-sm);
+		padding: var(--space-xs);
 		box-sizing: border-box;
 		background: transparent;
 		border: 0;
@@ -156,7 +156,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-sm);
-		padding: var(--space-xs) var(--space-sm) var(--space-md);
+		padding: var(--space-xs);
 		box-sizing: border-box;
 		min-width: 0;
 	}

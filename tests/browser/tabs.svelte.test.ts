@@ -51,4 +51,22 @@ describe('Tabs Interactive Browser Component Test', () => {
 		expect(smHeight).toBeLessThan(mdHeight);
 		expect(mdHeight).toBeLessThan(lgHeight);
 	});
+
+	it('keeps tabs fitted inside the default horizontal tablist inner box across sizes', async () => {
+		for (const size of ['sm', 'md', 'lg'] as const) {
+			const view = render(TabsTestFixture, { props: { value: 'extrato', size } });
+			const tablist = view.container.querySelector('[role="tablist"]') as HTMLElement;
+			const tab = view.container.querySelector('[role="tab"]') as HTMLElement;
+			const listStyle = window.getComputedStyle(tablist);
+			const listRect = tablist.getBoundingClientRect();
+			const tabRect = tab.getBoundingClientRect();
+			const insetTop = parseFloat(listStyle.borderTopWidth) + parseFloat(listStyle.paddingTop);
+			const insetBottom =
+				parseFloat(listStyle.borderBottomWidth) + parseFloat(listStyle.paddingBottom);
+
+			expect(tabRect.top).toBeGreaterThanOrEqual(listRect.top + insetTop - 0.5);
+			expect(tabRect.bottom).toBeLessThanOrEqual(listRect.bottom - insetBottom + 0.5);
+			view.unmount();
+		}
+	});
 });

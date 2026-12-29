@@ -81,4 +81,13 @@ describe('Disclosure', () => {
 		expect(source).toContain('prefers-reduced-motion: reduce');
 		expect(source).toContain('transition:slide={{ duration: prefersReducedMotion ? 0 : 200 }}');
 	});
+
+	it('uses uniform var(--space-xs) padding on trigger and panel', () => {
+		const source = fs.readFileSync(
+			path.resolve('src/lib/components/display/Disclosure.svelte'),
+			'utf8'
+		);
+		expect(source).toMatch(/\.trigger\s*\{[^}]*padding:\s*var\(--space-xs\);/);
+		expect(source).toMatch(/\.panel\s*\{[^}]*padding:\s*var\(--space-xs\);/);
+	});
 });
