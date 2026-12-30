@@ -92,6 +92,11 @@
 	.form-field {
 		--field-plate-overlap: var(--space-none);
 		--field-plate-pull: var(--space-none);
+		/* Altura da placa: nunca menor que a linha do rótulo somada às bordas */
+		--field-plate-height: max(
+			var(--base),
+			calc(var(--text-xxs) * var(--leading-tight) + 2 * var(--border-width))
+		);
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
@@ -115,7 +120,7 @@
 				)
 			)
 	) {
-		--field-plate-overlap: calc(var(--base) * 0.5);
+		--field-plate-overlap: calc(var(--base) * 0.49);
 		--field-plate-pull: calc(var(--space-xs) + var(--field-plate-overlap));
 	}
 
@@ -136,9 +141,9 @@
 		align-items: center;
 		gap: var(--space-xxs);
 		min-width: 0;
-		min-height: calc(var(--base) * 1.25);
+		min-height: var(--field-plate-height);
 		box-sizing: border-box;
-		margin-inline-start: var(--space-xs);
+		margin-inline-start: var(--space-sm);
 		padding-inline: var(--space-xs);
 		background-color: var(--bg-elevated);
 		border: var(--border-width) solid var(--border-color);
@@ -159,7 +164,7 @@
 		align-items: center;
 		min-width: 0;
 		font-family: var(--font-sans);
-		font-size: var(--text-xs);
+		font-size: var(--text-xxs);
 		font-weight: 700;
 		color: var(--text-secondary);
 		text-transform: uppercase;
