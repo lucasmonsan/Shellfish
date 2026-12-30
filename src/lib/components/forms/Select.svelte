@@ -304,6 +304,8 @@
 
 	.select-label {
 		flex: 1;
+		/* Com overflow oculto, linha 1 cortava os descendentes; a altura do controle é fixa */
+		line-height: var(--leading-tight);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
