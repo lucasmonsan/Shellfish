@@ -1,5 +1,8 @@
 <script lang="ts">
 	import type { InputProps } from '$lib/types/forms.js';
+	import Minus from '$lib/components/icons/Minus.svelte';
+	import Plus from '$lib/components/icons/Plus.svelte';
+	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
 	let {
 		value = $bindable(),
@@ -18,7 +21,51 @@
 		...restProps
 	}: InputProps = $props();
 
+	const i18n = getI18n();
 	let inputEl = $state<HTMLInputElement>();
+
+	let isNumber = $derived(type === 'number');
+	let numericValue = $derived(
+		value === undefined || value === null || value === '' ? null : Number(value)
+	);
+	let atMin = $derived(isBeyond(restProps.min, -1));
+	let atMax = $derived(isBeyond(restProps.max, 1));
+	let iconSize = $derived(size === 'sm' ? 12 : size === 'lg' ? 16 : 14);
+
+	/** Verdadeiro quando o valor já alcançou o limite naquela direção. */
+	function isBeyond(limit: unknown, direction: 1 | -1): boolean {
+		if (numericValue === null || limit === undefined || limit === null || limit === '') {
+			return false;
+		}
+		return (numericValue - Number(limit)) * direction >= 0;
+	}
+
+	function countDecimals(n: number): number {
+		return String(n).split('.')[1]?.length ?? 0;
+	}
+
+	function stepBy(direction: 1 | -1) {
+		const el = inputEl;
+		if (!el || el.disabled || el.readOnly) return;
+		const previous = el.value;
+
+		if (el.step === 'any') {
+			// stepUp/stepDown lançam erro com step="any": passo unitário, preservando decimais
+			const current = Number.isNaN(el.valueAsNumber) ? 0 : el.valueAsNumber;
+			let next = Number((current + direction).toFixed(countDecimals(current)));
+			if (el.min !== '') next = Math.max(next, Number(el.min));
+			if (el.max !== '') next = Math.min(next, Number(el.max));
+			el.value = String(next);
+		} else if (direction === 1) {
+			el.stepUp();
+		} else {
+			el.stepDown();
+		}
+
+		if (el.value === previous) return;
+		el.dispatchEvent(new Event('input', { bubbles: true }));
+		el.dispatchEvent(new Event('change', { bubbles: true }));
+	}
 
 	export function focus() {
 		inputEl?.focus();
@@ -66,6 +113,34 @@
 		aria-invalid={invalid ? 'true' : undefined}
 		{...restProps}
 	/>
+
+	{#if isNumber}
+		<!-- Fora da ordem de Tab: no teclado, as setas nativas do campo já fazem o mesmo -->
+		<span class="stepper">
+			<button
+				type="button"
+				class="step"
+				tabindex="-1"
+				aria-label={i18n.t('forms.number_decrement')}
+				disabled={disabled || readonly || atMin}
+				onmousedown={(event) => event.preventDefault()}
+				onclick={() => stepBy(-1)}
+			>
+				<Minus size={iconSize} />
+			</button>
+			<button
+				type="button"
+				class="step"
+				tabindex="-1"
+				aria-label={i18n.t('forms.number_increment')}
+				disabled={disabled || readonly || atMax}
+				onmousedown={(event) => event.preventDefault()}
+				onclick={() => stepBy(1)}
+			>
+				<Plus size={iconSize} />
+			</button>
+		</span>
+	{/if}
 
 	{#if after}
 		<span class="adornment after">
@@ -202,6 +277,59 @@
 		cursor: not-allowed;
 	}
 
+	/* Campo numérico: botões próprios no lugar das setas nativas */
+	input[type='number'] {
+		appearance: textfield;
+	}
+
+	input[type='number']::-webkit-inner-spin-button,
+	input[type='number']::-webkit-outer-spin-button {
+		appearance: none;
+		margin: 0;
+	}
+
+	.stepper {
+		display: inline-flex;
+		flex-shrink: 0;
+		margin-inline-end: calc(var(--space-xxs) - var(--control-padding-md));
+	}
+
+	.lg .stepper {
+		margin-inline-end: calc(var(--space-xxs) - var(--control-padding-lg));
+	}
+
+	.unstyled .stepper {
+		margin-inline-end: 0;
+	}
+
+	.step {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--base) * 1.75);
+		height: calc(var(--base) * 1.75);
+		padding: 0;
+		border: none;
+		border-radius: var(--radius-xs);
+		background: transparent;
+		color: var(--text-secondary);
+		cursor: pointer;
+		touch-action: manipulation;
+		transition:
+			background-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.step:hover:not(:disabled) {
+		background-color: var(--bg-hover);
+		color: var(--text-primary);
+	}
+
+	.step:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
 	/* Adornos */
 	.adornment {
 		display: inline-flex;
@@ -216,7 +344,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.input-container {
+		.input-container,
+		.step {
 			transition: none;
 		}
 	}

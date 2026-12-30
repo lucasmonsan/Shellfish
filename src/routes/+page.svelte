@@ -451,6 +451,7 @@
 	let selectedCountry = $state('br');
 	let bioText = $state('');
 	let demoTags = $state(['Monsan', 'Shellfish', 'Svelte5']);
+	let demoQuantity = $state<number | null>(3);
 	let demoOptionTags = $state(['br']);
 	let demoFiles = $state<File[]>([]);
 	let demoColor = $state<string>(SHELLFISH_THEME_TOKENS.light.terracotta.base);
@@ -1651,6 +1652,19 @@
 							/>
 						{/snippet}
 					</Input>
+				</Grid>
+
+				<Grid minItemWidth={160} gap="sm">
+					{#each ['sm', 'md', 'lg'] as const as size (size)}
+						<Input
+							{size}
+							type="number"
+							bind:value={demoQuantity}
+							min={0}
+							max={20}
+							aria-label={i18n.t('forms.number_label')}
+						/>
+					{/each}
 				</Grid>
 
 				<Grid minItemWidth={220} gap="sm">
