@@ -2,6 +2,7 @@ import '$lib/styles/index.css';
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
+import FormField from '$lib/components/forms/FormField.svelte';
 import FormFieldPlateFixture from './FormFieldPlateFixture.svelte';
 
 const rect = (el: Element) => el.getBoundingClientRect();
@@ -38,6 +39,24 @@ describe('FormField label plate', () => {
 			expect(input.plate.top).toBeGreaterThanOrEqual(above.bottom);
 		});
 	}
+
+	it('draws the help plate beside the label plate without covering the field', () => {
+		const { container } = render(FormField, {
+			props: { label: 'Rótulo longo '.repeat(12), forId: 'help', tooltip: 'Ajuda' }
+		});
+		const label = rect(container.querySelector('.label-group')!);
+		const help = rect(container.querySelector('.help-plate')!);
+		const target = rect(container.querySelector('.tooltip-trigger')!);
+		const field = rect(container.querySelector('.form-field')!);
+
+		expect(help.left).toBeGreaterThanOrEqual(label.right);
+		expect(Math.abs(help.height - label.height)).toBeLessThanOrEqual(0.5);
+		expect(Math.abs(help.bottom - label.bottom)).toBeLessThanOrEqual(0.5);
+		expect(target.bottom).toBeLessThanOrEqual(help.bottom + 0.5);
+		expect(target.width).toBeGreaterThanOrEqual(24);
+		expect(target.height).toBeGreaterThanOrEqual(24);
+		expect(target.right).toBeLessThanOrEqual(field.right);
+	});
 
 	it('keeps the label associated with its control', async () => {
 		render(FormFieldPlateFixture);

@@ -92,7 +92,7 @@ name and is not part of the options.
 The label is always a solid plate. On boxed controls (Input, Select, Textarea,
 Tags, DatePicker, TimePicker, FileUpload) it sits over the top border; on the
 others (Slider, groups, ColorPicker, custom content) it sits just above. Long
-labels are truncated.
+labels are truncated. `tooltip` adds a second plate with a `?` beside it.
 
 ---
 
