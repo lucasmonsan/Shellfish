@@ -74,12 +74,12 @@
 	--palette-amber-text: #7a4b08;
 	--palette-amber-on-solid: #1d1817;
 
-	--palette-gold: #8a6d1c;
-	--palette-gold-hover: #735a15;
-	--palette-gold-subtle: #f8f4e6;
-	--palette-gold-border: rgba(138, 109, 28, 0.32);
-	--palette-gold-text: #664f10;
-	--palette-gold-on-solid: #fdfbf7;
+	--palette-gold: #b58900;
+	--palette-gold-hover: #cc9c00;
+	--palette-gold-subtle: #fef3c7;
+	--palette-gold-border: rgba(181, 137, 0, 0.42);
+	--palette-gold-text: #705200;
+	--palette-gold-on-solid: #1d1817;
 
 	--palette-olive: #5b6e2d;
 	--palette-olive-hover: #4b5b24;
@@ -172,6 +172,7 @@
 	   ========================================================================== */
 	--base: clamp(0.875rem, 1vw + 0.5rem, 1.125rem);
 	--control-height: calc(var(--base) * 2.25 + 2 * var(--border-width));
+	--control-height-xs: calc(var(--base) * 1.75);
 	--control-height-sm: calc(var(--control-height) * 0.8);
 	--control-height-lg: calc(var(--control-height) * 1.2);
 
@@ -271,11 +272,11 @@
 	--palette-amber-text: #f8c575;
 	--palette-amber-on-solid: #1d1817;
 
-	--palette-gold: #c9a23b;
-	--palette-gold-hover: #d8b451;
-	--palette-gold-subtle: #2d2614;
-	--palette-gold-border: rgba(201, 162, 59, 0.35);
-	--palette-gold-text: #e6c76b;
+	--palette-gold: #f0bd24;
+	--palette-gold-hover: #ffd040;
+	--palette-gold-subtle: #332808;
+	--palette-gold-border: rgba(240, 189, 36, 0.42);
+	--palette-gold-text: #ffd75e;
 	--palette-gold-on-solid: #1d1817;
 
 	--palette-olive: #5f762a;

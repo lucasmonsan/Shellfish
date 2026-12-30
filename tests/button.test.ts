@@ -49,13 +49,18 @@ describe('Button Primitive', () => {
 	});
 
 	it('renders all sizes correctly', () => {
-		const sizes = ['sm', 'md', 'lg'] as const;
+		const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 		for (const size of sizes) {
 			const result = render(Button, {
 				props: { size }
 			});
 			expect(result.body).toContain(size);
+
+			const iconBtn = render(IconButton, {
+				props: { size, label: `Icon ${size}` }
+			});
+			expect(iconBtn.body).toContain(size);
 		}
 	});
 

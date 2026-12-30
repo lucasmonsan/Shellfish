@@ -269,6 +269,13 @@
 	}
 
 	/* Escala Fluida de Tamanhos (--base) com Paddings e Gaps Equilibrados */
+	.xs {
+		--btn-min-height: var(--control-height-xs);
+		font-size: var(--text-xxs);
+		padding: var(--space-xxs) var(--space-xs);
+		gap: var(--space-xxs);
+	}
+
 	.sm {
 		--btn-min-height: var(--control-height-sm);
 		font-size: var(--text-xs);
