@@ -141,6 +141,13 @@ import Wind from './Wind.svelte';
 import Workflow from './Workflow.svelte';
 import ZoomIn from './ZoomIn.svelte';
 import ZoomOut from './ZoomOut.svelte';
+import Cave from './Cave.svelte';
+import Tent from './Tent.svelte';
+import Trees from './Trees.svelte';
+import Flag from './Flag.svelte';
+import Star from './Star.svelte';
+import Anchor from './Anchor.svelte';
+import Stairs from './Stairs.svelte';
 
 export {
 	Sun,
@@ -432,7 +439,21 @@ export {
 	ZoomIn,
 	ZoomIn as ZoomInIcon,
 	ZoomOut,
-	ZoomOut as ZoomOutIcon
+	ZoomOut as ZoomOutIcon,
+	Cave,
+	Cave as CaveIcon,
+	Tent,
+	Tent as TentIcon,
+	Trees,
+	Trees as TreesIcon,
+	Flag,
+	Flag as FlagIcon,
+	Star,
+	Star as StarIcon,
+	Anchor,
+	Anchor as AnchorIcon,
+	Stairs,
+	Stairs as StairsIcon
 };
 
 // Re-export Spinner for convenience when importing with icons

@@ -117,6 +117,13 @@
 		Bell,
 		Users,
 		CreditCard,
+		Cave,
+		Tent,
+		Trees,
+		Flag,
+		Star,
+		Anchor,
+		Stairs,
 		Activity,
 		Apple,
 		ArrowLeft,
@@ -331,6 +338,13 @@
 		{ name: 'Bell', component: Bell },
 		{ name: 'Users', component: Users },
 		{ name: 'CreditCard', component: CreditCard },
+		{ name: 'Cave', component: Cave },
+		{ name: 'Tent', component: Tent },
+		{ name: 'Trees', component: Trees },
+		{ name: 'Flag', component: Flag },
+		{ name: 'Star', component: Star },
+		{ name: 'Anchor', component: Anchor },
+		{ name: 'Stairs', component: Stairs },
 		{ name: 'Activity', component: Activity },
 		{ name: 'Apple', component: Apple },
 		{ name: 'ArrowLeft', component: ArrowLeft },
@@ -563,6 +577,10 @@
 			<Column gap="xs">
 				<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.sizes')} />
 				<Row gap="sm">
+					<Button size="xs" variant="secondary">
+						<Plus size={12} />
+						xs
+					</Button>
 					<Button size="sm" variant="secondary">
 						<Plus size={14} />
 						{i18n.t('catalog.size_sm')}

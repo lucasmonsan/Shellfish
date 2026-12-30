@@ -130,11 +130,11 @@ const LIGHT_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 		onSolid: '#1d1817'
 	},
 	gold: {
-		base: '#8a6d1c',
-		hover: '#735a15',
-		subtle: '#f8f4e6',
-		text: '#664f10',
-		onSolid: '#fdfbf7'
+		base: '#b58900',
+		hover: '#cc9c00',
+		subtle: '#fef3c7',
+		text: '#705200',
+		onSolid: '#1d1817'
 	},
 	olive: {
 		base: '#5b6e2d',
@@ -210,10 +210,10 @@ const DARK_PALETTE_TOKENS: Record<PaletteColorId, PaletteFamilyTokens> = {
 		onSolid: '#1d1817'
 	},
 	gold: {
-		base: '#c9a23b',
-		hover: '#d8b451',
-		subtle: '#2d2614',
-		text: '#e6c76b',
+		base: '#f0bd24',
+		hover: '#ffd040',
+		subtle: '#332808',
+		text: '#ffd75e',
 		onSolid: '#1d1817'
 	},
 	olive: {

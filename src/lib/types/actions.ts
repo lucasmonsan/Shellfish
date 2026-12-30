@@ -5,6 +5,9 @@ import type { Variant, Size } from './tokens.js';
 /** Button visual variant, including ghost-danger and plain (borderless/no-background) actions. */
 export type ButtonVariant = Variant | 'ghost-danger' | 'plain';
 
+/** Button size preset, including compact 'xs' aligned to WCAG 2.2 SC 2.5.8 (>= 24x24px). */
+export type ButtonSize = 'xs' | Size;
+
 /** Horizontal content justification inside Button. */
 export type ButtonJustify = 'start' | 'center' | 'end' | 'between';
 
@@ -20,7 +23,7 @@ export interface ButtonProps extends HTMLButtonAttributes {
 	 * Button size preset.
 	 * Default: 'md'
 	 */
-	size?: Size;
+	size?: ButtonSize;
 
 	/**
 	 * Full width button (100%).
@@ -115,10 +118,10 @@ export interface IconButtonProps extends HTMLButtonAttributes {
 	variant?: ButtonVariant;
 
 	/**
-	 * Button size preset ('sm', 'md', 'lg').
+	 * Button size preset ('xs', 'sm', 'md', 'lg').
 	 * Default: 'md'
 	 */
-	size?: Size;
+	size?: ButtonSize;
 
 	/**
 	 * Narrow horizontal profile (width: calc(var(--base) * 1.5), padding: 0) aligned with DragHandle.

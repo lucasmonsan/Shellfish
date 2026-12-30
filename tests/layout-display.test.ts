@@ -123,8 +123,9 @@ describe('Layout Primitives (Section, Row, Column, Grid)', () => {
 		expect(SHELLFISH_THEME_TOKENS.dark.bgPrimary).toBe('#221d1c');
 		expect(SHELLFISH_THEME_TOKENS.light.terracotta.base).toBe('#b94b38');
 		expect(SHELLFISH_THEME_TOKENS.dark.terracotta.text).toBe('#f09a88');
-		expect(SHELLFISH_THEME_TOKENS.light.gold.base).toBe('#8a6d1c');
-		expect(SHELLFISH_THEME_TOKENS.dark.gold.base).toBe('#c9a23b');
+		expect(SHELLFISH_THEME_TOKENS.light.gold.base).toBe('#b58900');
+		expect(SHELLFISH_THEME_TOKENS.light.gold.onSolid).toBe('#1d1817');
+		expect(SHELLFISH_THEME_TOKENS.dark.gold.base).toBe('#f0bd24');
 		expect(SHELLFISH_THEME_TOKENS.light.amber.onSolid).toBe('#1d1817');
 		expect(SHELLFISH_THEME_TOKENS.dark.slate.subtle).toBe('#1d2328');
 	});
