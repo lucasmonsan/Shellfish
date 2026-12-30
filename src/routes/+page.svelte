@@ -451,6 +451,7 @@
 	let selectedCountry = $state('br');
 	let bioText = $state('');
 	let demoTags = $state(['Monsan', 'Shellfish', 'Svelte5']);
+	let demoOptionTags = $state(['br']);
 	let demoFiles = $state<File[]>([]);
 	let demoColor = $state<string>(SHELLFISH_THEME_TOKENS.light.terracotta.base);
 	let demoDate = $state('2026-10-17');
@@ -1843,6 +1844,21 @@
 									bind:tags={demoTags}
 									placeholder={i18n.t('forms.tag_input_placeholder')}
 									maxTags={6}
+								/>
+							{/snippet}
+						</FormField>
+
+						<FormField label={i18n.t('forms.tag_options_label')} forId="demo-tag-options">
+							{#snippet control(ctx)}
+								<Tags
+									id={ctx.id}
+									bind:tags={demoOptionTags}
+									options={[
+										{ value: 'br', label: i18n.t('forms.country_br'), palette: 'emerald' },
+										{ value: 'us', label: i18n.t('forms.country_us'), palette: 'cobalt' },
+										{ value: 'es', label: i18n.t('forms.country_es'), palette: 'crimson' },
+										{ value: 'pt', label: i18n.t('forms.country_pt') }
+									]}
 								/>
 							{/snippet}
 						</FormField>

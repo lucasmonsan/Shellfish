@@ -60,6 +60,18 @@ never collapse, and link tabs (`href`) are never collapsed.
 <Tabs bind:value collapsible>…</Tabs>
 ```
 
+### Tags
+
+`options` (`TagOption[]`: `value`, `label`, `disabled?`, `palette?`) turns the
+field into a combobox: the list opens on focus or typing and filters ignoring
+accents and case. `tags` stores each `value`, chips show the `label`, and unknown
+values are shown as they are. Text outside the list is rejected unless
+`allowCustom` is set.
+
+```svelte
+<Tags bind:tags options={[{ value: 'br', label: 'Brasil' }]} />
+```
+
 ---
 
 ## 🚀 Commands
