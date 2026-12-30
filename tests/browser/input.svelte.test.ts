@@ -1,3 +1,4 @@
+import '$lib/styles/index.css';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
@@ -99,6 +100,29 @@ describe('Input type="number" stepper', () => {
 		render(Input, { props: { type: 'number', value: 1, readonly: true } });
 		await expect.element(decrease()).toBeDisabled();
 	});
+
+	for (const size of ['sm', 'md', 'lg'] as const) {
+		it(`stacks the chevrons in a full-height column with increase on top (${size})`, async () => {
+			const { container } = render(Input, { props: { type: 'number', value: 1, size } });
+			const rect = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+			const field = rect('.input-container');
+			const column = rect('.stepper');
+			const [up, down] = [...container.querySelectorAll('.step')];
+
+			expect(up.getAttribute('aria-label')).toBe('Aumentar');
+			expect(up.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+				down.getBoundingClientRect().top + 0.5
+			);
+			expect(Math.abs(column.height - (field.height - 4))).toBeLessThanOrEqual(0.5);
+			expect(Math.abs(column.right - (field.right - 2))).toBeLessThanOrEqual(0.5);
+			for (const button of [up, down]) {
+				const box = button.getBoundingClientRect();
+				const icon = button.querySelector('svg')!.getBoundingClientRect();
+				expect(Math.abs(box.x + box.width / 2 - (icon.x + icon.width / 2))).toBeLessThan(0.6);
+				expect(Math.abs(box.y + box.height / 2 - (icon.y + icon.height / 2))).toBeLessThan(0.6);
+			}
+		});
+	}
 
 	it('renders no stepper on other types', async () => {
 		render(Input, { props: { type: 'text' } });

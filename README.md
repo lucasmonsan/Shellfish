@@ -74,7 +74,7 @@ values are shown as they are. Text outside the list is rejected unless
 
 ### Input `type="number"`
 
-Native spin buttons are replaced by decrease/increase buttons that honor `min`,
+Native spin buttons are replaced by a column of stacked chevrons that honor `min`,
 `max`, `step` (including `"any"`, which steps by 1), `disabled` and `readonly`,
 and dispatch `input` and `change`. Keyboard arrows keep their native behavior.
 
