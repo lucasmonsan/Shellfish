@@ -4,11 +4,13 @@
 	import Text from '$lib/components/display/Text.svelte';
 	import Check from '$lib/components/icons/Check.svelte';
 	import ChevronDown from '$lib/components/icons/ChevronDown.svelte';
+	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
 	let {
 		value = $bindable(''),
 		options = [],
 		placeholder,
+		prefixText,
 		size = 'md',
 		invalid = false,
 		block = true,
@@ -27,6 +29,29 @@
 	let selectedOption = $derived(options.find((opt) => String(opt.value) === String(value)));
 
 	let displayLabel = $derived(selectedOption ? selectedOption.label : placeholder || '');
+
+	const i18n = getI18n();
+	const uid = $props.id();
+	const prefixId = `${uid}-prefix`;
+	let labelledBy = $state<string>();
+	let ariaName = $state<string>();
+
+	// O nome acessível do combobox não vem do conteúdo: junta o rótulo externo ao prefixo
+	$effect(() => {
+		const externalName = restProps['aria-label'];
+		const labels = Array.from(triggerEl?.labels ?? []);
+		if (!prefixText) {
+			labelledBy = undefined;
+			ariaName = undefined;
+		} else if (labels.length === 0 && externalName) {
+			labelledBy = undefined;
+			ariaName = `${externalName} ${prefixText}`;
+		} else {
+			labels.forEach((label, index) => (label.id ||= `${uid}-label-${index}`));
+			labelledBy = [...labels.map((label) => label.id), prefixId].join(' ');
+			ariaName = undefined;
+		}
+	});
 
 	export function focus() {
 		triggerEl?.focus();
@@ -128,8 +153,13 @@
 					onkeydown={(e) => handleKeydown(e, open, toggle, () => toggle())}
 					{...ariaProps}
 					aria-haspopup="listbox"
+					aria-labelledby={labelledBy}
+					aria-label={ariaName}
 				>
 					<span class="select-label">
+						{#if prefixText}
+							<span id={prefixId} class="select-prefix">{prefixText}</span>
+						{/if}
 						{displayLabel}
 					</span>
 
@@ -163,7 +193,12 @@
 		{/snippet}
 
 		{#snippet content(close)}
-			<div class="select-listbox" role="listbox" aria-label={placeholder || 'Opções'} tabindex="-1">
+			<div
+				class="select-listbox"
+				role="listbox"
+				aria-label={placeholder || i18n.t('forms.options')}
+				tabindex="-1"
+			>
 				{#if options.length > 0}
 					{#each options as opt, idx (opt.value)}
 						{@const isSelected = String(opt.value) === String(value)}
@@ -272,6 +307,12 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.select-prefix {
+		color: var(--text-secondary);
+		font-weight: 400;
+		margin-inline-end: var(--space-xxs);
 	}
 
 	.select-trigger:hover:not(:disabled) {
@@ -390,9 +431,10 @@
 		background-color: var(--bg-secondary);
 	}
 
+	/* Texto neutro: o acento fica no fundo e o contraste vale em todos os temas e acentos */
 	.select-option.selected {
 		background-color: var(--color-primary-selected);
-		color: var(--color-primary);
+		color: var(--text-primary);
 		font-weight: 600;
 	}
 
@@ -411,7 +453,7 @@
 	.check-icon {
 		display: inline-flex;
 		align-items: center;
-		color: var(--color-primary);
+		color: var(--text-primary);
 		margin-left: var(--space-xs);
 		flex-shrink: 0;
 	}

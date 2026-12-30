@@ -78,6 +78,15 @@ Native spin buttons are replaced by decrease/increase buttons that honor `min`,
 `max`, `step` (including `"any"`, which steps by 1), `disabled` and `readonly`,
 and dispatch `input` and `change`. Keyboard arrows keep their native behavior.
 
+### Select `prefixText`
+
+Muted text before the selected label (`Filter: All`). It joins the accessible
+name and is not part of the options.
+
+```svelte
+<Select prefixText="Filter:" {options} />
+```
+
 ---
 
 ## 🚀 Commands

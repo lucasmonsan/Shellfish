@@ -326,6 +326,12 @@ export interface SelectProps extends Omit<HTMLSelectAttributes, 'size'> {
 	/** Optional options array. When omitted, options can be passed via children snippet. */
 	options?: SelectOption[];
 
+	/**
+	 * Text shown before the selected label inside the trigger (e.g. "Filter:"), with less
+	 * emphasis. It is part of the accessible name and never of the options.
+	 */
+	prefixText?: string;
+
 	/** Placeholder option displayed when value is empty. */
 	placeholder?: string;
 

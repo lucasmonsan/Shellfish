@@ -113,3 +113,30 @@ describe('Select Interactive Browser Component Test', () => {
 		await expect.element(trigger).toHaveTextContent('Option 3');
 	});
 });
+
+describe('Select prefixText', () => {
+	const options = [{ value: 'all', label: 'Todos' }];
+
+	it('shows the prefix in the trigger and accessible name, not in the options', async () => {
+		render(Select, { props: { options, value: 'all', prefixText: 'Filtro:' } });
+		const trigger = page.getByRole('combobox', { name: 'Filtro:' });
+		await expect.element(trigger).toHaveTextContent('Filtro: Todos');
+		await trigger.click();
+		expect(page.getByRole('option').element().textContent?.trim()).toBe('Todos');
+	});
+
+	it('keeps aria-label in the name', async () => {
+		render(Select, { props: { options, prefixText: 'Filtro:', 'aria-label': 'Status' } });
+		await expect.element(page.getByRole('combobox', { name: 'Status Filtro:' })).toBeVisible();
+	});
+
+	it('joins an external label and the prefix', async () => {
+		const label = document.createElement('label');
+		label.htmlFor = 'with-label';
+		label.textContent = 'Status';
+		document.body.append(label);
+		render(Select, { props: { options, id: 'with-label', prefixText: 'Filtro:' } });
+		await expect.element(page.getByRole('combobox', { name: 'Status Filtro:' })).toBeVisible();
+		label.remove();
+	});
+});

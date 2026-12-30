@@ -451,6 +451,7 @@
 	let selectedCountry = $state('br');
 	let bioText = $state('');
 	let demoTags = $state(['Monsan', 'Shellfish', 'Svelte5']);
+	let demoFilter = $state('all');
 	let demoQuantity = $state<number | null>(3);
 	let demoOptionTags = $state(['br']);
 	let demoFiles = $state<File[]>([]);
@@ -1821,6 +1822,20 @@
 									{ value: 'us', label: i18n.t('forms.country_us') },
 									{ value: 'es', label: i18n.t('forms.country_es') },
 									{ value: 'pt', label: i18n.t('forms.country_pt') }
+								]}
+							/>
+						{/snippet}
+					</FormField>
+
+					<FormField label={i18n.t('forms.filter_label')} forId="demo-filter-select">
+						{#snippet control(ctx)}
+							<Select
+								id={ctx.id}
+								bind:value={demoFilter}
+								prefixText={i18n.t('forms.filter_prefix')}
+								options={[
+									{ value: 'all', label: i18n.t('forms.filter_all') },
+									{ value: 'active', label: i18n.t('forms.filter_active') }
 								]}
 							/>
 						{/snippet}
