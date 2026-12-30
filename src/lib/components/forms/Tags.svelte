@@ -353,18 +353,21 @@
 		min-height: var(--control-height-sm);
 		font-size: var(--text-xs);
 		padding: var(--space-xxs);
+		padding-top: max(var(--space-xxs), var(--field-plate-inset, var(--space-none)));
 	}
 
 	.md {
 		min-height: var(--control-height);
 		font-size: var(--text-sm);
 		padding: var(--space-xs);
+		padding-top: max(var(--space-xs), var(--field-plate-inset, var(--space-none)));
 	}
 
 	.lg {
 		min-height: var(--control-height-lg);
 		font-size: var(--text-md);
 		padding: var(--space-sm);
+		padding-top: max(var(--space-sm), var(--field-plate-inset, var(--space-none)));
 	}
 
 	.tags-wrapper {

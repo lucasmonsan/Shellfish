@@ -1706,6 +1706,15 @@
 						{/snippet}
 					</FormField>
 
+					<FormField label={i18n.t('forms.plate_long_label')} forId="demo-plate-long" required>
+						{#snippet extra()}
+							<Text size="xxs" font="mono" color="secondary" text={i18n.t('forms.plate_extra')} />
+						{/snippet}
+						{#snippet control(ctx)}
+							<Input id={ctx.id} size="sm" required={ctx.required} />
+						{/snippet}
+					</FormField>
+
 					<FormField
 						label={i18n.t('forms.error_label')}
 						forId="demo-input-invalid"

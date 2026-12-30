@@ -87,6 +87,13 @@ name and is not part of the options.
 <Select prefixText="Filter:" {options} />
 ```
 
+### FormField
+
+The label is always a solid plate. On boxed controls (Input, Select, Textarea,
+Tags, DatePicker, TimePicker, FileUpload) it sits over the top border; on the
+others (Slider, groups, ColorPicker, custom content) it sits just above. Long
+labels are truncated.
+
 ---
 
 ## 🚀 Commands
