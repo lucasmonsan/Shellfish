@@ -46,6 +46,56 @@ Import components:
 
 ---
 
+## 🧩 Component notes
+
+The full prop reference lives in the TSDoc of `src/lib/types/`.
+
+### Tabs
+
+`collapsible` (default `false`): clicking, or pressing Enter/Space on, the active
+tab collapses it — `value` becomes `undefined` and no panel is shown. Arrow keys
+never collapse, and link tabs (`href`) are never collapsed.
+
+```svelte
+<Tabs bind:value collapsible>…</Tabs>
+```
+
+### Tags
+
+`options` (`TagOption[]`: `value`, `label`, `disabled?`, `palette?`) turns the
+field into a combobox: the list opens on focus or typing and filters ignoring
+accents and case. `tags` stores each `value`, chips show the `label`, and unknown
+values are shown as they are. Text outside the list is rejected unless
+`allowCustom` is set.
+
+```svelte
+<Tags bind:tags options={[{ value: 'br', label: 'Brasil' }]} />
+```
+
+### Input `type="number"`
+
+Native spin buttons are replaced by decrease/increase buttons that honor `min`,
+`max`, `step` (including `"any"`, which steps by 1), `disabled` and `readonly`,
+and dispatch `input` and `change`. Keyboard arrows keep their native behavior.
+
+### Select `prefixText`
+
+Muted text before the selected label (`Filter: All`). It joins the accessible
+name and is not part of the options.
+
+```svelte
+<Select prefixText="Filter:" {options} />
+```
+
+### FormField
+
+The label is always a solid plate. On boxed controls (Input, Select, Textarea,
+Tags, DatePicker, TimePicker, FileUpload) it sits over the top border; on the
+others (Slider, groups, ColorPicker, custom content) it sits just above. Long
+labels are truncated.
+
+---
+
 ## 🚀 Commands
 
 ```bash

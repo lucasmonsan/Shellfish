@@ -30,13 +30,20 @@
 	let fullWidth = $derived(tabListCtx?.getFullWidth() ?? false);
 	let fitHeight = $derived(tabListCtx?.isBoxedHorizontal?.() ?? false);
 
+	let isTabStop = $derived(
+		isSelected || Boolean(tabsCtx?.isCollapsed() && tabListCtx?.getEntryValue() === value)
+	);
+
 	function handleClick(event: MouseEvent) {
 		if (disabled) {
 			event.preventDefault();
 			return;
 		}
-		if (tabsCtx) {
-			tabsCtx.selectTab(value);
+		// Links navegam: nunca recolhem
+		if (href) {
+			tabsCtx?.selectTab(value);
+		} else {
+			tabsCtx?.activateTab(value);
 		}
 	}
 </script>
@@ -75,7 +82,7 @@
 		id="{baseId}-tab-{value}"
 		aria-controls="{baseId}-panel-{value}"
 		aria-selected={isSelected}
-		tabindex={isSelected ? 0 : -1}
+		tabindex={isTabStop ? 0 : -1}
 		{disabled}
 		class="tab {size} {className}"
 		class:selected={isSelected}

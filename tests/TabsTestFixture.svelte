@@ -8,11 +8,12 @@
 		orientation = 'horizontal' as const,
 		activation = 'automatic' as const,
 		size = 'md' as Size,
-		width = 'full' as TabsWidth
+		width = 'full' as TabsWidth,
+		collapsible = false
 	} = $props();
 </script>
 
-<Tabs bind:value {orientation} {activation} {size} {width}>
+<Tabs bind:value {orientation} {activation} {size} {width} {collapsible}>
 	<TabList label="Minhas Abas">
 		<Tab value="extrato">Extrato</Tab>
 		<Tab value="graficos">Gráficos</Tab>

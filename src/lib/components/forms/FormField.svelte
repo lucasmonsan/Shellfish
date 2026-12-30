@@ -38,7 +38,7 @@
 	<div class="label-row">
 		<div class="label-group">
 			<label for={forId}>
-				<span class="label-text">{label}</span>
+				<span class="label-text" title={label}>{label}</span>
 				{#if required}
 					<span class="required-indicator" aria-hidden="true">*</span>
 				{/if}
@@ -90,6 +90,9 @@
 
 <style>
 	.form-field {
+		--field-plate-overlap: var(--space-none);
+		--field-plate-pull: var(--space-none);
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-xs);
@@ -97,12 +100,35 @@
 		box-sizing: border-box;
 	}
 
+	/* Controles com moldura própria: a placa assenta sobre a linha superior */
+	.form-field:has(
+		> .control-area
+			> :global(
+				:is(
+					.input-container:not(.unstyled),
+					.select-root,
+					.textarea-container,
+					.tag-input-container,
+					.datepicker-container,
+					.timepicker-container,
+					.file-upload-root
+				)
+			)
+	) {
+		--field-plate-overlap: calc(var(--base) * 0.5);
+		--field-plate-pull: calc(var(--space-xs) + var(--field-plate-overlap));
+	}
+
 	.label-row {
+		position: relative;
+		z-index: var(--layer-content);
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--space-xs);
 		min-width: 0;
+		margin-bottom: calc(var(--field-plate-pull) * -1);
+		pointer-events: none;
 	}
 
 	.label-group {
@@ -110,20 +136,43 @@
 		align-items: center;
 		gap: var(--space-xxs);
 		min-width: 0;
+		min-height: calc(var(--base) * 1.25);
+		box-sizing: border-box;
+		margin-inline-start: var(--space-xs);
+		padding-inline: var(--space-xs);
+		background-color: var(--bg-elevated);
+		border: var(--border-width) solid var(--border-color);
+		border-radius: var(--radius-xs);
+		pointer-events: auto;
+	}
+
+	.invalid .label-group {
+		border-color: var(--color-danger);
+	}
+
+	.form-field:not(.invalid):has(> .control-area :global(:focus-visible)) .label-group {
+		border-color: var(--color-primary);
 	}
 
 	label {
 		display: inline-flex;
 		align-items: center;
+		min-width: 0;
 		font-family: var(--font-sans);
 		font-size: var(--text-xs);
 		font-weight: 700;
 		color: var(--text-secondary);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		line-height: var(--leading-none);
+		line-height: var(--leading-tight);
 		cursor: pointer;
 		user-select: none;
+	}
+
+	.label-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.tooltip-trigger {
@@ -163,6 +212,9 @@
 
 	.label-extra {
 		margin-left: auto;
+		margin-bottom: var(--field-plate-overlap);
+		flex-shrink: 0;
+		pointer-events: auto;
 		display: inline-flex;
 		align-items: center;
 		font-size: var(--text-xs);
@@ -170,6 +222,8 @@
 	}
 
 	.control-area {
+		/* Textarea e Tags afastam o conteúdo do topo para a placa não o cobrir */
+		--field-plate-inset: var(--field-plate-overlap);
 		width: 100%;
 		display: flex;
 		flex-direction: column;

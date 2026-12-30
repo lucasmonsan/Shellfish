@@ -451,6 +451,9 @@
 	let selectedCountry = $state('br');
 	let bioText = $state('');
 	let demoTags = $state(['Monsan', 'Shellfish', 'Svelte5']);
+	let demoFilter = $state('all');
+	let demoQuantity = $state<number | null>(3);
+	let demoOptionTags = $state(['br']);
 	let demoFiles = $state<File[]>([]);
 	let demoColor = $state<string>(SHELLFISH_THEME_TOKENS.light.terracotta.base);
 	let demoDate = $state('2026-10-17');
@@ -476,6 +479,7 @@
 		demoTracks = next;
 	}
 	let demoTab = $state('extrato');
+	let demoCollapsibleTab = $state<string | undefined>(undefined);
 	let demoProgress = $state(68);
 	let demoModalOpen = $state(false);
 	let demoDrawerOpen = $state(false);
@@ -933,6 +937,20 @@
 						</Row>
 						<Progress value={42} variant="cobalt" />
 					</Column>
+				</TabPanel>
+			</Tabs>
+
+			<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.tabs_collapsible')} />
+			<Tabs bind:value={demoCollapsibleTab} collapsible>
+				<TabList label={i18n.t('catalog.tabs_collapsible')}>
+					<Tab value="extrato">{i18n.t('catalog.tabs_sample_extrato')}</Tab>
+					<Tab value="metas">{i18n.t('catalog.tabs_sample_metas')}</Tab>
+				</TabList>
+				<TabPanel value="extrato">
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('catalog.sample_tx_1')} />
+				</TabPanel>
+				<TabPanel value="metas">
+					<Progress value={42} variant="cobalt" />
 				</TabPanel>
 			</Tabs>
 		</Card>
@@ -1637,6 +1655,19 @@
 					</Input>
 				</Grid>
 
+				<Grid minItemWidth={160} gap="sm">
+					{#each ['sm', 'md', 'lg'] as const as size (size)}
+						<Input
+							{size}
+							type="number"
+							bind:value={demoQuantity}
+							min={0}
+							max={20}
+							aria-label={i18n.t('forms.number_label')}
+						/>
+					{/each}
+				</Grid>
+
 				<Grid minItemWidth={220} gap="sm">
 					<Input
 						disabled
@@ -1672,6 +1703,15 @@
 								aria-describedby={ctx.describedby}
 								required={ctx.required}
 							/>
+						{/snippet}
+					</FormField>
+
+					<FormField label={i18n.t('forms.plate_long_label')} forId="demo-plate-long" required>
+						{#snippet extra()}
+							<Text size="xxs" font="mono" color="secondary" text={i18n.t('forms.plate_extra')} />
+						{/snippet}
+						{#snippet control(ctx)}
+							<Input id={ctx.id} size="sm" required={ctx.required} />
 						{/snippet}
 					</FormField>
 
@@ -1796,6 +1836,20 @@
 						{/snippet}
 					</FormField>
 
+					<FormField label={i18n.t('forms.filter_label')} forId="demo-filter-select">
+						{#snippet control(ctx)}
+							<Select
+								id={ctx.id}
+								bind:value={demoFilter}
+								prefixText={i18n.t('forms.filter_prefix')}
+								options={[
+									{ value: 'all', label: i18n.t('forms.filter_all') },
+									{ value: 'active', label: i18n.t('forms.filter_active') }
+								]}
+							/>
+						{/snippet}
+					</FormField>
+
 					<FormField label={i18n.t('forms.bio_label')} forId="demo-bio-textarea">
 						{#snippet control(ctx)}
 							<Textarea
@@ -1828,6 +1882,21 @@
 									bind:tags={demoTags}
 									placeholder={i18n.t('forms.tag_input_placeholder')}
 									maxTags={6}
+								/>
+							{/snippet}
+						</FormField>
+
+						<FormField label={i18n.t('forms.tag_options_label')} forId="demo-tag-options">
+							{#snippet control(ctx)}
+								<Tags
+									id={ctx.id}
+									bind:tags={demoOptionTags}
+									options={[
+										{ value: 'br', label: i18n.t('forms.country_br'), palette: 'emerald' },
+										{ value: 'us', label: i18n.t('forms.country_us'), palette: 'cobalt' },
+										{ value: 'es', label: i18n.t('forms.country_es'), palette: 'crimson' },
+										{ value: 'pt', label: i18n.t('forms.country_pt') }
+									]}
 								/>
 							{/snippet}
 						</FormField>

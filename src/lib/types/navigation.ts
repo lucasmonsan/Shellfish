@@ -23,6 +23,11 @@ export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
 	activation?: TabsActivation;
 	/** Size preset for tab buttons. Default: 'md'. */
 	size?: Size;
+	/**
+	 * Clicking (or Enter/Space on) the active button tab collapses it, leaving `value` undefined
+	 * and no visible panel. Arrow keys never collapse. Default: false.
+	 */
+	collapsible?: boolean;
 	/** Sub-components snippet (TabList and optional TabPanels). */
 	children?: Snippet;
 	/** Additional CSS classes. */

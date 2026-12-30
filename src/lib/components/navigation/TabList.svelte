@@ -19,13 +19,32 @@
 	}: TabListProps = $props();
 
 	const tabsCtx = getContext<TabsContext | undefined>(TABS_CONTEXT_KEY);
+	let entryValue = $state<string | undefined>(undefined);
 	setContext<TabListContext>(TABLIST_CONTEXT_KEY, {
+		getEntryValue: () => entryValue,
 		getFullWidth: () => fullWidth,
 		isBoxedHorizontal: () =>
 			(tabsCtx?.getOrientation() ?? 'horizontal') === 'horizontal' && variant !== 'clean' && !asNav
 	});
 	let listElement = $state<HTMLElement | null>(null);
 	let size = $derived(tabsCtx?.getSize() ?? 'md');
+
+	// Recolhido, nenhuma aba teria tabindex 0: elege a primeira habilitada na ordem do DOM
+	$effect(() => {
+		const list = listElement;
+		if (!list || !tabsCtx?.isCollapsed()) return;
+		const update = () => {
+			entryValue = list.querySelector<HTMLElement>('[role="tab"]:not([disabled])')?.dataset.value;
+		};
+		update();
+		const observer = new MutationObserver(update);
+		observer.observe(list, {
+			subtree: true,
+			childList: true,
+			attributeFilter: ['disabled', 'data-value']
+		});
+		return () => observer.disconnect();
+	});
 
 	function handleKeydown(event: KeyboardEvent) {
 		if (!tabsCtx || !listElement) return;

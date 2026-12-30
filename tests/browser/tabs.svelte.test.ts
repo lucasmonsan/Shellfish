@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import TabsTestFixture from '../TabsTestFixture.svelte';
 
 describe('Tabs Interactive Browser Component Test', () => {
@@ -68,5 +68,49 @@ describe('Tabs Interactive Browser Component Test', () => {
 			expect(tabRect.bottom).toBeLessThanOrEqual(listRect.bottom - insetBottom + 0.5);
 			view.unmount();
 		}
+	});
+
+	it('collapses the active tab on click, Enter and Space when collapsible', async () => {
+		render(TabsTestFixture, { props: { value: 'extrato', collapsible: true } });
+		const tab = page.getByRole('tab', { name: 'Extrato' });
+		const panel = page.getByTestId('panel-extrato');
+
+		await tab.click();
+		await expect.element(tab).toHaveAttribute('aria-selected', 'false');
+		await expect.element(panel).not.toBeInTheDocument();
+		await expect.element(tab).toHaveAttribute('tabindex', '0');
+
+		await userEvent.keyboard('{Enter}');
+		await expect.element(tab).toHaveAttribute('aria-selected', 'true');
+		await userEvent.keyboard(' ');
+		await expect.element(tab).toHaveAttribute('aria-selected', 'false');
+	});
+
+	it('makes the first enabled tab reachable when nothing is selected', async () => {
+		render(TabsTestFixture, { props: { value: undefined, collapsible: true } });
+		await expect
+			.element(page.getByRole('tab', { name: 'Extrato' }))
+			.toHaveAttribute('tabindex', '0');
+		await expect
+			.element(page.getByRole('tab', { name: 'Gráficos' }))
+			.toHaveAttribute('tabindex', '-1');
+	});
+
+	it('never collapses through arrow keys', async () => {
+		render(TabsTestFixture, { props: { value: 'extrato', collapsible: true } });
+		const tab = page.getByRole('tab', { name: 'Extrato' });
+		tab.element().focus();
+		// Home sobre a própria aba ativa não pode recolhê-la
+		await userEvent.keyboard('{Home}');
+		await expect.element(tab).toHaveAttribute('aria-selected', 'true');
+		await userEvent.keyboard('{ArrowRight}{ArrowLeft}');
+		await expect.element(tab).toHaveAttribute('aria-selected', 'true');
+	});
+
+	it('keeps the active tab selected on click without collapsible', async () => {
+		render(TabsTestFixture, { props: { value: 'extrato' } });
+		const tab = page.getByRole('tab', { name: 'Extrato' });
+		await tab.click();
+		await expect.element(tab).toHaveAttribute('aria-selected', 'true');
 	});
 });

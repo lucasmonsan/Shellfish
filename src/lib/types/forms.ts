@@ -326,6 +326,12 @@ export interface SelectProps extends Omit<HTMLSelectAttributes, 'size'> {
 	/** Optional options array. When omitted, options can be passed via children snippet. */
 	options?: SelectOption[];
 
+	/**
+	 * Text shown before the selected label inside the trigger (e.g. "Filter:"), with less
+	 * emphasis. It is part of the accessible name and never of the options.
+	 */
+	prefixText?: string;
+
 	/** Placeholder option displayed when value is empty. */
 	placeholder?: string;
 
@@ -447,10 +453,30 @@ export interface TagProps extends HTMLAttributes<HTMLElement> {
 /** Backward-compatible alias for TagProps. */
 export type ChipProps = TagProps;
 
+/** Option offered by the Tags primitive when `options` is provided. */
+export interface TagOption {
+	/** Value stored in `tags`. */
+	value: string;
+	/** Text shown in the chip and in the list. */
+	label: string;
+	disabled?: boolean;
+	/** Mineral palette color of the chip. */
+	palette?: PaletteColorId;
+}
+
 /** Props for the dynamic Tags / TagInput primitive. */
 export interface TagsProps extends HTMLAttributes<HTMLDivElement> {
-	/** Two-way bindable array of string tags. */
+	/** Two-way bindable array of string tags (option values when `options` is provided). */
 	tags?: string[];
+
+	/**
+	 * Predefined choices. Enables a filterable listbox (accent and case insensitive);
+	 * chosen options leave the list and text outside it is rejected.
+	 */
+	options?: TagOption[];
+
+	/** With `options`, also accept free text that is not in the list. Default: false */
+	allowCustom?: boolean;
 
 	/** Maximum allowed tags. */
 	maxTags?: number;

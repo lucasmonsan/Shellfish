@@ -168,5 +168,21 @@ describe('Tag & Multi-Tag Form Primitives (Tag, Tags, Chip, TagInput)', () => {
 			expect(result.body).not.toContain('remove-button');
 			expect(result.body).not.toContain('<input');
 		});
+
+		it('shows option labels for stored values and keeps unknown values as they are', () => {
+			const result = render(Tags, {
+				props: { tags: ['br', 'xx'], options: [{ value: 'br', label: 'Brasil' }] }
+			});
+			expect(result.body).toContain('Brasil');
+			expect(result.body).toContain('xx');
+			expect(result.body).toContain('role="combobox"');
+			expect(result.body).toContain('role="listbox"');
+		});
+
+		it('keeps the plain text input when options are omitted', () => {
+			const result = render(Tags, { props: { tags: [] } });
+			expect(result.body).not.toContain('role="combobox"');
+			expect(result.body).not.toContain('role="listbox"');
+		});
 	});
 });
