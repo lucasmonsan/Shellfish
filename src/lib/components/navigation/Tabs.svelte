@@ -9,6 +9,7 @@
 		activation = 'automatic',
 		size = 'md',
 		width = 'full',
+		collapsible = false,
 		children,
 		class: className = '',
 		...restProps
@@ -20,7 +21,13 @@
 		value = newValue;
 	}
 
+	function activateTab(newValue: string) {
+		value = collapsible && value === newValue ? undefined : newValue;
+	}
+
 	const context: TabsContext = {
+		activateTab,
+		isCollapsed: () => collapsible && value === undefined,
 		getValue: () => value,
 		selectTab,
 		getOrientation: () => orientation,

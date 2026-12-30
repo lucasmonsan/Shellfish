@@ -476,6 +476,7 @@
 		demoTracks = next;
 	}
 	let demoTab = $state('extrato');
+	let demoCollapsibleTab = $state<string | undefined>(undefined);
 	let demoProgress = $state(68);
 	let demoModalOpen = $state(false);
 	let demoDrawerOpen = $state(false);
@@ -933,6 +934,20 @@
 						</Row>
 						<Progress value={42} variant="cobalt" />
 					</Column>
+				</TabPanel>
+			</Tabs>
+
+			<Text size="xs" font="mono" color="secondary" text={i18n.t('catalog.tabs_collapsible')} />
+			<Tabs bind:value={demoCollapsibleTab} collapsible>
+				<TabList label={i18n.t('catalog.tabs_collapsible')}>
+					<Tab value="extrato">{i18n.t('catalog.tabs_sample_extrato')}</Tab>
+					<Tab value="metas">{i18n.t('catalog.tabs_sample_metas')}</Tab>
+				</TabList>
+				<TabPanel value="extrato">
+					<Text size="xxs" font="mono" color="secondary" text={i18n.t('catalog.sample_tx_1')} />
+				</TabPanel>
+				<TabPanel value="metas">
+					<Progress value={42} variant="cobalt" />
 				</TabPanel>
 			</Tabs>
 		</Card>

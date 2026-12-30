@@ -46,6 +46,22 @@ Import components:
 
 ---
 
+## 🧩 Component notes
+
+The full prop reference lives in the TSDoc of `src/lib/types/`.
+
+### Tabs
+
+`collapsible` (default `false`): clicking, or pressing Enter/Space on, the active
+tab collapses it — `value` becomes `undefined` and no panel is shown. Arrow keys
+never collapse, and link tabs (`href`) are never collapsed.
+
+```svelte
+<Tabs bind:value collapsible>…</Tabs>
+```
+
+---
+
 ## 🚀 Commands
 
 ```bash
