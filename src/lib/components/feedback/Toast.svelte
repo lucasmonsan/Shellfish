@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ToastProps } from '$lib/types/toast.js';
+	import type { ToastAction, ToastProps } from '$lib/types/toast.js';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 	import Button from '$lib/components/actions/Button.svelte';
 	import IconButton from '$lib/components/actions/IconButton.svelte';
@@ -17,6 +17,13 @@
 	let startTime = $state(Date.now());
 	let remaining = $state(0);
 	let isDismissing = $state(false);
+	const actions = $derived([...(toast.action ? [toast.action] : []), ...(toast.actions ?? [])]);
+
+	function runAction(action: ToastAction) {
+		if (isDismissing) return;
+		action.onClick();
+		if (!action.keepOpen) triggerDismiss();
+	}
 
 	function triggerDismiss() {
 		if (isDismissing) return;
@@ -86,18 +93,14 @@
 
 	<div class="toast-body">
 		<Text as="span" size="sm" leading="normal" class="toast-message">{toast.message}</Text>
-		{#if toast.action}
-			<Button
-				variant="plain"
-				size="sm"
-				class="toast-action"
-				onclick={() => {
-					toast.action?.onClick();
-					triggerDismiss();
-				}}
-			>
-				{toast.action.label}
-			</Button>
+		{#if actions.length > 0}
+			<div class="toast-actions">
+				{#each actions as action, index (index)}
+					<Button variant="plain" size="sm" class="toast-action" onclick={() => runAction(action)}>
+						{action.label}
+					</Button>
+				{/each}
+			</div>
 		{/if}
 	</div>
 
@@ -208,6 +211,12 @@
 		flex: 1;
 		min-width: 0;
 		word-break: break-word;
+	}
+
+	.toast-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xxs);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
