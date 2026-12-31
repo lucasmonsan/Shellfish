@@ -69,13 +69,15 @@
 		{/if}
 	</div>
 
-	<div class="control-area">
-		{#if control}
-			{@render control({ id: forId, describedby, invalid, required, disabled })}
-		{:else if children}
-			{@render children()}
-		{/if}
-	</div>
+	{#if control || children}
+		<div class="control-area">
+			{#if control}
+				{@render control({ id: forId, describedby, invalid, required, disabled })}
+			{:else if children}
+				{@render children()}
+			{/if}
+		</div>
+	{/if}
 
 	{#if error}
 		<p id={resolvedErrorId} class="field-message error-message" role="alert">
@@ -118,7 +120,7 @@
 		min-width: 0;
 		overflow-wrap: anywhere;
 		font-family: var(--font-sans);
-		font-size: var(--text-xs);
+		font-size: var(--text-xxs);
 		font-weight: 700;
 		color: var(--text-secondary);
 		text-transform: uppercase;
