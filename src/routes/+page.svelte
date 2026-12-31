@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ICON_GROUPS } from './icon-groups.js';
 	import {
 		AppShell,
 		Section,
@@ -19,6 +20,7 @@
 		Modal,
 		Drawer,
 		Tooltip,
+		Disclosure,
 		FloatingBanner,
 		FormField,
 		Input,
@@ -74,6 +76,8 @@
 		Save,
 		Download,
 		Upload,
+		Export,
+		Import,
 		ListBullets,
 		BarChart,
 		DotsSixVertical,
@@ -295,6 +299,8 @@
 		{ name: 'Save', component: Save },
 		{ name: 'Download', component: Download },
 		{ name: 'Upload', component: Upload },
+		{ name: 'Export', component: Export },
+		{ name: 'Import', component: Import },
 		{ name: 'ListBullets', component: ListBullets },
 		{ name: 'BarChart', component: BarChart },
 		{ name: 'DotsSixVertical', component: DotsSixVertical },
@@ -410,6 +416,20 @@
 		{ name: 'ZoomIn', component: ZoomIn },
 		{ name: 'ZoomOut', component: ZoomOut }
 	];
+
+	const iconsByName = new Map(iconCatalog.map((icon) => [icon.name, icon]));
+	let iconQuery = $state('');
+	// Só o primeiro grupo começa aberto; a busca abre os que têm resultado
+	let openIconGroups = $state<Record<string, boolean>>({ [ICON_GROUPS[0].id]: true });
+	let visibleIconGroups = $derived.by(() => {
+		const query = iconQuery.trim().toLowerCase();
+		return ICON_GROUPS.map((group) => ({
+			...group,
+			matches: group.icons
+				.filter((name) => name.toLowerCase().includes(query))
+				.flatMap((name) => iconsByName.get(name) ?? [])
+		})).filter((group) => group.matches.length > 0);
+	});
 
 	const SAMPLE_IMAGE =
 		'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%231e3a8a"/><stop offset="100%" stop-color="%2338bdf8"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23skyGrad)"/><polygon points="30,170 35,40 45,40 50,170" fill="%23f8fafc"/><rect x="34" y="60" width="12" height="15" fill="%23dc2626"/><rect x="32" y="105" width="16" height="18" fill="%23dc2626"/><rect x="30" y="145" width="20" height="20" fill="%23dc2626"/><polygon points="32,40 40,25 48,40" fill="%231e293b"/><circle cx="40" cy="35" r="5" fill="%23fef08a"/><circle cx="200" cy="70" r="32" fill="%23fbbf24"/><polygon points="100,180 180,90 260,180" fill="%23047857"/><polygon points="160,180 230,110 300,180" fill="%23065f46"/><polygon points="330,170 380,170 370,185 340,185" fill="%2378350f"/><polygon points="355,165 355,120 375,165" fill="%23f8fafc"/><polygon points="352,165 352,130 335,165" fill="%23ea580c"/><rect x="0" y="175" width="100%" height="25" fill="%230f172a"/><path d="M10 185 L80 185 M120 190 L260 190 M300 185 L390 185" stroke="%23bae6fd" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -865,14 +885,41 @@
 
 		<Card gap="sm">
 			<Heading level={2} text={i18n.t('catalog.icons_title')} />
-			<Grid gap="sm">
-				{#each iconCatalog as icon (icon.name)}
-					<Card variant="primary" padding="sm" gap="sm" align="center">
-						<icon.component size={20} />
-						<Text size="xxs" font="mono" color="secondary" text={icon.name} />
-					</Card>
+			<Input
+				type="search"
+				bind:value={iconQuery}
+				aria-label={i18n.t('catalog.icons_search')}
+				placeholder={i18n.t('catalog.icons_search')}
+			>
+				{#snippet before()}
+					<Search size={14} />
+				{/snippet}
+			</Input>
+			<Column gap="none">
+				{#each visibleIconGroups as group (group.id)}
+					<Disclosure
+						title={i18n.t(group.labelKey)}
+						badge={String(group.matches.length)}
+						bind:open={
+							() => iconQuery.trim() !== '' || Boolean(openIconGroups[group.id]),
+							(open) => {
+								if (iconQuery.trim() === '') openIconGroups[group.id] = open;
+							}
+						}
+					>
+						<Grid gap="sm">
+							{#each group.matches as icon (icon.name)}
+								<Card variant="primary" padding="sm" gap="sm" align="center">
+									<icon.component size={20} />
+									<Text size="xxs" font="mono" color="secondary" text={icon.name} />
+								</Card>
+							{/each}
+						</Grid>
+					</Disclosure>
+				{:else}
+					<Text size="xs" color="secondary" text={i18n.t('catalog.icons_empty')} />
 				{/each}
-			</Grid>
+			</Column>
 		</Card>
 
 		<Card gap="sm">
@@ -1664,6 +1711,20 @@
 							min={0}
 							max={20}
 							aria-label={i18n.t('forms.number_label')}
+						/>
+					{/each}
+				</Grid>
+
+				<Grid minItemWidth={160} gap="sm">
+					{#each ['sm', 'md', 'lg'] as const as size (size)}
+						<Input
+							{size}
+							type="number"
+							stepper
+							bind:value={demoQuantity}
+							min={0}
+							max={20}
+							aria-label={i18n.t('forms.number_stepper_label')}
 						/>
 					{/each}
 				</Grid>

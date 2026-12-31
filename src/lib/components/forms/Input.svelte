@@ -11,6 +11,7 @@
 		invalid = false,
 		type = 'text',
 		block = true,
+		stepper = false,
 		disabled = false,
 		readonly = false,
 		id,
@@ -114,7 +115,13 @@
 		{...restProps}
 	/>
 
-	{#if isNumber}
+	{#if after}
+		<span class="adornment after">
+			{@render after()}
+		</span>
+	{/if}
+
+	{#if isNumber && stepper}
 		<!-- Fora da ordem de Tab: no teclado, as setas nativas do campo já fazem o mesmo -->
 		<span class="stepper">
 			<button
@@ -139,12 +146,6 @@
 			>
 				<Plus size={iconSize} />
 			</button>
-		</span>
-	{/if}
-
-	{#if after}
-		<span class="adornment after">
-			{@render after()}
 		</span>
 	{/if}
 </div>

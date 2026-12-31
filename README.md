@@ -74,9 +74,14 @@ values are shown as they are. Text outside the list is rejected unless
 
 ### Input `type="number"`
 
-Native spin buttons are replaced by decrease/increase buttons that honor `min`,
-`max`, `step` (including `"any"`, which steps by 1), `disabled` and `readonly`,
-and dispatch `input` and `change`. Keyboard arrows keep their native behavior.
+A plain field with the native spin buttons hidden; typing and keyboard arrows
+keep their native behavior. `stepper` adds side-by-side decrease/increase
+buttons that honor `min`, `max`, `step` (including `"any"`, which steps by 1),
+`disabled` and `readonly`, and dispatch `input` and `change`.
+
+```svelte
+<Input type="number" stepper min={0} max={20} bind:value={quantity} />
+```
 
 ### Select `prefixText`
 
@@ -92,7 +97,7 @@ name and is not part of the options.
 The label is always a solid plate. On boxed controls (Input, Select, Textarea,
 Tags, DatePicker, TimePicker, FileUpload) it sits over the top border; on the
 others (Slider, groups, ColorPicker, custom content) it sits just above. Long
-labels are truncated.
+labels are truncated. `tooltip` adds a second plate with a `?` beside it.
 
 ---
 

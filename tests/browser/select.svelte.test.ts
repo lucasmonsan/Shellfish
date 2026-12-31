@@ -1,3 +1,4 @@
+import '$lib/styles/index.css';
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
@@ -138,5 +139,18 @@ describe('Select prefixText', () => {
 		render(Select, { props: { options, id: 'with-label', prefixText: 'Filtro:' } });
 		await expect.element(page.getByRole('combobox', { name: 'Status Filtro:' })).toBeVisible();
 		label.remove();
+	});
+});
+
+describe('Select sm label', () => {
+	it('gives descenders room without changing the control height', () => {
+		const { container } = render(Select, {
+			props: { size: 'sm', value: 'a', options: [{ value: 'a', label: 'pqgjÁ' }] }
+		});
+		const label = container.querySelector<HTMLElement>('.select-label')!;
+		const style = getComputedStyle(label);
+
+		expect(parseFloat(style.lineHeight)).toBeGreaterThanOrEqual(parseFloat(style.fontSize) * 1.2);
+		expect(label.scrollHeight).toBeLessThanOrEqual(label.clientHeight);
 	});
 });
