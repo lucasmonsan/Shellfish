@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { InputProps } from '$lib/types/forms.js';
-	import ChevronDown from '$lib/components/icons/ChevronDown.svelte';
-	import ChevronUp from '$lib/components/icons/ChevronUp.svelte';
+	import Minus from '$lib/components/icons/Minus.svelte';
+	import Plus from '$lib/components/icons/Plus.svelte';
 	import { getI18n } from '$lib/utils/i18n.svelte.js';
 
 	let {
@@ -11,6 +11,7 @@
 		invalid = false,
 		type = 'text',
 		block = true,
+		stepper = false,
 		disabled = false,
 		readonly = false,
 		id,
@@ -30,7 +31,7 @@
 	);
 	let atMin = $derived(isBeyond(restProps.min, -1));
 	let atMax = $derived(isBeyond(restProps.max, 1));
-	let iconSize = $derived(size === 'sm' ? 10 : size === 'lg' ? 14 : 12);
+	let iconSize = $derived(size === 'sm' ? 12 : size === 'lg' ? 16 : 14);
 
 	/** Verdadeiro quando o valor já alcançou o limite naquela direção. */
 	function isBeyond(limit: unknown, direction: 1 | -1): boolean {
@@ -120,20 +121,9 @@
 		</span>
 	{/if}
 
-	{#if isNumber}
+	{#if isNumber && stepper}
 		<!-- Fora da ordem de Tab: no teclado, as setas nativas do campo já fazem o mesmo -->
 		<span class="stepper">
-			<button
-				type="button"
-				class="step"
-				tabindex="-1"
-				aria-label={i18n.t('forms.number_increment')}
-				disabled={disabled || readonly || atMax}
-				onmousedown={(event) => event.preventDefault()}
-				onclick={() => stepBy(1)}
-			>
-				<ChevronUp size={iconSize} />
-			</button>
 			<button
 				type="button"
 				class="step"
@@ -143,7 +133,18 @@
 				onmousedown={(event) => event.preventDefault()}
 				onclick={() => stepBy(-1)}
 			>
-				<ChevronDown size={iconSize} />
+				<Minus size={iconSize} />
+			</button>
+			<button
+				type="button"
+				class="step"
+				tabindex="-1"
+				aria-label={i18n.t('forms.number_increment')}
+				disabled={disabled || readonly || atMax}
+				onmousedown={(event) => event.preventDefault()}
+				onclick={() => stepBy(1)}
+			>
+				<Plus size={iconSize} />
 			</button>
 		</span>
 	{/if}
@@ -288,23 +289,14 @@
 		margin: 0;
 	}
 
-	/* Coluna na altura toda do campo, encostada na borda direita */
 	.stepper {
-		display: flex;
-		flex-direction: column;
+		display: inline-flex;
 		flex-shrink: 0;
-		align-self: stretch;
-		width: calc(var(--base) * 1.25);
-		margin-inline-end: calc(var(--control-padding-md) * -1);
-		border-inline-start: var(--border-width) solid var(--border-color);
-	}
-
-	.sm .stepper {
-		margin-inline-end: calc(var(--control-padding-sm) * -1);
+		margin-inline-end: calc(var(--space-xxs) - var(--control-padding-md));
 	}
 
 	.lg .stepper {
-		margin-inline-end: calc(var(--control-padding-lg) * -1);
+		margin-inline-end: calc(var(--space-xxs) - var(--control-padding-lg));
 	}
 
 	.unstyled .stepper {
@@ -312,15 +304,14 @@
 	}
 
 	.step {
-		flex: 1;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 0;
-		width: 100%;
+		width: calc(var(--base) * 1.75);
+		height: calc(var(--base) * 1.75);
 		padding: 0;
 		border: none;
-		border-radius: var(--radius-none);
+		border-radius: var(--radius-xs);
 		background: transparent;
 		color: var(--text-secondary);
 		cursor: pointer;

@@ -1715,6 +1715,20 @@
 					{/each}
 				</Grid>
 
+				<Grid minItemWidth={160} gap="sm">
+					{#each ['sm', 'md', 'lg'] as const as size (size)}
+						<Input
+							{size}
+							type="number"
+							stepper
+							bind:value={demoQuantity}
+							min={0}
+							max={20}
+							aria-label={i18n.t('forms.number_stepper_label')}
+						/>
+					{/each}
+				</Grid>
+
 				<Grid minItemWidth={220} gap="sm">
 					<Input
 						disabled

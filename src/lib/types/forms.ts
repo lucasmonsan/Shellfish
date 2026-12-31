@@ -38,6 +38,12 @@ export interface InputProps extends Omit<HTMLInputAttributes, 'size'> {
 	value?: string | number | null;
 
 	/**
+	 * Adds side-by-side decrease/increase buttons to `type="number"`.
+	 * Default: false
+	 */
+	stepper?: boolean;
+
+	/**
 	 * Optional adornment rendered before the input (e.g. search icon, currency prefix).
 	 */
 	before?: Snippet;
