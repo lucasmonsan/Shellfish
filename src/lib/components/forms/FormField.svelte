@@ -200,6 +200,13 @@
 		cursor: not-allowed;
 	}
 
+	/* A escala fluida encolhe no celular: um degrau acima mantém o rótulo legível */
+	@media (max-width: 767px) {
+		label {
+			font-size: var(--text-xs);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.tooltip-trigger {
 			transition: none;

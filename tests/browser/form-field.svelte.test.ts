@@ -1,6 +1,7 @@
 import '$lib/styles/index.css';
 import { describe, it, expect } from 'vitest';
 import { createRawSnippet } from 'svelte';
+import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import FormField from '$lib/components/forms/FormField.svelte';
 
@@ -33,5 +34,16 @@ describe('FormField label', () => {
 		const row = rect(container.querySelector('.label-row')!);
 
 		expect(field.bottom).toBe(row.bottom);
+	});
+
+	it('keeps the label readable on phones', async () => {
+		const { container } = render(FormField, { props: { label: 'Fibra', forId: 'size' } });
+		const label = container.querySelector('label')!;
+		const size = () => parseFloat(getComputedStyle(label).fontSize);
+
+		await page.viewport(1280, 800);
+		expect(size()).toBeCloseTo(11.7, 1);
+		await page.viewport(375, 812);
+		expect(size()).toBeCloseTo(10.5, 1);
 	});
 });
