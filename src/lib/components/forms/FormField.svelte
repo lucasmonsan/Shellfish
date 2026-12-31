@@ -69,13 +69,15 @@
 		{/if}
 	</div>
 
-	<div class="control-area">
-		{#if control}
-			{@render control({ id: forId, describedby, invalid, required, disabled })}
-		{:else if children}
-			{@render children()}
-		{/if}
-	</div>
+	{#if control || children}
+		<div class="control-area">
+			{#if control}
+				{@render control({ id: forId, describedby, invalid, required, disabled })}
+			{:else if children}
+				{@render children()}
+			{/if}
+		</div>
+	{/if}
 
 	{#if error}
 		<p id={resolvedErrorId} class="field-message error-message" role="alert">
@@ -93,7 +95,7 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xs);
+		gap: var(--space-xxs);
 		width: 100%;
 		box-sizing: border-box;
 	}
@@ -118,7 +120,7 @@
 		min-width: 0;
 		overflow-wrap: anywhere;
 		font-family: var(--font-sans);
-		font-size: var(--text-xs);
+		font-size: var(--text-xxs);
 		font-weight: 700;
 		color: var(--text-secondary);
 		text-transform: uppercase;
@@ -178,7 +180,7 @@
 	}
 
 	.field-message {
-		margin: 0;
+		margin: var(--space-xxs) 0 0;
 		font-family: var(--font-sans);
 		font-size: var(--text-xs);
 		line-height: var(--leading-tight);
@@ -196,6 +198,13 @@
 	.disabled label {
 		opacity: 0.5;
 		cursor: not-allowed;
+	}
+
+	/* A escala fluida encolhe no celular: um degrau acima mantém o rótulo legível */
+	@media (max-width: 767px) {
+		label {
+			font-size: var(--text-xs);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

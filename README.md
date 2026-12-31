@@ -96,6 +96,8 @@ name and is not part of the options.
 
 The label is plain uppercase text above the control. Long labels wrap. `tooltip`
 adds a help icon beside the label and `extra` renders at the end of the label row.
+Without `children` or `control` it renders only the label, for a control that lives
+outside the field.
 
 ---
 
