@@ -95,7 +95,7 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xs);
+		gap: var(--space-xxs);
 		width: 100%;
 		box-sizing: border-box;
 	}
@@ -180,7 +180,7 @@
 	}
 
 	.field-message {
-		margin: 0;
+		margin: var(--space-xxs) 0 0;
 		font-family: var(--font-sans);
 		font-size: var(--text-xs);
 		line-height: var(--leading-tight);
