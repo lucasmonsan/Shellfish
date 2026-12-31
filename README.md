@@ -94,10 +94,8 @@ name and is not part of the options.
 
 ### FormField
 
-The label is always a solid plate. On boxed controls (Input, Select, Textarea,
-Tags, DatePicker, TimePicker, FileUpload) it sits over the top border; on the
-others (Slider, groups, ColorPicker, custom content) it sits just above. Long
-labels are truncated. `tooltip` adds a second plate with a `?` beside it.
+The label is plain uppercase text above the control. Long labels wrap. `tooltip`
+adds a help icon beside the label and `extra` renders at the end of the label row.
 
 ---
 

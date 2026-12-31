@@ -99,7 +99,6 @@
 	}
 	.textarea-container.sm textarea {
 		padding: var(--space-xs) var(--space-sm);
-		padding-top: max(var(--space-xs), var(--field-plate-inset, var(--space-none)));
 	}
 
 	.textarea-container.md {
@@ -107,7 +106,6 @@
 	}
 	.textarea-container.md textarea {
 		padding: var(--space-sm) var(--control-padding-md);
-		padding-top: max(var(--space-sm), var(--field-plate-inset, var(--space-none)));
 	}
 
 	.textarea-container.lg {
@@ -115,7 +113,6 @@
 	}
 	.textarea-container.lg textarea {
 		padding: var(--space-md) var(--space-md);
-		padding-top: max(var(--space-md), var(--field-plate-inset, var(--space-none)));
 	}
 
 	textarea {

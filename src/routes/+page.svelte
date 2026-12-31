@@ -1767,9 +1767,14 @@
 						{/snippet}
 					</FormField>
 
-					<FormField label={i18n.t('forms.plate_long_label')} forId="demo-plate-long" required>
+					<FormField label={i18n.t('forms.long_label')} forId="demo-long-label" required>
 						{#snippet extra()}
-							<Text size="xxs" font="mono" color="secondary" text={i18n.t('forms.plate_extra')} />
+							<Text
+								size="xxs"
+								font="mono"
+								color="secondary"
+								text={i18n.t('forms.counter_sample')}
+							/>
 						{/snippet}
 						{#snippet control(ctx)}
 							<Input id={ctx.id} size="sm" required={ctx.required} />
