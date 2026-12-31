@@ -114,15 +114,16 @@
 	}
 
 	label {
-		display: inline-flex;
-		align-items: center;
+		display: block;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		font-family: var(--font-sans);
 		font-size: var(--text-xs);
 		font-weight: 700;
 		color: var(--text-secondary);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		line-height: var(--leading-none);
+		line-height: var(--leading-tight);
 		cursor: pointer;
 		user-select: none;
 	}
