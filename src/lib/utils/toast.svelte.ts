@@ -6,7 +6,7 @@ class ToastStore {
 	/** Dispatches a new toast notification. Returns the toast ID. */
 	show(message: string, options: ToastOptions = {}): string {
 		const id = `toast-${Math.random().toString(36).slice(2, 9)}`;
-		const { variant = 'primary', duration = 4000, dismissible = true, action } = options;
+		const { variant = 'primary', duration = 4000, dismissible = true, action, actions } = options;
 
 		const item: ToastItem = {
 			id,
@@ -15,6 +15,7 @@ class ToastStore {
 			duration,
 			dismissible,
 			action,
+			actions,
 			createdAt: Date.now()
 		};
 

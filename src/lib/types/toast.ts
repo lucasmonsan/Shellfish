@@ -8,6 +8,16 @@ export type ToastVariant = Extract<Variant, 'primary' | 'success' | 'warning' | 
 export type ToastPosition =
 	'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center';
 
+/** Button displayed below the toast message. */
+export interface ToastAction {
+	/** Button text. */
+	label: string;
+	/** Called when the button is activated. */
+	onClick: () => void;
+	/** Keeps the toast on screen after the button is activated. Default: false. */
+	keepOpen?: boolean;
+}
+
 /** Options for dispatching a toast message. */
 export interface ToastOptions {
 	/** Visual variant. Default: 'primary'. */
@@ -16,11 +26,10 @@ export interface ToastOptions {
 	duration?: number;
 	/** Whether the toast displays a manual close button. Default: true. */
 	dismissible?: boolean;
-	/** Optional action button. */
-	action?: {
-		label: string;
-		onClick: () => void;
-	};
+	/** Optional single action button. */
+	action?: ToastAction;
+	/** Optional action buttons, displayed side by side after `action`. */
+	actions?: ToastAction[];
 }
 
 /** Active toast instance representation. */
@@ -35,11 +44,10 @@ export interface ToastItem {
 	duration: number;
 	/** Whether the close button is visible. */
 	dismissible: boolean;
-	/** Optional actionable button callback. */
-	action?: {
-		label: string;
-		onClick: () => void;
-	};
+	/** Optional single action button. */
+	action?: ToastAction;
+	/** Optional action buttons, displayed side by side after `action`. */
+	actions?: ToastAction[];
 	/** Timestamp when the toast was spawned. */
 	createdAt: number;
 }
